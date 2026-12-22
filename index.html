@@ -272,6 +272,38 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .hist-row{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:11px;width:100%;text-align:left;flex-wrap:wrap}
 .hist-row .poster{width:52px;border-radius:9px;flex:none}
 .hist-row h3{margin:0;font-size:15px}.hist-row p{margin:0;color:var(--muted);font-size:12px}
+/* ---------- Admin extras (same fire design) ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+.stat-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px 14px;text-align:center}
+.stat-card b{display:block;font-family:"Baloo 2",sans-serif;font-size:27px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-card span{color:var(--muted);font-size:12px;font-weight:600}
+.admin-toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.admin-toolbar{grid-template-columns:2fr 1fr 1fr}}
+.admin-toolbar input,.admin-toolbar select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-height:48px;outline:none;color:#fff}
+.admin-toolbar input:focus,.admin-toolbar select:focus{border-color:var(--cyan)}
+.mini-btn.danger{background:#e11d48;border-color:#e11d48;color:#fff;font-weight:700}
+.mini-btn.edit{background:var(--grad2);border:0;color:#fff;font-weight:700}
+.mini-btn.on-toggle{background:var(--grad);border:0;color:#2a0a12;font-weight:700}
+.mini-btn:disabled{opacity:.35;cursor:default}
+.bulk-bar{display:none;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,138,0,.14);border:1px solid rgba(255,138,0,.55);border-radius:15px;padding:11px 13px;margin-bottom:13px;font-size:13.5px;font-weight:600}
+.bulk-bar.on{display:flex}
+.admin-check{width:21px;height:21px;accent-color:var(--pink);flex:none}
+.dirty-badge{display:none;color:var(--yellow);font-weight:700;font-size:13px;align-items:center}
+.dirty-badge.on{display:inline-flex}
+.url-row{display:flex;gap:8px}.url-row input{flex:1;min-width:0}
+.url-row .mini-btn{flex:none}
+.warn-text{color:#ffb4c8;font-size:12.5px;font-weight:600;margin-top:6px;display:none}
+.warn-text.on{display:block}
+.ok-text{color:var(--green);font-size:12.5px;font-weight:600;margin-top:6px;display:none}
+.ok-text.on{display:block}
+.report-item{background:var(--bg2);border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:10px}
+.report-item h4{margin:0 0 2px;font-size:15px}.report-item p{margin:0;color:var(--muted);font-size:12.5px}
+.report-item.resolved{opacity:.55}
+details.admin-guide summary{cursor:pointer;font-weight:700;font-size:16px;min-height:32px}
+details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
+#testVideo{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
+.lang-quick{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.lang-quick button{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;min-height:38px}
 </style>
 </head>
 <body>
@@ -441,7 +473,46 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
       <div class="sec-head"><span class="bar"></span><h2>Admin Panel</h2><p>sirf admin ke liye</p></div>
       <div id="adminGate"></div>
       <div id="adminBody" class="hidden">
-        <form class="panel" id="titleForm" style="margin-top:0">
+        <div class="panel" style="margin-top:0">
+          <h3 style="margin-top:0">📊 Admin Dashboard</h3>
+          <div class="stat-grid" id="adminStats"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">⚡ Quick Add Episode</h3>
+          <p class="hint" style="margin-bottom:12px">Anime chuno, season chuno — seedha episode add karne wale form par le jayega. Har bhasha ke liye 1080p HD, 720p aur 480p ke teen MP4 box milenge.</p>
+          <div class="frow">
+            <div class="field"><label for="quickTitle">Anime chuno</label><select id="quickTitle"></select></div>
+            <div class="field"><label for="quickSeason">Season chuno</label><select id="quickSeason"></select></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-cyan btn-sm" type="button" id="quickAddEp">+ Episode Add Karo</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="quickAddSeason">+ Naya Season Banao</button>
+            <button class="btn btn-fire btn-sm" type="button" id="quickNewTitle">+ Naya Anime / Movie</button>
+          </div>
+        </div>
+
+        <details class="panel admin-guide">
+          <summary>❓ Admin Guide — Delete, Edit, Bhasha, Quality sab kaise karein</summary>
+          <ul>
+            <li><strong>Anime/Movie Delete:</strong> neeche "Sab Titles" list mein har title ke saamne laal <strong>🗑 Delete</strong> button hai. Dabane par confirm puchega, phir poora title (seasons + episodes samet) delete ho jayega.</li>
+            <li><strong>Anime/Movie Edit:</strong> <strong>✏️ Edit / Episodes</strong> dabao — form mein sab bhar ke aayega: naam, poster, genres, rating, year, status, schedule, trailer, description. Movie ki bhashayein aur MP4 URL bhi wahin badloge.</li>
+            <li><strong>Episode Delete / Edit alag se:</strong> title edit kholo, season chuno — har episode ke saamne apna <strong>✏️ Edit</strong> aur <strong>🗑 Delete</strong> button hai. Sirf wahi episode hatega, baaki sab rahega.</li>
+            <li><strong>Season Delete / Edit:</strong> har season ke saamne bhi Edit aur Delete hai.</li>
+            <li><strong>Alag-alag bhasha:</strong> "+ Ek aur Bhasha Add Karo" se jitni bhasha chaaho add karo — Hindi Dub, Japanese, English, Tamil… Player ke gear ⚙ &gt; Bhasha tab mein sirf wahi bhashayein dikhengi jo tumne daali hain.</li>
+            <li><strong>Har bhasha ke teen MP4 box:</strong> <strong>1080p HD MP4 URL</strong>, <strong>720p MP4 URL</strong>, <strong>480p MP4 URL</strong>. Jo quality nahi hai, uska box khaali chhod do. <strong>▶ Test</strong> dabakar URL chal raha hai ya nahi, wahin check kar lo.</li>
+            <li><strong>Duplicate, upar-neeche, quick toggle:</strong> title/episode ki copy banao, episode/season ka order ↑ ↓ se badlo, list se hi Trending / Hindi Dub / Ongoing-Completed on-off karo.</li>
+            <li><strong>Backup:</strong> neeche se poori catalogue ki JSON file download karo. Kuch gadbad ho to wahi file Import karke wapas la sakte ho.</li>
+          </ul>
+        </details>
+
+        <form class="panel" id="titleForm">
+          <datalist id="langNameList">
+            <option value="Hindi Dub"></option><option value="Japanese"></option><option value="English"></option>
+            <option value="Tamil"></option><option value="Telugu"></option><option value="Malayalam"></option>
+            <option value="Kannada"></option><option value="Bengali"></option><option value="Marathi"></option>
+            <option value="Punjabi"></option><option value="Hindi Sub"></option><option value="English Sub"></option>
+          </datalist>
           <h3 style="margin-top:0" id="titleFormHeading">Naya Anime / Movie Add Karo</h3>
           <input type="hidden" id="fId">
           <div class="frow">
@@ -452,6 +523,8 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
           <div class="field"><label for="fPoster">Poster Photo URL</label>
             <input type="url" id="fPoster" placeholder="https://…/poster.jpg">
             <img id="posterPreview" alt="Poster preview">
+            <p class="warn-text" id="posterWarn">⚠ Ye poster photo load nahi ho rahi — URL galat ya band ho sakta hai. Doosra link try karo.</p>
+            <p class="ok-text" id="posterOk">✔ Poster photo theek load ho gayi.</p>
             <p class="hint">Photo ka direct link daalo, preview yahin dikhega.</p></div>
           <div class="field"><label>Genres</label><div class="checks" id="fGenres"></div></div>
           <div class="frow">
@@ -474,13 +547,17 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
             </div></div>
           <div id="movieUrlsBox" class="hidden">
             <h4>Movie ki Bhashayein aur MP4 URLs</h4>
-            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye quality ke MP4 URL daalo.</p>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye teen MP4 box hain — 1080p HD, 720p aur 480p. Jo quality nahi hai, wo box khaali chhod do.</p>
+            <div class="lang-quick" data-lang-quick="movieLangList"></div>
             <div id="movieLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addMovieLang">+ Ek aur Bhasha Add Karo</button>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <button class="btn btn-fire" type="submit" id="titleSaveBtn">Save Karo</button>
             <button class="btn btn-ghost hidden" type="button" id="titleCancelEdit">Edit Cancel</button>
+            <button class="btn btn-ghost hidden" type="button" id="titleDuplicateBtn">⧉ Duplicate Banao</button>
+            <button class="btn btn-danger hidden" type="button" id="titleDeleteBtn">🗑 Ye Anime/Movie Delete Karo</button>
+            <span class="dirty-badge" id="titleDirty">● Unsaved changes hain — Save karna mat bhoolna</span>
           </div>
         </form>
 
@@ -494,9 +571,11 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
               <div class="field"><label for="sNumber">Season Number *</label><input type="number" id="sNumber" min="0" step="1" placeholder="1" required></div>
               <div class="field"><label for="sTitle">Season ka Naam</label><input type="text" id="sTitle" placeholder="Jaise: Season 1 — Shuruaat"></div>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <button class="btn btn-fire btn-sm" type="submit" id="seasonSaveBtn">+ Naya Season Add Karo</button>
               <button class="btn btn-ghost btn-sm hidden" type="button" id="seasonCancelEdit">Edit Cancel</button>
+              <button class="btn btn-danger btn-sm hidden" type="button" id="seasonDeleteBtn">🗑 Ye Season Delete Karo</button>
+              <span class="dirty-badge" id="seasonDirty">● Unsaved changes</span>
             </div>
           </form>
           <h4 id="adminEpHeading">Episodes</h4>
@@ -509,12 +588,16 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
               <div class="field"><label for="eTitle">Episode Title</label><input type="text" id="eTitle" placeholder="Jaise: Shuruaat"></div>
             </div>
             <h4 style="margin-bottom:4px">Episode ki Bhashayein aur MP4 URLs</h4>
-            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho.</p>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho. Har bhasha ke liye teen MP4 box hain — 1080p HD, 720p aur 480p.</p>
+            <div class="lang-quick" data-lang-quick="epLangList"></div>
             <div id="epLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addEpLang" style="margin-bottom:14px">+ Ek aur Bhasha Add Karo</button>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn btn-cyan" type="submit">Episode Save Karo</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button class="btn btn-cyan" type="submit" id="epSaveBtn">Episode Save Karo</button>
               <button class="btn btn-ghost hidden" type="button" id="epCancelEdit">Edit Cancel</button>
+              <button class="btn btn-ghost hidden" type="button" id="epDuplicateBtn">⧉ Duplicate Banao</button>
+              <button class="btn btn-danger hidden" type="button" id="epDeleteBtn">🗑 Ye Episode Delete Karo</button>
+              <span class="dirty-badge" id="epDirty">● Unsaved changes hain — Save karna mat bhoolna</span>
             </div>
           </form>
         </div>
@@ -523,12 +606,75 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
           <h3 style="margin-top:0">📢 Announcement / Update Notice</h3>
           <p class="hint">Ye message app khulte hi sab users ko upar dikhega. Khaali chhodo to default message dikhega.</p>
           <div class="field"><label for="announceText">Message</label><input type="text" id="announceText" placeholder="Jaise: Naya episode aa gaya hai! 🔥"></div>
-          <button class="btn btn-fire btn-sm" type="button" id="announceSave">Announcement Save Karo</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-fire btn-sm" type="button" id="announceSave">Announcement Save Karo</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="announceClear">Announcement Hatao</button>
+          </div>
         </div>
 
         <div class="panel">
-          <h3 style="margin-top:0">Sab Titles (live)</h3>
+          <h3 style="margin-top:0">Sab Titles (live) <span id="adminListCount" style="color:var(--muted);font-size:14px"></span></h3>
+          <p class="hint" style="margin-bottom:12px">Har title ke saamne <strong>✏️ Edit / Episodes</strong> aur laal <strong>🗑 Delete</strong> button hai. Tick karke ek saath kai titles par action bhi kar sakte ho.</p>
+          <div class="admin-toolbar">
+            <input type="text" id="adminSearch" placeholder="🔍 Admin list mein title search karo…" autocomplete="off">
+            <select id="adminFilter" aria-label="Admin filter">
+              <option value="all">Sab titles</option>
+              <option value="series">Sirf Series</option>
+              <option value="movie">Sirf Movies</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+              <option value="trending">Trending wale</option>
+              <option value="hindi">Hindi Dub wale</option>
+              <option value="noepisodes">Bina episode wale</option>
+            </select>
+            <select id="adminSort" aria-label="Admin sort">
+              <option value="newest">Sort: Sabse naya pehle</option>
+              <option value="views">Sort: Views (zyada pehle)</option>
+              <option value="likes">Sort: Likes (zyada pehle)</option>
+              <option value="title">Sort: Naam A–Z</option>
+              <option value="rating">Sort: Rating</option>
+            </select>
+          </div>
+          <div class="bulk-bar" id="bulkBar">
+            <span id="bulkCount"></span>
+            <button type="button" class="mini-btn" data-bulk="trending-on">🔥 Trending ON</button>
+            <button type="button" class="mini-btn" data-bulk="trending-off">Trending OFF</button>
+            <button type="button" class="mini-btn" data-bulk="hindi-on">🇮🇳 Hindi Dub ON</button>
+            <button type="button" class="mini-btn" data-bulk="hindi-off">Hindi Dub OFF</button>
+            <button type="button" class="mini-btn" data-bulk="ongoing">▶ Ongoing</button>
+            <button type="button" class="mini-btn" data-bulk="completed">✔ Completed</button>
+            <button type="button" class="mini-btn danger" data-bulk="delete">🗑 Sab Delete</button>
+            <button type="button" class="mini-btn" data-bulk="clear">Selection Saaf</button>
+          </div>
+          <label style="display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px;margin-bottom:12px;cursor:pointer">
+            <input type="checkbox" id="adminSelectAll" class="admin-check"> Dikh rahe sab titles select karo
+          </label>
           <div id="adminTitleList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">⚠ Reports Inbox — Broken Link Reports</h3>
+          <p class="hint">Users ne jo "video nahi chal raha" report bheji hain, wo yahaan dikhengi.</p>
+          <div id="adminReports"><p class="hint">Reports load ho rahi hain…</p></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="reportsRefresh" style="margin-top:10px">↻ Reports Dobara Load Karo</button>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">💾 Backup — Export / Import</h3>
+          <p class="hint">Poori catalogue (sab anime, seasons, episodes, bhashayein, MP4 URL) ek JSON file mein download karo. Kuch gadbad ho jaye to wahi file import karke sab wapas la sakte ho.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+            <button class="btn btn-cyan btn-sm" type="button" id="exportBtn">⬇ Backup JSON Download Karo</button>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="importFile">Backup file chuno (.json)</label>
+              <input type="file" id="importFile" accept=".json,application/json" style="width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-height:48px"></div>
+            <div class="field"><label for="importMode">Import ka tareeka</label>
+              <select id="importMode">
+                <option value="merge">Merge — backup wale titles add/update karo, baaki rehne do</option>
+                <option value="replace">Replace — purani catalogue hata kar sirf backup wali rakho</option>
+              </select></div>
+          </div>
+          <button class="btn btn-fire btn-sm" type="button" id="importBtn">⬆ Backup Import Karo</button>
         </div>
       </div>
     </section>
@@ -641,6 +787,32 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-fire" type="button" id="exitYes">Haan, Band Karo</button>
       <button class="btn btn-ghost" type="button" id="exitNo">Nahi, Dekhna Hai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal (sab delete ke liye) -->
+<div class="modal" id="confirmModal">
+  <div class="sheet" style="text-align:center">
+    <h3 id="confirmTitle">Pakka?</h3>
+    <p class="sub" id="confirmMsg"></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-danger" type="button" id="confirmYes">🗑 Haan, Delete Karo</button>
+      <button class="btn btn-ghost" type="button" id="confirmNo">Nahi, Rehne Do</button>
+    </div>
+  </div>
+</div>
+
+<!-- MP4 URL test modal (admin) -->
+<div class="modal" id="testModal">
+  <div class="sheet" style="width:min(720px,100%)">
+    <h3 id="testTitle">MP4 URL Test</h3>
+    <p class="sub" id="testSub">Video load ho raha hai…</p>
+    <video id="testVideo" controls playsinline preload="metadata"></video>
+    <p class="hint" id="testUrl" style="word-break:break-all"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn btn-ghost btn-sm" id="testOpenLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">↗ Link Naye Tab Mein Kholo</a>
+      <button class="btn btn-fire btn-sm" type="button" data-close-modal>Band Karo</button>
     </div>
   </div>
 </div>
@@ -1004,7 +1176,7 @@ $("goWatchlist").addEventListener("click",function(){showView("watchlist");});
 $("goDownloads").addEventListener("click",function(){showView("downloads");});
 $("goNotifs").addEventListener("click",function(){openModal("notifModal");});
 $("goReport").addEventListener("click",function(){reportBroken(null);});
-$("adminEntry").addEventListener("click",function(){showView("admin");pushNav({view:"admin"});});
+$("adminEntry").addEventListener("click",function(){showView("admin");pushNav({view:"admin"});renderAdminList();loadReports();});
 $("goHistory").addEventListener("click",function(){renderHistory();showView("history");pushNav({view:"history"});});
 $("notifBtn").addEventListener("click",function(){openModal("notifModal");});
 document.querySelectorAll("[data-close-modal]").forEach(function(b){
@@ -1127,7 +1299,8 @@ function openTrailer(id){
     : '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
   openModal("trailerModal");
 }
-function stopTrailer(){var b=$("trailerBox");if(b)b.innerHTML="";}
+function stopTrailer(){var b=$("trailerBox");if(b)b.innerHTML="";
+  var tv=$("testVideo");if(tv){try{tv.pause();tv.removeAttribute("src");tv.load();}catch(e){}}}
 function shareTitle(t){
   var text="HAPPY ANIME par dekho: "+t.title+(t.hindiDub?" (Hindi Dub)":"")+" 🔥";
   if(navigator.share){navigator.share({title:"HAPPY ANIME",text:text}).catch(function(){});}
@@ -1487,6 +1660,7 @@ function refreshAuthUI(){
   $("profileAuthBtn").innerHTML=user?"Sign Out":'<span class="g-badge"></span> Sign in with Google';
   $("adminEntry").classList.toggle("hidden",!isAdmin);
   renderAdminGate();
+  if(isAdmin){renderAdminList();if(!reportsLoaded)loadReports();}
 }
 function signIn(){
   if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
@@ -1508,6 +1682,45 @@ $("profileAuthBtn").addEventListener("click",function(){
 });
 
 /* ================= Admin ================= */
+function errMsg(err){
+  var m=(err&&err.message)||String(err||"");
+  if(/PERMISSION_DENIED|permission/i.test(m))return "Firebase rules ne mana kar diya — rules mein sirf admin ko write allow hai, apna admin Google account check karo";
+  return m||"kuch gadbad ho gayi";
+}
+function adminWrite(promise,okMsg){
+  return promise.then(function(){if(okMsg)toast(okMsg);})
+    .catch(function(err){toast("Nahi ho paya: "+errMsg(err));throw err;});
+}
+/* Confirm dialog — har delete se pehle */
+var confirmCb=null;
+function confirmAction(title,msg,yesLabel,cb){
+  $("confirmTitle").textContent=title;
+  $("confirmMsg").textContent=msg;
+  $("confirmYes").textContent=yesLabel||"🗑 Haan, Delete Karo";
+  confirmCb=cb;
+  openModal("confirmModal");
+}
+$("confirmYes").addEventListener("click",function(){
+  var cb=confirmCb;confirmCb=null;
+  closeModalEl($("confirmModal"));
+  if(cb)setTimeout(cb,60);
+});
+$("confirmNo").addEventListener("click",function(){confirmCb=null;closeModalEl($("confirmModal"));});
+/* Unsaved changes warning */
+var dirty={title:false,season:false,ep:false};
+function setDirty(which,on){
+  dirty[which]=!!on;
+  var badge=$(which+"Dirty");if(badge)badge.classList.toggle("on",!!on);
+}
+function anyDirty(){return dirty.title||dirty.season||dirty.ep;}
+window.addEventListener("beforeunload",function(e){
+  if(anyDirty()){e.preventDefault();e.returnValue="";}
+});
+[["titleForm","title"],["seasonForm","season"],["episodeForm","ep"]].forEach(function(pair){
+  var f=$(pair[0]);if(!f)return;
+  f.addEventListener("input",function(){setDirty(pair[1],true);});
+  f.addEventListener("change",function(){setDirty(pair[1],true);});
+});
 function renderAdminGate(){
   $("adminGate").innerHTML=isAdmin?"":emptyBox("Admin Panel band hai 🔒",
     user?"Ye panel sirf admin ke Google account se khulta hai.":"Admin panel ke liye admin wale Google account se sign in karo.");
@@ -1524,21 +1737,80 @@ $("fType").addEventListener("change",function(){
 });
 $("fPoster").addEventListener("input",function(){
   var v=$("fPoster").value.trim(),img=$("posterPreview");
-  if(v){img.src=v;img.style.display="block";}else img.style.display="none";
+  $("posterWarn").classList.remove("on");$("posterOk").classList.remove("on");
+  if(v){img.src=v;img.style.display="block";}else{img.removeAttribute("src");img.style.display="none";}
+});
+$("posterPreview").addEventListener("load",function(){
+  if($("fPoster").value.trim()){$("posterWarn").classList.remove("on");$("posterOk").classList.add("on");}
+});
+$("posterPreview").addEventListener("error",function(){
+  if($("fPoster").value.trim()){$("posterOk").classList.remove("on");$("posterWarn").classList.add("on");$("posterPreview").style.display="none";}
 });
 function validUrl(u){return !u||/^https?:\/\/\S+$/i.test(u);}
+var QUALITY_LABEL={"1080p":"1080p HD MP4 URL","720p":"720p MP4 URL","480p":"480p MP4 URL"};
+function testMp4Url(url,label){
+  if(!url){toast("Pehle is box mein MP4 URL daalo, phir Test dabao");return;}
+  if(!validUrl(url)){toast("Ye URL sahi nahi lag raha — https:// se shuru hona chahiye");return;}
+  $("testTitle").textContent="▶ Test: "+label;
+  $("testSub").textContent="Video load ho raha hai… chal jaye to URL theek hai ✔";
+  $("testUrl").textContent=url;
+  $("testOpenLink").href=url;
+  var tv=$("testVideo");
+  tv.oncanplay=function(){$("testSub").textContent="✔ Video chal raha hai — ye MP4 URL theek hai! Duration: "+fmtTime(tv.duration);};
+  tv.onerror=function(){$("testSub").textContent="⚠ Video load nahi hua — URL galat, band, ya MP4 nahi ho sakta hai. Link naye tab mein khol ke bhi check karo.";};
+  tv.src=url;tv.load();
+  openModal("testModal");
+}
 function addLangEntry(containerId,name,urls){
   var box=$(containerId);
   var div=document.createElement("div");
   div.className="lang-entry";
-  div.innerHTML='<div class="lang-head"><input type="text" class="lang-name" placeholder="Bhasha ka naam — jaise Hindi Dub / English / Tamil" value="'+esc(name||"")+'">'+
-    '<button type="button" class="mini-btn lang-remove">✕ Hatao</button></div>'+
-    '<div class="frow">'+QUALITIES.map(function(q){
-      return '<div class="field" style="margin-bottom:0"><label>'+q+' MP4 URL</label><input type="url" class="lang-url" data-q="'+q+'" placeholder="https://…/'+q+'.mp4" value="'+esc((urls&&urls[q])||"")+'"></div>';
-    }).join("")+"</div>";
-  div.querySelector(".lang-remove").addEventListener("click",function(){div.remove();});
+  div.innerHTML='<div class="lang-head"><input type="text" class="lang-name" list="langNameList" placeholder="Bhasha ka naam — jaise Hindi Dub / English / Tamil" value="'+esc(name||"")+'">'+
+    '<button type="button" class="mini-btn lang-duplicate" title="Is bhasha ki copy banao">⧉ Copy</button>'+
+    '<button type="button" class="mini-btn danger lang-remove">✕ Bhasha Hatao</button></div>'+
+    QUALITIES.map(function(q){
+      return '<div class="field"><label>'+QUALITY_LABEL[q]+'</label><div class="url-row">'+
+        '<input type="url" class="lang-url" data-q="'+q+'" placeholder="https://…/'+q+'.mp4" value="'+esc((urls&&urls[q])||"")+'">'+
+        '<button type="button" class="mini-btn lang-test" data-q="'+q+'">▶ Test</button></div></div>';
+    }).join("");
+  div.querySelector(".lang-remove").addEventListener("click",function(){
+    var filled=false;
+    div.querySelectorAll(".lang-url").forEach(function(i){if(i.value.trim())filled=true;});
+    var nm=div.querySelector(".lang-name").value.trim()||"ye bhasha";
+    if(filled)confirmAction("Bhasha hatayein?","\""+nm+"\" aur uske MP4 URL form se hat jayenge. Save karne par hi asal mein delete hoga.","✕ Haan, Hatao",function(){div.remove();setDirty(containerId==="epLangList"?"ep":"title",true);});
+    else div.remove();
+  });
+  div.querySelector(".lang-duplicate").addEventListener("click",function(){
+    var u={};
+    div.querySelectorAll(".lang-url").forEach(function(i){if(i.value.trim())u[i.getAttribute("data-q")]=i.value.trim();});
+    addLangEntry(containerId,(div.querySelector(".lang-name").value.trim()||"Bhasha")+" (Copy)",u);
+    toast("Bhasha ki copy ban gayi — naam badal lo");
+  });
+  div.querySelectorAll(".lang-test").forEach(function(b){
+    b.addEventListener("click",function(){
+      var q=b.getAttribute("data-q");
+      var inp=div.querySelector('.lang-url[data-q="'+q+'"]');
+      var nm=div.querySelector(".lang-name").value.trim()||"Bhasha";
+      testMp4Url(inp.value.trim(),nm+" • "+q);
+    });
+  });
   box.appendChild(div);
+  return div;
 }
+/* Bhasha quick-add chips */
+document.querySelectorAll("[data-lang-quick]").forEach(function(row){
+  var target=row.getAttribute("data-lang-quick");
+  ["Hindi Dub","Japanese","English","Tamil","Telugu","Malayalam","Kannada","Bengali"].forEach(function(nm){
+    var b=document.createElement("button");b.type="button";b.textContent="+ "+nm;
+    b.addEventListener("click",function(){
+      var d=addLangEntry(target,nm,{});
+      setDirty(target==="epLangList"?"ep":"title",true);
+      var first=d.querySelector(".lang-url");if(first)first.focus();
+      d.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    row.appendChild(b);
+  });
+});
 function renderLangEditor(containerId,raw){
   var box=$(containerId);box.innerHTML="";
   var langs=normalizeLangs(raw);
@@ -1569,13 +1841,30 @@ renderLangEditor("epLangList",null);
 function resetTitleForm(){
   $("titleForm").reset();$("fId").value="";
   $("titleFormHeading").textContent="Naya Anime / Movie Add Karo";
+  $("titleSaveBtn").textContent="Save Karo";
   $("titleCancelEdit").classList.add("hidden");
+  $("titleDeleteBtn").classList.add("hidden");
+  $("titleDuplicateBtn").classList.add("hidden");
   $("movieUrlsBox").classList.add("hidden");
   $("posterPreview").style.display="none";
+  $("posterWarn").classList.remove("on");$("posterOk").classList.remove("on");
   $("episodePanel").classList.add("hidden");
+  adminEpTitleId=null;adminSeasonId=null;
   renderLangEditor("movieLangList",null);
+  setDirty("title",false);
 }
-$("titleCancelEdit").addEventListener("click",resetTitleForm);
+$("titleCancelEdit").addEventListener("click",function(){
+  if(dirty.title)confirmAction("Changes chhodein?","Form mein unsaved changes hain. Cancel karne par wo hat jayenge.","Haan, Cancel Karo",resetTitleForm);
+  else resetTitleForm();
+});
+$("titleDeleteBtn").addEventListener("click",function(){
+  var id=$("fId").value;if(!id)return;
+  var t=null;realTitles.forEach(function(x){if(x.id===id)t=x;});
+  confirmDeleteTitle(id,t?t.title:$("fTitle").value);
+});
+$("titleDuplicateBtn").addEventListener("click",function(){
+  var id=$("fId").value;if(id)duplicateTitle(id);
+});
 $("titleForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!isAdmin||!db){toast("Sirf admin save kar sakta hai");return;}
@@ -1604,21 +1893,26 @@ $("titleForm").addEventListener("submit",function(e){
     if(Object.keys(urls).some(function(k){return /hindi/i.test(urls[k].name);}))data.hindiDub=true;
   }
   var id=$("fId").value;
-  var done=function(msg){toast(msg);};
   if(id){
+    if(type==="series")data.movieUrls=null;
     db.ref("titles/"+id).update(data)
-      .then(function(){done("Update ho gaya ✅");openEpisodePanel(id);})
-      .catch(function(err){toast("Save nahi hua: "+err.message);});
+      .then(function(){toast("Update ho gaya ✅");setDirty("title",false);openEpisodePanel(id);})
+      .catch(function(err){toast("Save nahi hua: "+errMsg(err));});
   }else{
-    data.createdAt=Date.now();
+    data.createdAt=Date.now();data.views=0;data.likesCount=0;
     var ref=db.ref("titles").push();
     ref.set(data).then(function(){
-      done("Add ho gaya 🎉 Ab episodes daalo");
+      toast(type==="movie"?"Movie add ho gayi 🎉":"Add ho gaya 🎉 Ab neeche season aur episodes daalo");
       $("fId").value=ref.key;
       $("titleFormHeading").textContent="Edit: "+title;
+      $("titleSaveBtn").textContent="Update Karo";
       $("titleCancelEdit").classList.remove("hidden");
+      $("titleDeleteBtn").classList.remove("hidden");
+      $("titleDuplicateBtn").classList.remove("hidden");
+      setDirty("title",false);
       openEpisodePanel(ref.key);
-    }).catch(function(err){toast("Save nahi hua: "+err.message);});
+      if(type!=="movie")setTimeout(function(){$("episodePanel").scrollIntoView({behavior:"smooth",block:"start"});},350);
+    }).catch(function(err){toast("Save nahi hua: "+errMsg(err));});
   }
 });
 function editTitle(id){
@@ -1633,25 +1927,53 @@ function editTitle(id){
   $("movieUrlsBox").classList.toggle("hidden",t.type!=="movie");
   renderLangEditor("movieLangList",t.movieUrls||null);
   $("titleFormHeading").textContent="Edit: "+t.title;
+  $("titleSaveBtn").textContent="Update Karo";
   $("titleCancelEdit").classList.remove("hidden");
+  $("titleDeleteBtn").classList.remove("hidden");
+  $("titleDuplicateBtn").classList.remove("hidden");
+  setDirty("title",false);
   openEpisodePanel(id);
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function twoTap(btn,fn){
-  if(btn.dataset.armed){fn();return;}
-  btn.dataset.armed="1";var old=btn.textContent;btn.textContent="Pakka delete?";
-  btn.style.background="#e11d48";btn.style.color="#fff";
-  setTimeout(function(){delete btn.dataset.armed;btn.textContent=old;btn.style.background="";btn.style.color="";},3000);
+function confirmDeleteTitle(id,name){
+  var t=null;realTitles.forEach(function(x){if(x.id===id)t=x;});
+  var extra=t&&t.type!=="movie"?(" Iske "+seasonsArray(t).length+" season aur "+epArray(t).length+" episodes bhi saath delete ho jayenge."):"";
+  confirmAction("🗑 \""+(name||"Title")+"\" delete karein?",
+    "Ye poora "+(t&&t.type==="movie"?"movie":"anime")+" hamesha ke liye delete ho jayega."+extra+" Ye wapas nahi aayega (backup ho to import se aa sakta hai).",
+    "🗑 Haan, Delete Karo",
+    function(){deleteTitle(id);});
 }
-function deleteTitle(id,name){
+function deleteTitle(id){
+  if(!isAdmin||!db){toast("Sirf admin delete kar sakta hai");return;}
   db.ref("titles/"+id).remove()
-    .then(function(){toast("Delete ho gaya");if($("fId").value===id)resetTitleForm();})
-    .catch(function(err){toast("Delete nahi hua: "+err.message);});
+    .then(function(){
+      toast("Delete ho gaya 🗑");
+      delete adminSelected[id];
+      if($("fId").value===id||adminEpTitleId===id)resetTitleForm();
+    })
+    .catch(function(err){toast("Delete nahi hua: "+errMsg(err));});
+}
+function cleanCopy(obj){
+  var c=JSON.parse(JSON.stringify(obj||{}));
+  delete c.id;delete c.demo;delete c._id;delete c._seasonId;delete c._seasonNumber;
+  return c;
+}
+function duplicateTitle(id){
+  var t=null;realTitles.forEach(function(x){if(x.id===id)t=x;});
+  if(!t||!db)return;
+  var c=cleanCopy(t);
+  c.title=(t.title||"Title")+" (Copy)";
+  c.createdAt=Date.now();c.views=0;c.likesCount=0;delete c.dailyViews;c.trending=false;
+  var ref=db.ref("titles").push();
+  ref.set(c).then(function(){toast("Duplicate ban gaya ⧉ — \""+c.title+"\"");})
+    .catch(function(err){toast("Duplicate nahi bana: "+errMsg(err));});
 }
 var adminEpTitleId=null, adminSeasonId=null;
 function adminTitle(){var t=null;realTitles.forEach(function(x){if(x.id===adminEpTitleId)t=x;});return t;}
 function openEpisodePanel(id){
+  var changed=adminEpTitleId!==id;
   adminEpTitleId=id;
+  if(changed){adminSeasonId=null;resetSeasonForm();}
   var t=adminTitle();
   if(!t||t.type==="movie"){$("episodePanel").classList.add("hidden");return;}
   $("episodePanel").classList.remove("hidden");
@@ -1663,47 +1985,108 @@ function openEpisodePanel(id){
   if(!$("sId").value)$("sNumber").value=maxNum+1;
   renderAdminSeasons();
   renderAdminEps();
+  if(changed)resetEpForm();
 }
 function renderAdminSeasons(){
   var t=adminTitle();if(!t)return;
   var seasons=seasonsArray(t);
-  $("adminSeasonList").innerHTML=seasons.length?seasons.map(function(sn){
+  $("adminSeasonList").innerHTML=seasons.length?seasons.map(function(sn,idx){
     var count=Object.keys(sn.episodes||{}).length;
-    return '<div class="season-admin-row'+(sn._id===adminSeasonId?" on":"")+'"><div style="flex:1;min-width:140px"><h4>'+esc(sn.title||("Season "+sn.number))+"</h4><p>"+count+" episodes"+(sn._id==="legacy"?" • purane episodes":"")+"</p></div>"+
+    return '<div class="season-admin-row'+(sn._id===adminSeasonId?" on":"")+'"><div style="flex:1;min-width:140px"><h4>'+esc(sn.title||("Season "+sn.number))+"</h4><p>"+count+" episodes"+(sn._id==="legacy"?" • purane episodes (season banane se pehle wale)":"")+"</p></div>"+
       '<button type="button" class="mini-btn" data-season-select="'+esc(sn._id)+'">'+(sn._id===adminSeasonId?"✔ Chuna hua":"Episodes Dekho")+"</button>"+
-      (sn._id!=="legacy"?'<button type="button" class="mini-btn" data-season-edit="'+esc(sn._id)+'">Edit</button>'+
-      '<button type="button" class="mini-btn" data-season-del="'+esc(sn._id)+'">Delete</button>':"")+"</div>";
+      (sn._id!=="legacy"?
+      '<button type="button" class="mini-btn" data-season-up="'+esc(sn._id)+'" '+(idx===0?"disabled":"")+' aria-label="Season upar karo">↑</button>'+
+      '<button type="button" class="mini-btn" data-season-down="'+esc(sn._id)+'" '+(idx===seasons.length-1?"disabled":"")+' aria-label="Season neeche karo">↓</button>'+
+      '<button type="button" class="mini-btn edit" data-season-edit="'+esc(sn._id)+'">✏️ Edit</button>'+
+      '<button type="button" class="mini-btn" data-season-dup="'+esc(sn._id)+'">⧉ Duplicate</button>'+
+      '<button type="button" class="mini-btn danger" data-season-del="'+esc(sn._id)+'">🗑 Delete</button>':"")+"</div>";
   }).join(""):'<p class="hint">Abhi koi season nahi hai — neeche se Season 1 add karo, phir usme episodes daalo.</p>';
   $("adminSeasonList").querySelectorAll("[data-season-select]").forEach(function(b){
-    b.addEventListener("click",function(){adminSeasonId=b.getAttribute("data-season-select");resetEpForm();renderAdminSeasons();renderAdminEps();});
+    b.addEventListener("click",function(){
+      var sid=b.getAttribute("data-season-select");
+      var go=function(){adminSeasonId=sid;resetEpForm();renderAdminSeasons();renderAdminEps();};
+      if(dirty.ep&&sid!==adminSeasonId)confirmAction("Unsaved changes hain","Episode form mein bina save kiye changes hain. Season badalne par wo hat jayenge.","Haan, Season Badlo",go);
+      else go();
+    });
   });
   $("adminSeasonList").querySelectorAll("[data-season-edit]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var sn=seasonsArray(adminTitle()).filter(function(x){return x._id===b.getAttribute("data-season-edit");})[0];
-      if(!sn)return;
-      $("sId").value=sn._id;$("sNumber").value=sn.number;$("sTitle").value=sn.title||"";
-      $("seasonSaveBtn").textContent="Season Update Karo";
-      $("seasonCancelEdit").classList.remove("hidden");
-    });
+    b.addEventListener("click",function(){editSeason(b.getAttribute("data-season-edit"));});
   });
   $("adminSeasonList").querySelectorAll("[data-season-del]").forEach(function(b){
-    b.addEventListener("click",function(){
-      twoTap(b,function(){
-        db.ref("titles/"+adminEpTitleId+"/seasons/"+b.getAttribute("data-season-del")).remove()
-          .then(function(){toast("Season delete ho gaya");if(adminSeasonId===b.getAttribute("data-season-del"))adminSeasonId=null;})
-          .catch(function(err){toast("Delete nahi hua: "+err.message);});
-      });
-    });
+    b.addEventListener("click",function(){confirmDeleteSeason(b.getAttribute("data-season-del"));});
   });
+  $("adminSeasonList").querySelectorAll("[data-season-dup]").forEach(function(b){
+    b.addEventListener("click",function(){duplicateSeason(b.getAttribute("data-season-dup"));});
+  });
+  $("adminSeasonList").querySelectorAll("[data-season-up]").forEach(function(b){
+    b.addEventListener("click",function(){moveSeason(b.getAttribute("data-season-up"),-1);});
+  });
+  $("adminSeasonList").querySelectorAll("[data-season-down]").forEach(function(b){
+    b.addEventListener("click",function(){moveSeason(b.getAttribute("data-season-down"),1);});
+  });
+}
+function editSeason(sid){
+  var sn=seasonsArray(adminTitle()||{}).filter(function(x){return x._id===sid;})[0];
+  if(!sn)return;
+  $("sId").value=sn._id;$("sNumber").value=sn.number;$("sTitle").value=sn.title||"";
+  $("seasonSaveBtn").textContent="Season Update Karo";
+  $("seasonCancelEdit").classList.remove("hidden");
+  $("seasonDeleteBtn").classList.remove("hidden");
+  setDirty("season",false);
+  $("seasonForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function confirmDeleteSeason(sid){
+  var sn=seasonsArray(adminTitle()||{}).filter(function(x){return x._id===sid;})[0];
+  var count=sn?Object.keys(sn.episodes||{}).length:0;
+  confirmAction("🗑 Season delete karein?",
+    "\""+(sn?sn.title:"Season")+"\" aur uske "+count+" episodes hamesha ke liye delete ho jayenge. Baaki seasons rahenge.",
+    "🗑 Haan, Season Delete Karo",
+    function(){
+      db.ref("titles/"+adminEpTitleId+"/seasons/"+sid).remove()
+        .then(function(){
+          toast("Season delete ho gaya 🗑");
+          if(adminSeasonId===sid){adminSeasonId=null;resetEpForm();}
+          if($("sId").value===sid)resetSeasonForm();
+        })
+        .catch(function(err){toast("Delete nahi hua: "+errMsg(err));});
+    });
+}
+function duplicateSeason(sid){
+  var t=adminTitle();if(!t||!db)return;
+  var sn=seasonsArray(t).filter(function(x){return x._id===sid;})[0];
+  if(!sn)return;
+  var maxNum=seasonsArray(t).reduce(function(m,s){return Math.max(m,s.number||0);},0);
+  var data={number:maxNum+1,title:(sn.title||("Season "+sn.number))+" (Copy)",episodes:cleanCopy(sn.episodes||{})};
+  db.ref("titles/"+adminEpTitleId+"/seasons").push().set(data)
+    .then(function(){toast("Season duplicate ban gaya ⧉");})
+    .catch(function(err){toast("Duplicate nahi bana: "+errMsg(err));});
+}
+function moveSeason(sid,dir){
+  var t=adminTitle();if(!t||!db)return;
+  var seasons=seasonsArray(t).filter(function(s){return s._id!=="legacy";});
+  var idx=-1;seasons.forEach(function(s,i){if(s._id===sid)idx=i;});
+  var j=idx+dir;
+  if(idx<0||j<0||j>=seasons.length)return;
+  var tmp=seasons[idx];seasons[idx]=seasons[j];seasons[j]=tmp;
+  var updates={};
+  seasons.forEach(function(s,i){updates["seasons/"+s._id+"/number"]=i+1;});
+  db.ref("titles/"+adminEpTitleId).update(updates)
+    .then(function(){toast("Season ka order badal gaya ↕");})
+    .catch(function(err){toast("Order nahi badla: "+errMsg(err));});
 }
 function resetSeasonForm(){
   $("seasonForm").reset();$("sId").value="";
   $("seasonSaveBtn").textContent="+ Naya Season Add Karo";
   $("seasonCancelEdit").classList.add("hidden");
+  $("seasonDeleteBtn").classList.add("hidden");
   var seasons=seasonsArray(adminTitle()||{});
   $("sNumber").value=seasons.reduce(function(m,sn){return Math.max(m,sn.number||0);},0)+1;
+  setDirty("season",false);
 }
 $("seasonCancelEdit").addEventListener("click",resetSeasonForm);
+$("seasonDeleteBtn").addEventListener("click",function(){
+  var sid=$("sId").value;if(sid)confirmDeleteSeason(sid);
+});
 $("seasonForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!isAdmin||!db||!adminEpTitleId){toast("Pehle title save karo");return;}
@@ -1715,10 +2098,10 @@ $("seasonForm").addEventListener("submit",function(e){
   (sid?ref.update(data):ref.set(data))
     .then(function(){
       toast(sid?"Season update ho gaya ✅":"Naya season add ho gaya 🎉 Ab isme episodes daalo");
-      if(!sid)adminSeasonId=ref.key;
+      if(!sid){adminSeasonId=ref.key;resetEpForm();}
       resetSeasonForm();renderAdminSeasons();renderAdminEps();
     })
-    .catch(function(err){toast("Season save nahi hua: "+err.message);});
+    .catch(function(err){toast("Season save nahi hua: "+errMsg(err));});
 });
 function episodeBasePath(){
   if(adminSeasonId==="legacy")return "titles/"+adminEpTitleId+"/episodes";
@@ -1730,24 +2113,79 @@ function renderAdminEps(){
   $("adminEpHeading").textContent=sn?("Episodes — "+(sn.title||("Season "+sn.number))):"Episodes";
   var eps=sn?seasonEps(sn):[];
   $("adminEpList").innerHTML=!sn?'<p class="hint">Pehle upar se ek season add karo / chuno, phir episode daalo.</p>'
-    :eps.length?eps.map(function(ep){
+    :eps.length?eps.map(function(ep,idx){
     var qs=[];normalizeLangs(ep.languages).forEach(function(l){Object.keys(l.urls).forEach(function(q){qs.push(l.name+" "+q);});});
-    return '<div class="admin-item"><div class="ep-num">'+esc(ep.number)+'</div><div><h4>'+esc(ep.title||("Episode "+ep.number))+"</h4><p>"+esc(qs.join(" • ")||"Koi link nahi")+"</p></div>"+
-      '<div class="acts"><button type="button" class="mini-btn" data-ep-edit="'+esc(ep._id)+'">Edit</button>'+
-      '<button type="button" class="mini-btn" data-ep-del="'+esc(ep._id)+'">Delete</button></div></div>';
+    return '<div class="admin-item"><div class="ep-num">'+esc(ep.number)+'</div><div style="flex:1;min-width:150px"><h4>'+esc(ep.title||("Episode "+ep.number))+"</h4><p>"+esc(qs.join(" • ")||"⚠ Koi MP4 link nahi hai")+"</p></div>"+
+      '<div class="acts">'+
+      '<button type="button" class="mini-btn" data-ep-up="'+esc(ep._id)+'" '+(idx===0?"disabled":"")+' aria-label="Episode upar karo">↑</button>'+
+      '<button type="button" class="mini-btn" data-ep-down="'+esc(ep._id)+'" '+(idx===eps.length-1?"disabled":"")+' aria-label="Episode neeche karo">↓</button>'+
+      '<button type="button" class="mini-btn edit" data-ep-edit="'+esc(ep._id)+'">✏️ Edit</button>'+
+      '<button type="button" class="mini-btn" data-ep-dup="'+esc(ep._id)+'">⧉ Duplicate</button>'+
+      '<button type="button" class="mini-btn danger" data-ep-del="'+esc(ep._id)+'">🗑 Delete</button></div></div>';
   }).join(""):'<p class="hint">Is season mein abhi koi episode nahi hai — neeche se pehla episode add karo.</p>';
   $("adminEpList").querySelectorAll("[data-ep-edit]").forEach(function(b){
     b.addEventListener("click",function(){editEpisode(b.getAttribute("data-ep-edit"));});
   });
   $("adminEpList").querySelectorAll("[data-ep-del]").forEach(function(b){
-    b.addEventListener("click",function(){
-      twoTap(b,function(){
-        db.ref(episodeBasePath()+"/"+b.getAttribute("data-ep-del")).remove()
-          .then(function(){toast("Episode delete ho gaya");})
-          .catch(function(err){toast("Delete nahi hua: "+err.message);});
-      });
-    });
+    b.addEventListener("click",function(){confirmDeleteEpisode(b.getAttribute("data-ep-del"));});
   });
+  $("adminEpList").querySelectorAll("[data-ep-dup]").forEach(function(b){
+    b.addEventListener("click",function(){duplicateEpisode(b.getAttribute("data-ep-dup"));});
+  });
+  $("adminEpList").querySelectorAll("[data-ep-up]").forEach(function(b){
+    b.addEventListener("click",function(){moveEpisode(b.getAttribute("data-ep-up"),-1);});
+  });
+  $("adminEpList").querySelectorAll("[data-ep-down]").forEach(function(b){
+    b.addEventListener("click",function(){moveEpisode(b.getAttribute("data-ep-down"),1);});
+  });
+}
+function epPathFor(ep){
+  if(ep._seasonId==="legacy")return "titles/"+adminEpTitleId+"/episodes/"+ep._id;
+  return "titles/"+adminEpTitleId+"/seasons/"+ep._seasonId+"/episodes/"+ep._id;
+}
+function confirmDeleteEpisode(epId){
+  var ep=episodeById(adminTitle()||{},epId);
+  confirmAction("🗑 Episode delete karein?",
+    "\""+(ep?(ep.title||("Episode "+ep.number)):"Episode")+"\" hamesha ke liye delete ho jayega. Baaki episodes aur anime rahega.",
+    "🗑 Haan, Episode Delete Karo",
+    function(){
+      if(!ep)return;
+      db.ref(epPathFor(ep)).remove()
+        .then(function(){
+          toast("Episode delete ho gaya 🗑");
+          if($("eId").value===epId)resetEpForm();
+        })
+        .catch(function(err){toast("Delete nahi hua: "+errMsg(err));});
+    });
+}
+function duplicateEpisode(epId){
+  var t=adminTitle();if(!t||!db)return;
+  var ep=episodeById(t,epId);if(!ep)return;
+  var sn=seasonsArray(t).filter(function(s){return s._id===ep._seasonId;})[0];
+  var maxNum=sn?seasonEps(sn).reduce(function(m,e){return Math.max(m,e.number||0);},0):(ep.number||0);
+  var c=cleanCopy(ep);
+  c.number=maxNum+1;c.title=(ep.title||("Episode "+ep.number))+" (Copy)";c.createdAt=Date.now();
+  var base=ep._seasonId==="legacy"?"titles/"+adminEpTitleId+"/episodes":"titles/"+adminEpTitleId+"/seasons/"+ep._seasonId+"/episodes";
+  db.ref(base).push().set(c)
+    .then(function(){toast("Episode duplicate ban gaya ⧉ — Episode "+c.number);})
+    .catch(function(err){toast("Duplicate nahi bana: "+errMsg(err));});
+}
+function moveEpisode(epId,dir){
+  var t=adminTitle();if(!t||!db)return;
+  var ep=episodeById(t,epId);if(!ep)return;
+  var sn=seasonsArray(t).filter(function(s){return s._id===ep._seasonId;})[0];
+  if(!sn)return;
+  var eps=seasonEps(sn),idx=-1;
+  eps.forEach(function(e,i){if(e._id===epId)idx=i;});
+  var j=idx+dir;
+  if(idx<0||j<0||j>=eps.length)return;
+  var tmp=eps[idx];eps[idx]=eps[j];eps[j]=tmp;
+  var base=ep._seasonId==="legacy"?"episodes":"seasons/"+ep._seasonId+"/episodes";
+  var updates={};
+  eps.forEach(function(e,i){updates[base+"/"+e._id+"/number"]=i+1;});
+  db.ref("titles/"+adminEpTitleId).update(updates)
+    .then(function(){toast("Episode ka order badal gaya ↕");})
+    .catch(function(err){toast("Order nahi badla: "+errMsg(err));});
 }
 function editEpisode(epId){
   var ep=episodeById(adminTitle()||{},epId);
@@ -1755,17 +2193,42 @@ function editEpisode(epId){
   adminSeasonId=ep._seasonId;
   $("eId").value=epId;$("eNumber").value=ep.number||"";$("eTitle").value=ep.title||"";
   renderLangEditor("epLangList",ep.languages||null);
-  $("epFormHeading").textContent="Episode "+ep.number+" Edit Karo";
+  $("epFormHeading").textContent="✏️ Episode "+ep.number+" Edit Karo";
+  $("epSaveBtn").textContent="Episode Update Karo";
   $("epCancelEdit").classList.remove("hidden");
+  $("epDeleteBtn").classList.remove("hidden");
+  $("epDuplicateBtn").classList.remove("hidden");
+  setDirty("ep",false);
   renderAdminSeasons();renderAdminEps();
+  $("episodeForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function nextEpNumber(){
+  var t=adminTitle();if(!t)return 1;
+  var sn=seasonsArray(t).filter(function(s){return s._id===adminSeasonId;})[0];
+  if(!sn)return 1;
+  return seasonEps(sn).reduce(function(m,e){return Math.max(m,e.number||0);},0)+1;
 }
 function resetEpForm(){
   $("episodeForm").reset();$("eId").value="";
   renderLangEditor("epLangList",null);
   $("epFormHeading").textContent="Naya Episode Add Karo";
+  $("epSaveBtn").textContent="Episode Save Karo";
   $("epCancelEdit").classList.add("hidden");
+  $("epDeleteBtn").classList.add("hidden");
+  $("epDuplicateBtn").classList.add("hidden");
+  $("eNumber").value=nextEpNumber();
+  setDirty("ep",false);
 }
-$("epCancelEdit").addEventListener("click",resetEpForm);
+$("epCancelEdit").addEventListener("click",function(){
+  if(dirty.ep)confirmAction("Changes chhodein?","Episode form mein unsaved changes hain. Cancel karne par wo hat jayenge.","Haan, Cancel Karo",resetEpForm);
+  else resetEpForm();
+});
+$("epDeleteBtn").addEventListener("click",function(){
+  var epId=$("eId").value;if(epId)confirmDeleteEpisode(epId);
+});
+$("epDuplicateBtn").addEventListener("click",function(){
+  var epId=$("eId").value;if(epId)duplicateEpisode(epId);
+});
 $("episodeForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!isAdmin||!db||!adminEpTitleId){toast("Pehle title save karo");return;}
@@ -1780,52 +2243,360 @@ $("episodeForm").addEventListener("submit",function(e){
     var ref=epId?db.ref(episodeBasePath()+"/"+epId):db.ref(episodeBasePath()).push();
     if(!epId)data.createdAt=Date.now();
     (epId?ref.update(data):ref.set(data))
-      .then(function(){toast("Episode save ho gaya 🎉");resetEpForm();})
-      .catch(function(err){toast("Save nahi hua: "+err.message);});
+      .then(function(){
+        toast(epId?"Episode update ho gaya ✅":"Episode save ho gaya 🎉 Agla episode daalne ke liye form taiyaar hai");
+        resetEpForm();
+        if(!epId)$("eTitle").focus();
+      })
+      .catch(function(err){toast("Save nahi hua: "+errMsg(err));});
   }
   if(!adminSeasonId){
     /* Season na ho to Season 1 apne aap bana do */
     var sref=db.ref("titles/"+adminEpTitleId+"/seasons").push();
     sref.set({number:1,title:"Season 1"}).then(function(){adminSeasonId=sref.key;saveEp();})
-      .catch(function(err){toast("Season nahi bana: "+err.message);});
+      .catch(function(err){toast("Season nahi bana: "+errMsg(err));});
   }else saveEp();
 });
 $("announceSave").addEventListener("click",function(){
   if(!isAdmin||!db){toast("Sirf admin announcement badal sakta hai");return;}
   var text=$("announceText").value.trim();
   db.ref("settings/announcement").set(text||null)
-    .then(function(){toast("Announcement save ho gaya 📢");applyAnnouncement(text);})
-    .catch(function(){toast("Announcement save nahi hua — Firebase rules mein settings write admin ko allow karo");});
+    .then(function(){toast(text?"Announcement save ho gaya 📢":"Announcement hata diya");if(text)applyAnnouncement(text);})
+    .catch(function(err){toast("Announcement save nahi hua: "+errMsg(err)+" — Firebase rules mein settings write admin ko allow karo");});
+});
+$("announceClear").addEventListener("click",function(){
+  if(!isAdmin||!db){toast("Sirf admin announcement badal sakta hai");return;}
+  confirmAction("Announcement hatayein?","Users ko upar dikhne wala message hat jayega.","Haan, Hatao",function(){
+    db.ref("settings/announcement").remove()
+      .then(function(){$("announceText").value="";toast("Announcement hata diya");})
+      .catch(function(err){toast("Nahi hata: "+errMsg(err));});
+  });
 });
 function applyAnnouncement(text){
   var banner=$("updateBanner");
   if(text){banner.querySelector("span").innerHTML="<strong>📢 "+esc(text)+"</strong>";banner.style.display="flex";}
 }
+/* ---------- Admin dashboard / list / bulk / reports / backup ---------- */
+var adminSelected={};
+function renderAdminStats(){
+  var el=$("adminStats");if(!el)return;
+  var series=0,movies=0,eps=0,seasons=0,views=0,likes=0,hindi=0,trending=0,ongoing=0,completed=0;
+  realTitles.forEach(function(t){
+    if(t.type==="movie")movies++;else{series++;eps+=epArray(t).length;seasons+=seasonsArray(t).length;}
+    views+=t.views||0;likes+=t.likesCount||0;
+    if(t.hindiDub)hindi++;if(t.trending)trending++;
+    if(t.status==="completed")completed++;else if(t.type!=="movie")ongoing++;
+  });
+  var stats=[
+    [realTitles.length,"Total Titles"],[series,"Anime Series"],[movies,"Movies"],
+    [eps,"Total Episodes"],[seasons,"Seasons"],
+    [Number(views).toLocaleString("en-IN"),"Total Views 👁"],
+    [Number(likes).toLocaleString("en-IN"),"Total Likes ❤️"],
+    [hindi,"Hindi Dub 🇮🇳"],[trending,"Trending 🔥"],
+    [ongoing,"Ongoing ▶"],[completed,"Completed ✔"]
+  ];
+  el.innerHTML=stats.map(function(s){
+    return '<div class="stat-card"><b>'+esc(s[0])+"</b><span>"+esc(s[1])+"</span></div>";
+  }).join("");
+}
+function renderQuickAdd(){
+  var sel=$("quickTitle");if(!sel)return;
+  var keep=sel.value;
+  var series=realTitles.filter(function(t){return t.type!=="movie";});
+  sel.innerHTML=series.length
+    ? series.map(function(t){return '<option value="'+esc(t.id)+'">'+esc(t.title)+" ("+epArray(t).length+" episodes)</option>";}).join("")
+    : '<option value="">— pehle ek series add karo —</option>';
+  if(keep&&series.some(function(t){return t.id===keep;}))sel.value=keep;
+  renderQuickSeasons();
+}
+function renderQuickSeasons(){
+  var sel=$("quickSeason");if(!sel)return;
+  var keep=sel.value;
+  var t=null;realTitles.forEach(function(x){if(x.id===$("quickTitle").value)t=x;});
+  var seasons=t?seasonsArray(t):[];
+  sel.innerHTML=seasons.length
+    ? seasons.map(function(sn){return '<option value="'+esc(sn._id)+'">'+esc(sn.title||("Season "+sn.number))+" ("+Object.keys(sn.episodes||{}).length+" episodes)</option>";}).join("")
+    : '<option value="">— naya season apne aap banega —</option>';
+  if(keep&&seasons.some(function(sn){return sn._id===keep;}))sel.value=keep;
+}
+$("quickTitle").addEventListener("change",renderQuickSeasons);
+$("quickAddEp").addEventListener("click",function(){
+  var id=$("quickTitle").value;
+  if(!id){toast("Pehle ek anime series add karo, phir episode daalo");return;}
+  if(dirty.title&&$("fId").value!==id){toast("Title form mein unsaved changes hain — pehle Save ya Cancel karo");return;}
+  var seasonId=$("quickSeason").value;
+  editTitle(id);
+  if(seasonId)adminSeasonId=seasonId;
+  renderAdminSeasons();renderAdminEps();resetEpForm();
+  setTimeout(function(){
+    $("episodeForm").scrollIntoView({behavior:"smooth",block:"start"});
+    $("eTitle").focus();
+    toast("Episode "+$("eNumber").value+" daalo — bhasha aur teen MP4 box neeche hain");
+  },350);
+});
+$("quickAddSeason").addEventListener("click",function(){
+  var id=$("quickTitle").value;
+  if(!id){toast("Pehle ek anime series add karo");return;}
+  if(dirty.title&&$("fId").value!==id){toast("Title form mein unsaved changes hain — pehle Save ya Cancel karo");return;}
+  editTitle(id);resetSeasonForm();
+  setTimeout(function(){
+    $("seasonForm").scrollIntoView({behavior:"smooth",block:"center"});
+    $("sTitle").focus();
+  },350);
+});
+$("quickNewTitle").addEventListener("click",function(){
+  resetTitleForm();
+  $("titleForm").scrollIntoView({behavior:"smooth",block:"start"});
+  $("fTitle").focus();
+});
+function adminListFiltered(){
+  var q=($("adminSearch").value||"").trim().toLowerCase();
+  var f=$("adminFilter").value, sort=$("adminSort").value;
+  var list=realTitles.filter(function(t){
+    if(q&&(t.title||"").toLowerCase().indexOf(q)<0&&(t.genres||[]).join(" ").toLowerCase().indexOf(q)<0)return false;
+    if(f==="series")return t.type!=="movie";
+    if(f==="movie")return t.type==="movie";
+    if(f==="ongoing")return t.type!=="movie"&&t.status!=="completed";
+    if(f==="completed")return t.status==="completed";
+    if(f==="trending")return !!t.trending;
+    if(f==="hindi")return !!t.hindiDub;
+    if(f==="noepisodes")return t.type!=="movie"&&!epArray(t).length;
+    return true;
+  });
+  if(sort==="views")list.sort(function(a,b){return (b.views||0)-(a.views||0);});
+  else if(sort==="likes")list.sort(function(a,b){return (b.likesCount||0)-(a.likesCount||0);});
+  else if(sort==="title")list.sort(function(a,b){return String(a.title).localeCompare(String(b.title));});
+  else if(sort==="rating")list.sort(function(a,b){return (b.rating||0)-(a.rating||0);});
+  else list.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+  return list;
+}
+function updateBulkBar(){
+  var ids=Object.keys(adminSelected).filter(function(id){
+    return realTitles.some(function(t){return t.id===id;});
+  });
+  $("bulkBar").classList.toggle("on",ids.length>0);
+  $("bulkCount").textContent=ids.length+" title select hue hain:";
+}
 function renderAdminList(){
   var el=$("adminTitleList"); if(!el)return;
+  renderAdminStats();renderQuickAdd();
   if(!realTitles.length){
     el.innerHTML=emptyBox("Abhi real titles nahi hain","Upar form se pehla anime/movie add karo — demo titles apne aap hat jayenge.");
+    $("adminListCount").textContent="";
+    updateBulkBar();
     return;
   }
-  el.innerHTML=realTitles.map(function(t){
-    return '<div class="admin-item">'+posterHTML(t)+"<div><h4>"+esc(t.title)+"</h4><p>"+
-      (t.type==="movie"?"Movie":"Series • "+seasonsArray(t).length+" season • "+epArray(t).length+" episodes • "+(t.status==="completed"?"Completed":"Ongoing"))+
+  var list=adminListFiltered();
+  $("adminListCount").textContent="— "+list.length+" / "+realTitles.length+" dikh rahe hain";
+  el.innerHTML=list.length?list.map(function(t){
+    var langs=t.type==="movie"?normalizeLangs(t.movieUrls).map(function(l){return l.name;}).join(" • "):"";
+    return '<div class="admin-item"><input type="checkbox" class="admin-check" data-admin-check="'+esc(t.id)+'" '+(adminSelected[t.id]?"checked":"")+' aria-label="'+esc(t.title)+' select karo">'+
+      posterHTML(t)+'<div style="flex:1;min-width:170px"><h4>'+esc(t.title)+"</h4><p>"+
+      (t.type==="movie"?"🎬 Movie"+(langs?" • "+esc(langs):" • ⚠ koi MP4 link nahi"):"📺 Series • "+seasonsArray(t).length+" season • "+epArray(t).length+" episodes • "+(t.status==="completed"?"✔ Completed":"▶ Ongoing"))+
       " • 👁 "+Number(t.views||0).toLocaleString("en-IN")+" views • ❤️ "+Number(t.likesCount||0).toLocaleString("en-IN")+
-      (t.schedule?" • 🗓 "+esc(t.schedule):"")+"<br>"+esc((t.genres||[]).join(", "))+"</p></div>"+
-      '<div class="acts"><button type="button" class="mini-btn" data-admin-edit="'+esc(t.id)+'">Edit / Episodes</button>'+
-      '<button type="button" class="mini-btn" data-admin-del="'+esc(t.id)+'">Delete</button></div></div>';
-  }).join("");
+      (t.rating?" • ★ "+esc(t.rating):"")+(t.year?" • "+esc(t.year):"")+
+      (t.schedule?" • 🗓 "+esc(t.schedule):"")+"<br>"+esc((t.genres||[]).join(", ")||"Koi genre nahi")+"</p></div>"+
+      '<div class="acts">'+
+      '<button type="button" class="mini-btn'+(t.trending?" on-toggle":"")+'" data-admin-toggle="trending|'+esc(t.id)+'">🔥 Trending '+(t.trending?"ON":"OFF")+"</button>"+
+      '<button type="button" class="mini-btn'+(t.hindiDub?" on-toggle":"")+'" data-admin-toggle="hindiDub|'+esc(t.id)+'">🇮🇳 Hindi '+(t.hindiDub?"ON":"OFF")+"</button>"+
+      (t.type!=="movie"?'<button type="button" class="mini-btn" data-admin-toggle="status|'+esc(t.id)+'">'+(t.status==="completed"?"✔ Completed":"▶ Ongoing")+"</button>":"")+
+      '<button type="button" class="mini-btn" data-admin-view="'+esc(t.id)+'">👁 Dekho</button>'+
+      '<button type="button" class="mini-btn edit" data-admin-edit="'+esc(t.id)+'">✏️ Edit / Episodes</button>'+
+      '<button type="button" class="mini-btn" data-admin-dup="'+esc(t.id)+'">⧉ Duplicate</button>'+
+      '<button type="button" class="mini-btn danger" data-admin-del="'+esc(t.id)+'">🗑 Delete</button></div></div>';
+  }).join(""):emptyBox("Search/filter mein kuch nahi mila","Search saaf karo ya doosra filter chuno.");
   el.querySelectorAll("[data-admin-edit]").forEach(function(b){
-    b.addEventListener("click",function(){editTitle(b.getAttribute("data-admin-edit"));});
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-admin-edit");
+      if(dirty.title&&$("fId").value!==id)
+        confirmAction("Unsaved changes hain","Title form mein bina save kiye changes hain. Doosra title kholne par wo hat jayenge.","Haan, Khol Do",function(){editTitle(id);});
+      else editTitle(id);
+    });
   });
   el.querySelectorAll("[data-admin-del]").forEach(function(b){
     b.addEventListener("click",function(){
-      var t=findTitle(b.getAttribute("data-admin-del"));
-      twoTap(b,function(){deleteTitle(b.getAttribute("data-admin-del"),t?t.title:"");});
+      var t=null;realTitles.forEach(function(x){if(x.id===b.getAttribute("data-admin-del"))t=x;});
+      confirmDeleteTitle(b.getAttribute("data-admin-del"),t?t.title:"");
     });
   });
-  if(adminEpTitleId&&!$("episodePanel").classList.contains("hidden")){renderAdminSeasons();renderAdminEps();}
+  el.querySelectorAll("[data-admin-dup]").forEach(function(b){
+    b.addEventListener("click",function(){duplicateTitle(b.getAttribute("data-admin-dup"));});
+  });
+  el.querySelectorAll("[data-admin-view]").forEach(function(b){
+    b.addEventListener("click",function(){openDetail(b.getAttribute("data-admin-view"));});
+  });
+  el.querySelectorAll("[data-admin-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=b.getAttribute("data-admin-toggle").split("|"),field=p[0],id=p[1];
+      var t=null;realTitles.forEach(function(x){if(x.id===id)t=x;});
+      if(!t||!db)return;
+      var val=field==="status"?(t.status==="completed"?"ongoing":"completed"):!t[field];
+      var upd={};upd[field]=val;
+      db.ref("titles/"+id).update(upd)
+        .then(function(){toast(field==="status"?("Status: "+val):(field==="trending"?"Trending ":"Hindi Dub ")+(val?"ON 🔥":"OFF"));})
+        .catch(function(err){toast("Nahi hua: "+errMsg(err));});
+    });
+  });
+  el.querySelectorAll("[data-admin-check]").forEach(function(c){
+    c.addEventListener("change",function(){
+      if(c.checked)adminSelected[c.getAttribute("data-admin-check")]=true;
+      else delete adminSelected[c.getAttribute("data-admin-check")];
+      updateBulkBar();
+    });
+  });
+  updateBulkBar();
+  if(adminEpTitleId){
+    var at=adminTitle();
+    if(at&&at.type!=="movie"&&$("episodePanel").classList.contains("hidden")&&$("fId").value===adminEpTitleId)openEpisodePanel(adminEpTitleId);
+    else if(at&&!$("episodePanel").classList.contains("hidden")){renderAdminSeasons();renderAdminEps();}
+  }
 }
+["adminSearch","adminFilter","adminSort"].forEach(function(id){
+  $(id).addEventListener("input",renderAdminList);
+  $(id).addEventListener("change",renderAdminList);
+});
+$("adminSelectAll").addEventListener("change",function(e){
+  adminListFiltered().forEach(function(t){
+    if(e.target.checked)adminSelected[t.id]=true;else delete adminSelected[t.id];
+  });
+  renderAdminList();
+});
+document.querySelectorAll("[data-bulk]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var action=b.getAttribute("data-bulk");
+    var ids=Object.keys(adminSelected).filter(function(id){return realTitles.some(function(t){return t.id===id;});});
+    if(action==="clear"){adminSelected={};$("adminSelectAll").checked=false;renderAdminList();return;}
+    if(!ids.length){toast("Pehle kuch titles tick karke select karo");return;}
+    if(!db)return;
+    if(action==="delete"){
+      confirmAction("🗑 "+ids.length+" titles delete karein?",
+        "Select kiye hue "+ids.length+" titles, unke seasons aur episodes samet hamesha ke liye delete ho jayenge.",
+        "🗑 Haan, Sab Delete Karo",
+        function(){
+          var updates={};ids.forEach(function(id){updates[id]=null;});
+          db.ref("titles").update(updates)
+            .then(function(){toast(ids.length+" titles delete ho gaye 🗑");adminSelected={};$("adminSelectAll").checked=false;})
+            .catch(function(err){toast("Delete nahi hua: "+errMsg(err));});
+        });
+      return;
+    }
+    var field=action.indexOf("trending")===0?"trending":action.indexOf("hindi")===0?"hindiDub":"status";
+    var val=field==="status"?action:(action.slice(-2)==="on");
+    var updates2={};
+    ids.forEach(function(id){updates2[id+"/"+field]=val;});
+    db.ref("titles").update(updates2)
+      .then(function(){toast(ids.length+" titles update ho gaye ✅");})
+      .catch(function(err){toast("Update nahi hua: "+errMsg(err));});
+  });
+});
+/* Reports inbox */
+var reportsLoaded=false;
+function loadReports(){
+  var box=$("adminReports");if(!box||!isAdmin)return;
+  if(!db){box.innerHTML='<p class="hint">Firebase connect nahi hai.</p>';return;}
+  box.innerHTML='<p class="hint">Reports load ho rahi hain…</p>';
+  db.ref("users").once("value").then(function(snap){
+    reportsLoaded=true;
+    var users=snap.val()||{},reports=[];
+    Object.keys(users).forEach(function(uid){
+      var reps=(users[uid]||{}).reports||{};
+      Object.keys(reps).forEach(function(rid){
+        var r=reps[rid]||{};
+        reports.push({uid:uid,rid:rid,title:r.title||"(bina naam)",titleId:r.titleId||null,at:r.at||0,resolved:!!r.resolved});
+      });
+    });
+    reports.sort(function(a,b){return (a.resolved-b.resolved)||(b.at-a.at);});
+    if(!reports.length){
+      box.innerHTML=emptyBox("Koi report nahi hai 🎉","Sab video theek chal rahe hain. User report karega to yahaan dikhega.");
+      return;
+    }
+    box.innerHTML=reports.map(function(r){
+      var when=r.at?new Date(r.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+      return '<div class="report-item'+(r.resolved?" resolved":"")+'"><h4>⚠ '+esc(r.title)+(r.resolved?" — ✔ Solved":"")+"</h4>"+
+        "<p>Broken link report"+(when?" • "+esc(when):"")+"</p>"+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+
+        (r.titleId&&findTitle(r.titleId)?'<button type="button" class="mini-btn edit" data-report-edit="'+esc(r.titleId)+'">✏️ Title Edit Karo</button>':"")+
+        (r.resolved?"":'<button type="button" class="mini-btn" data-report-resolve="'+esc(r.uid)+"|"+esc(r.rid)+'">✔ Solved Mark Karo</button>')+
+        '<button type="button" class="mini-btn danger" data-report-del="'+esc(r.uid)+"|"+esc(r.rid)+'">🗑 Report Delete</button>'+
+        "</div></div>";
+    }).join("");
+    box.querySelectorAll("[data-report-edit]").forEach(function(b){
+      b.addEventListener("click",function(){editTitle(b.getAttribute("data-report-edit"));});
+    });
+    box.querySelectorAll("[data-report-resolve]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.getAttribute("data-report-resolve").split("|");
+        db.ref("users/"+p[0]+"/reports/"+p[1]).update({resolved:true,resolvedAt:Date.now()})
+          .then(function(){toast("Report solved mark ho gayi ✔");loadReports();})
+          .catch(function(err){toast("Nahi hua: "+errMsg(err));});
+      });
+    });
+    box.querySelectorAll("[data-report-del]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.getAttribute("data-report-del").split("|");
+        confirmAction("Report delete karein?","Ye broken-link report inbox se hat jayegi.","🗑 Haan, Delete Karo",function(){
+          db.ref("users/"+p[0]+"/reports/"+p[1]).remove()
+            .then(function(){toast("Report delete ho gayi");loadReports();})
+            .catch(function(err){toast("Delete nahi hua: "+errMsg(err));});
+        });
+      });
+    });
+  }).catch(function(err){
+    box.innerHTML=emptyBox("Reports nahi khul payi 🔒",
+      "Firebase rules abhi admin ko doosre users ki reports padhne nahi de rahe ("+errMsg(err)+"). Reports users ke account mein save hoti hain — rules mein admin ko users read allow karne par yahaan dikhne lagengi. Tab tak koi report khoyi nahi hai.");
+  });
+}
+$("reportsRefresh").addEventListener("click",loadReports);
+/* Backup export / import */
+$("exportBtn").addEventListener("click",function(){
+  if(!isAdmin){toast("Sirf admin backup le sakta hai");return;}
+  var titlesObj={};
+  realTitles.forEach(function(t){titlesObj[t.id]=cleanCopy(t);});
+  var payload={app:"HAPPY ANIME",exportedAt:new Date().toISOString(),titles:titlesObj};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="happy-anime-backup-"+todayKey()+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("Backup download ho gaya 💾 ("+realTitles.length+" titles)");
+});
+$("importBtn").addEventListener("click",function(){
+  if(!isAdmin||!db){toast("Sirf admin import kar sakta hai");return;}
+  var file=$("importFile").files&&$("importFile").files[0];
+  if(!file){toast("Pehle backup .json file chuno");return;}
+  var mode=$("importMode").value;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var parsed;
+    try{parsed=JSON.parse(String(reader.result||""));}
+    catch(e){toast("Ye file sahi JSON nahi hai — backup wali file hi chuno");return;}
+    var raw=parsed&&parsed.titles?parsed.titles:parsed;
+    var obj={};
+    if(Array.isArray(raw)){
+      raw.forEach(function(t,i){if(t&&t.title){var c=cleanCopy(t);obj[t.id||("imported_"+Date.now()+"_"+i)]=c;}});
+    }else if(raw&&typeof raw==="object"){
+      Object.keys(raw).forEach(function(id){
+        var t=raw[id];
+        if(t&&t.title)obj[id]=cleanCopy(t);
+      });
+    }
+    var count=Object.keys(obj).length;
+    if(!count){toast("Is file mein koi title nahi mila");return;}
+    confirmAction(mode==="replace"?"⚠ Poori catalogue replace karein?":"Backup import karein?",
+      mode==="replace"
+        ? "Abhi ke "+realTitles.length+" titles hat jayenge aur sirf backup ke "+count+" titles rahenge. Pehle abhi ka backup download kar lena achha rahega."
+        : "Backup ke "+count+" titles add/update ho jayenge. Baaki titles waise ke waise rahenge.",
+      mode==="replace"?"⚠ Haan, Replace Karo":"⬆ Haan, Import Karo",
+      function(){
+        var op=mode==="replace"?db.ref("titles").set(obj):db.ref("titles").update(obj);
+        op.then(function(){toast("Import ho gaya 🎉 "+count+" titles aa gaye");$("importFile").value="";})
+          .catch(function(err){toast("Import nahi hua: "+errMsg(err));});
+      });
+  };
+  reader.onerror=function(){toast("File padh nahi paya, dobara try karo");};
+  reader.readAsText(file);
+});
 
 /* ================= Settings: Data Saver + App Language ================= */
 function saveSettings(){
