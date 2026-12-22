@@ -57,9 +57,7 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rg
 .icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
 .icon-btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--bg)}
-#authBtn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:9px 18px;font-weight:700;background:#fff;color:#1a1a2e;min-height:44px;white-space:nowrap}
-@media(max-width:560px){#authBtn{padding:7px 10px;font-size:12px;gap:6px}.logo{font-size:18px}.logo small{font-size:8px}.head{gap:7px;padding:10px}.icon-btn{width:40px;height:40px}}
-#authBtn img{width:26px;height:26px;border-radius:50%}
+@media(max-width:560px){.logo{font-size:18px}.logo small{font-size:8px}.head{gap:7px;padding:10px}.icon-btn{width:40px;height:40px}}
 .g-badge{width:20px;height:20px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);display:inline-block;flex:none}
 /* ---------- Banner / sections ---------- */
 .update-banner{margin:14px 0 0;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;
@@ -184,10 +182,44 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
 .menu-item small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
 .menu-item .arr{margin-left:auto;color:var(--muted)}
 /* ---------- Player ---------- */
-#player{position:fixed;inset:0;z-index:120;background:#000;display:none;flex-direction:column}
-#player.on{display:flex}
-.player-stage{position:relative;flex:1;background:#000;overflow:hidden;touch-action:none}
-.player-stage video{width:100%;height:100%;object-fit:contain;background:#000}
+/* Player do mode mein hai:
+   1) Watch mode (default): YouTube/Crunchyroll jaisi chhoti 16:9 screen
+      upar, neeche sirf agla episode. Page scroll hota hai.
+   2) Full screen mode (.fs): immersive — status/nav bar chhupe, video
+      kinare se kinare tak (object-fit:cover, kaali patti nahi), landscape. */
+#player{position:fixed;inset:0;z-index:120;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(800px 460px at 110% -10%,rgba(255,46,136,.25),transparent 60%),
+  radial-gradient(700px 460px at -20% 30%,rgba(0,229,255,.16),transparent 60%),var(--bg)}
+#player.on{display:block}
+#player.fs{overflow:hidden;background:#000}
+.player-stage{position:sticky;top:0;z-index:10;width:min(100%,1100px);margin:0 auto;aspect-ratio:16/9;
+  background:#000;overflow:hidden;touch-action:none}
+#player.fs .player-stage{position:fixed;inset:0;width:100dvw;height:100dvh;max-width:none;margin:0;aspect-ratio:auto}
+#player:fullscreen{overflow:hidden;background:#000}
+#player:fullscreen .player-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
+.player-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#player.fs .player-stage video{object-fit:cover}
+#watchBelow{max-width:1100px;margin:0 auto;padding:18px 16px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#player.fs #watchBelow,#player:fullscreen #watchBelow{display:none}
+.watch-in h2{margin:0 0 4px;font-size:clamp(22px,5vw,32px);line-height:1.15}
+.watch-sub{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+.watch-desc{color:#dcdcf5;line-height:1.65;max-width:720px}
+.watch-next-h{margin:22px 0 4px;font-size:20px}
+.watch-end{margin-top:22px;background:rgba(255,255,255,.06);border:1px dashed var(--line);border-radius:16px;padding:16px;font-weight:600;color:var(--muted)}
+/* Chhoti watch screen par controls thode chhote taaki sab fit aaye */
+@media(max-width:760px){
+  #player:not(.fs) .p-center{gap:6px;padding:0 4px}
+  #player:not(.fs) .p-btn{width:42px;height:42px;font-size:10.5px}
+  #player:not(.fs) .p-btn svg{width:18px;height:18px}
+  #player:not(.fs) .p-btn.main{width:56px;height:56px}
+  #player:not(.fs) .p-btn.main svg{width:25px;height:25px}
+  #player:not(.fs) .p-top{padding:8px 10px}
+  #player:not(.fs) .p-top h3{font-size:14px}
+  #player:not(.fs) .p-bottom{padding:2px 10px 8px}
+  #player:not(.fs) .seek-row input[type=range]{height:26px}
+  #player:not(.fs) .ctl-btn{min-width:38px;height:38px}
+  #player:not(.fs) #nextOverlay{bottom:64px;right:10px;max-width:260px}
+}
 .p-top{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;gap:12px;
   background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);z-index:5;transition:opacity .25s}
 .p-top h3{margin:0;font-size:16px;text-shadow:0 2px 10px #000}
@@ -222,10 +254,16 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
 #unlockBtn{position:absolute;left:16px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none}
 #player.locked #unlockBtn{display:inline-flex}
 /* gear sheet */
-#gearSheet{position:absolute;right:12px;bottom:96px;z-index:9;width:min(340px,calc(100% - 24px));background:rgba(15,15,42,.97);
-  border:1px solid var(--line);border-radius:20px;padding:14px;display:none;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+/* Gear sheet stage ke andar hi rehti hai; options zyada hon to sheet ke
+   andar scroll hota hai aur Quality/Bhasha/Speed tabs upar chipke
+   (sticky) rehte hain — kabhi gayab nahi hote. */
+#gearSheet{position:absolute;right:10px;bottom:64px;z-index:9;width:min(340px,calc(100% - 20px));
+  max-height:calc(100% - 76px);overflow-y:auto;background:rgba(15,15,42,.97);
+  border:1px solid var(--line);border-radius:20px;padding:10px 14px 14px;display:none;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+#player.fs #gearSheet{bottom:88px;max-height:calc(100% - 104px)}
 #gearSheet.on{display:block}
-.gear-tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);border-radius:13px;padding:5px;margin-bottom:12px}
+.gear-tabs{display:flex;gap:6px;background:#23234d;border-radius:13px;padding:5px;margin-bottom:12px;
+  position:sticky;top:0;z-index:2}
 .gear-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font-weight:700;font-size:13px;color:var(--muted);min-height:42px}
 .gear-tabs button.on{background:var(--grad);color:#2a0a12}
 .gear-pane{display:none}.gear-pane.on{display:block}
@@ -268,7 +306,20 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .switch{margin-left:auto;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.12);position:relative;flex:none;min-height:32px}
 .switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .switch.on{background:var(--grad)}.switch.on::after{left:26px}
-#trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+#trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block}
+.btn-trailer{padding:16px 34px;font-size:17.5px;min-height:60px;box-shadow:0 10px 28px rgba(139,92,246,.45)}
+#trailerModal{align-items:center;padding:10px;z-index:160}
+#trailerModal .sheet{width:min(980px,100%);max-height:94dvh;padding:18px}
+#welcomeModal{align-items:center;z-index:180}
+.welcome-sheet{text-align:center;width:min(480px,100%);padding:32px 24px 26px}
+.welcome-logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(32px,9vw,44px);line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-tag{letter-spacing:.28em;font-size:11px;font-weight:700;color:var(--cyan);margin:6px 0 18px}
+.welcome-sheet h3{font-size:26px}
+.welcome-btn{width:100%;justify-content:center;margin-top:12px;padding:16px 20px;font-size:16.5px;min-height:58px}
+.hero-dots{display:flex;gap:7px;margin-top:16px}
+.hero-dots button{width:26px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.35);min-height:8px;padding:0}
+.hero-dots button.on{background:var(--yellow);width:38px}
 .hist-row{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:11px;width:100%;text-align:left;flex-wrap:wrap}
 .hist-row .poster{width:52px;border-radius:9px;flex:none}
 .hist-row h3{margin:0;font-size:15px}.hist-row p{margin:0;color:var(--muted);font-size:12px}
@@ -304,7 +355,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 #testVideo{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
 .lang-quick{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
 .lang-quick button{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;min-height:38px}
-/* Top 10 — Crunchyroll style auto-scroll row, haath se bhi swipe hota hai */
+/* Top 10 row: sirf haath se swipe karne par scroll hoti hai */
 .top10-row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
 .top10-row::-webkit-scrollbar{display:none}
 .top10-row .card{flex:0 0 146px;scroll-snap-align:start}
@@ -312,10 +363,9 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 .top10-row:active{cursor:grabbing}
 /* Forced landscape: native lock na mile to player ko CSS se 90deg ghuma do,
    taaki auto-rotate band ho tab bhi video tedhi full screen hi dikhe */
-#player.force-landscape .player-stage{position:absolute;top:50%;left:50%;flex:none;
-  width:100vh;width:100dvh;height:100vw;height:100dvw;
+#player.fs.force-landscape .player-stage{position:fixed;inset:auto;top:50%;left:50%;
+  width:100vh;width:100dvh;height:100vw;height:100dvw;max-width:none;aspect-ratio:auto;
   transform:translate(-50%,-50%) rotate(90deg)}
-#player:fullscreen{background:#000}
 </style>
 </head>
 <body>
@@ -335,7 +385,6 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
       <span class="dot"></span>
     </button>
-    <button id="authBtn" type="button"><span class="g-badge"></span><span id="authLabel">Sign in with Google</span></button>
   </div>
 </header>
 
@@ -353,7 +402,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <div class="cont-row" id="continueRow"></div>
     </section>
     <section class="home-sec">
-      <div class="sec-head"><span class="bar"></span><h2 id="hTop10">🏆 Top 10 Aaj Ke</h2><p id="hTop10Sub">auto scroll hota hai — haath se bhi swipe karo</p></div>
+      <div class="sec-head"><span class="bar"></span><h2 id="hTop10">🏆 Top 10 Aaj Ke</h2><p id="hTop10Sub">haath se swipe karke dekho</p></div>
       <div class="top10-row" id="top10Grid" aria-label="Top 10 trending anime, side scroll karo"></div>
     </section>
     <section class="home-sec">
@@ -458,7 +507,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
         <h2 id="profileName">Guest User</h2>
         <p id="profileEmail">Google se sign in karke watchlist aur progress save karo</p>
       </div>
-      <button class="btn btn-fire btn-sm" id="profileAuthBtn" type="button"><span class="g-badge"></span> Sign in with Google</button>
+      <button class="btn btn-fire" id="profileAuthBtn" type="button"><span class="g-badge"></span> Sign in with Google</button>
     </div>
     <div class="menu-list">
       <button class="menu-item hidden" id="adminEntry" type="button"><span>🛠 Admin Panel<small>Anime, movie aur episodes add / edit / delete karo</small></span><span class="arr">›</span></button>
@@ -774,6 +823,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
     </div>
     <button class="mini-btn" id="unlockBtn" type="button">🔓 Unlock</button>
   </div>
+  <div id="watchBelow"></div>
 </div>
 
 <!-- Download modal -->
@@ -798,7 +848,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 
 <!-- Trailer modal -->
 <div class="modal" id="trailerModal">
-  <div class="sheet" style="width:min(720px,100%)">
+  <div class="sheet">
     <h3 id="trailerTitle">Trailer</h3>
     <p class="sub">Chhota sa jhalak dekh lo 🍿</p>
     <div id="trailerBox"></div>
@@ -853,6 +903,19 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <button class="btn btn-fire" type="button" id="loginRetryBtn"><span class="g-badge"></span> Dobara Login Karo</button>
       <button class="btn btn-ghost" type="button" data-close-modal>Band Karo</button>
     </div>
+  </div>
+</div>
+
+<!-- Naye user ke liye bada welcome banner: Guest ya Sign up -->
+<div class="modal" id="welcomeModal" role="dialog" aria-label="HAPPY ANIME mein swagat hai">
+  <div class="sheet welcome-sheet">
+    <div class="welcome-logo">HAPPY ANIME</div>
+    <div class="welcome-tag">HINDI DUB &bull; HD</div>
+    <h3>Swagat hai! 🔥</h3>
+    <p class="sub">Anime dekhna shuru karne se pehle batao — Guest account se dekhoge, ya Sign up karke apni watchlist aur progress save karoge?</p>
+    <button class="btn btn-fire welcome-btn" type="button" id="welcomeSignup"><span class="g-badge"></span> Sign Up — Google Gmail se</button>
+    <button class="btn btn-ghost welcome-btn" type="button" id="welcomeGuest">👤 Guest Account se Dekho</button>
+    <p class="hint" style="margin-top:14px">Guest chuna to baad mein Profile tab se kabhi bhi sign in kar sakte ho.</p>
   </div>
 </div>
 
@@ -1059,27 +1122,51 @@ function gridInto(id,list,emptyHTML){
 }
 function emptyBox(title,msg){return '<div class="empty"><h3>'+esc(title)+"</h3><p>"+esc(msg)+"</p></div>";}
 
-/* Top 10 auto-scroll: apne aap aage badhta hai, haath se swipe/touch/hover
-   karne par ruk jata hai aur thodi der baad phir chal padta hai. */
-var top10Hover=false, top10PauseUntil=0;
-function setupTop10AutoScroll(){
-  var row=$("top10Grid"); if(!row||row._autoReady)return; row._autoReady=true;
-  ["pointerdown","touchstart","wheel"].forEach(function(ev){
-    row.addEventListener(ev,function(){top10PauseUntil=Date.now()+4500;},{passive:true});
-  });
-  row.addEventListener("mouseenter",function(){top10Hover=true;});
-  row.addEventListener("mouseleave",function(){top10Hover=false;top10PauseUntil=Date.now()+700;});
-  row.addEventListener("focusin",function(){top10PauseUntil=Date.now()+4500;});
+/* Upar wala hero banner neeche wale Top Trending (Top 10) anime mein
+   ek-ek karke apne aap ghumta hai. Haath se swipe/dot dabane par kuch
+   der ruk jata hai. Neeche wali Top 10 row apne aap scroll NAHI hoti —
+   wo sirf haath se swipe karne par chalti hai. */
+var heroTitles=[], heroIndex=0, heroPauseUntil=0;
+function renderHero(){
+  var hero=heroTitles[heroIndex];
+  if(!hero){$("heroSlot").innerHTML="";return;}
+  var dots=heroTitles.length>1?'<div class="hero-dots" aria-label="Trending anime chuno">'+
+    heroTitles.map(function(t,i){
+      return '<button type="button" data-hero-dot="'+i+'" class="'+(i===heroIndex?"on":"")+'" aria-label="#'+(i+1)+" "+esc(t.title)+'"></button>';
+    }).join("")+"</div>":"";
+  $("heroSlot").innerHTML=
+    '<div class="hero"><div class="hero-in"><div class="hero-poster">'+posterHTML(hero)+"</div>"+
+    '<div><div class="kicker">🔥 #'+(heroIndex+1)+" Trending "+(hero.type==="movie"?"Movie":"Anime")+"</div>"+
+    "<h1>"+esc(hero.title)+"</h1><p>"+esc((hero.description||"").slice(0,150))+"</p>"+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button type="button" class="btn btn-fire" data-open="'+esc(hero.id)+'"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>Abhi Dekho</button>'+
+    '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(hero.id)+'">'+(watchlist[hero.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
+    "</div>"+dots+"</div></div></div>";
+}
+function heroGo(i,manual){
+  if(!heroTitles.length)return;
+  heroIndex=((i%heroTitles.length)+heroTitles.length)%heroTitles.length;
+  if(manual)heroPauseUntil=Date.now()+9000;
+  renderHero();
+}
+function setupHeroRotate(){
+  var slot=$("heroSlot"); if(!slot||slot._heroReady)return; slot._heroReady=true;
+  var tx=null;
+  slot.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
+  slot.addEventListener("touchend",function(e){
+    if(tx===null)return;
+    var dx=e.changedTouches[0].clientX-tx; tx=null;
+    if(Math.abs(dx)>44)heroGo(heroIndex+(dx<0?1:-1),true);
+  },{passive:true});
+  slot.addEventListener("mouseenter",function(){heroPauseUntil=Date.now()+6000;});
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   setInterval(function(){
-    if(document.hidden||top10Hover||Date.now()<top10PauseUntil)return;
+    if(document.hidden||Date.now()<heroPauseUntil)return;
     if(currentView!=="home"||$("player").classList.contains("on"))return;
-    if(row.scrollWidth<=row.clientWidth+12)return;
-    var card=row.querySelector(".card");
-    var step=card?card.getBoundingClientRect().width+14:170;
-    if(row.scrollLeft+row.clientWidth>=row.scrollWidth-8)row.scrollTo({left:0,behavior:"smooth"});
-    else row.scrollBy({left:step,behavior:"smooth"});
-  },2800);
+    if(document.querySelector(".modal.on"))return;
+    if(heroTitles.length<2)return;
+    heroGo(heroIndex+1,false);
+  },4200);
 }
 function renderHome(){
   document.querySelectorAll(".home-sec").forEach(function(sec){
@@ -1087,18 +1174,14 @@ function renderHome(){
   });
   var trending=titles.filter(function(t){return t.trending;});
   if(!trending.length)trending=titles.slice(0,6);
-  var hero=trending[0];
-  $("heroSlot").innerHTML = hero ? (
-    '<div class="hero"><div class="hero-in"><div class="hero-poster">'+posterHTML(hero)+"</div>"+
-    '<div><div class="kicker">🔥 #1 Trending '+(hero.type==="movie"?"Movie":"Anime")+"</div>"+
-    "<h1>"+esc(hero.title)+"</h1><p>"+esc((hero.description||"").slice(0,150))+"</p>"+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-    '<button type="button" class="btn btn-fire" data-open="'+esc(hero.id)+'"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>Abhi Dekho</button>'+
-    '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(hero.id)+'">'+(watchlist[hero.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
-    "</div></div></div></div>") : "";
   var top10=titles.slice().sort(function(a,b){return todayViews(b)-todayViews(a)||popularity(b)-popularity(a)||(b.rating||0)-(a.rating||0);}).slice(0,10);
+  /* Hero banner mein wahi Top Trending anime ghumte hain jo neeche
+     Top 10 row mein hain. */
+  heroTitles=top10;
+  if(heroIndex>=heroTitles.length)heroIndex=0;
+  renderHero();
+  setupHeroRotate();
   $("top10Grid").innerHTML=top10.map(function(t,i){return cardHTML(t,i+1);}).join("");
-  setupTop10AutoScroll();
   gridInto("trendingGrid",trending);
   var recent=titles.slice().sort(function(a,b){return Math.max(b.createdAt||0,latestEpTime(b))-Math.max(a.createdAt||0,latestEpTime(a));}).slice(0,12);
   gridInto("recentGrid",recent);
@@ -1234,9 +1317,10 @@ document.querySelectorAll("[data-back]").forEach(function(b){
 try{history.replaceState({view:"home"},"");history.pushState({view:"home"},"");}catch(e){}
 window.addEventListener("popstate",function(e){
   var popped=navStack.pop();
-  /* Player khula hai to pehle player band, app nahi */
+  /* Player khula hai to pehle full screen band, phir player, app nahi */
   if($("player").classList.contains("on")){
-    closePlayer(true);
+    if(isFs())exitFs();
+    else closePlayer(true);
     return;
   }
   /* Modal khula hai to pehle modal band */
@@ -1277,7 +1361,11 @@ document.querySelectorAll("[data-close-modal]").forEach(function(b){
   b.addEventListener("click",function(){stopTrailer();closeModalEl(b.closest(".modal"));});
 });
 document.querySelectorAll(".modal").forEach(function(m){
-  m.addEventListener("click",function(e){if(e.target===m){stopTrailer();closeModalEl(m);}});
+  m.addEventListener("click",function(e){
+    if(e.target!==m)return;
+    if(m.id==="welcomeModal"){chooseGuest();return;}
+    stopTrailer();closeModalEl(m);
+  });
 });
 $("clearHistoryBtn").addEventListener("click",function(){
   historyItems={};renderHistory();
@@ -1296,6 +1384,7 @@ $("sortSelect").addEventListener("change",function(e){homeSort=e.target.value;re
 /* global click delegation */
 document.addEventListener("click",function(e){
   var el;
+  if(el=e.target.closest("[data-hero-dot]")){heroGo(parseInt(el.getAttribute("data-hero-dot"),10)||0,true);return;}
   if(el=e.target.closest("[data-open]")){openDetail(el.getAttribute("data-open"));return;}
   if(el=e.target.closest("[data-genre]")){openGenre(el.getAttribute("data-genre"));return;}
   if(el=e.target.closest("[data-watchlist]")){toggleWatchlist(el.getAttribute("data-watchlist"));return;}
@@ -1334,7 +1423,7 @@ function openDetail(id,keepScroll){
   }else if(eps.length){
     html+='<button type="button" class="btn btn-fire" data-play="'+esc(t.id)+"|"+esc(eps[0]._id)+'">▶ Episode 1 Dekho</button>';
   }
-  if(t.trailer)html+='<button type="button" class="btn btn-cyan" data-trailer="'+esc(t.id)+'">🎞 Trailer</button>';
+  if(t.trailer)html+='<button type="button" class="btn btn-cyan btn-trailer" data-trailer="'+esc(t.id)+'">🎞 Trailer Dekho</button>';
   html+='<button type="button" class="btn '+(liked?"btn-fire":"btn-ghost")+'" data-like="'+esc(t.id)+'">'+(liked?"❤️ Liked":"🤍 Like")+" ("+Number(t.likesCount||0).toLocaleString("en-IN")+")</button>"+
         '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(t.id)+'">'+(watchlist[t.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
         '<button type="button" class="btn btn-ghost" id="shareBtn">↗ Share</button>'+
@@ -1475,42 +1564,122 @@ function pickAutoQuality(quals){
   for(var i=0;i<QUALITIES.length;i++)if(quals.indexOf(QUALITIES[i])>=0)return QUALITIES[i];
   return quals[0];
 }
-/* Screen tedhi (landscape) full screen — kuch bhi ho jaye.
-   Pehle CSS se player ko 90deg ghuma dete hain taaki video turant tedhi
-   dikhe; phir native fullscreen + orientation lock try karte hain. Native
-   lock mil jaye to screen khud tedhi ho jati hai aur CSS wala ghumav
-   resize par apne aap hat jata hai. Lock na mile (auto-rotate band,
-   webview/APK wrapper mana kare) to CSS wala tedha player hi chalta
-   rehta hai — video kabhi seedhi chhoti screen par nahi atkti. */
+/* Full screen sirf full-screen button dabane par hota hai — episode
+   dabane par pehle chhoti watch screen aati hai.
+   Full screen = immersive: status bar aur navigation bar chhupe
+   (requestFullscreen navigationUI:"hide"), video kinare se kinare
+   tak (CSS .fs mein object-fit:cover — kaali patti nahi), aur screen
+   tedhi (landscape) lock. Native lock na mile (auto-rotate band,
+   webview/APK wrapper mana kare) to CSS se player ko 90deg ghuma dete
+   hain taaki video phir bhi tedhi full screen hi dikhe. */
+/* Full screen kabhi atakta nahi: handler turant wapas aa jata hai,
+   chahe native fullscreen mile, mana ho, ya jawab hi na aaye.
+   Har promise ke saath timeout race hai, dobara ghusne par guard hai,
+   aur resize/orientation par debounced sync hai — koi loop nahi. */
+var nativeFs=false, fsExiting=false, fsSyncTimer=null, watchScrollTop=0, fsGen=0, nativeGen=0;
+function isFs(){return $("player").classList.contains("fs");}
 function syncForceLandscape(){
-  var on=$("player").classList.contains("on");
-  var portrait=window.innerHeight>window.innerWidth;
-  $("player").classList.toggle("force-landscape",!!(on&&portrait));
+  var el=$("player");
+  var want=!!(el.classList.contains("on")&&el.classList.contains("fs")&&window.innerHeight>window.innerWidth);
+  /* Sirf tab badlo jab sach mein badalna ho — layout loop nahi banta */
+  if(el.classList.contains("force-landscape")!==want)el.classList.toggle("force-landscape",want);
 }
-function goFullscreenLandscape(){
-  syncForceLandscape();
+function scheduleFsSync(){
+  if(fsSyncTimer)return;
+  fsSyncTimer=setTimeout(function(){fsSyncTimer=null;syncForceLandscape();},120);
+}
+function fsWithTimeout(p,ms){
+  return Promise.race([Promise.resolve(p),
+    new Promise(function(res){setTimeout(function(){res("fs-timeout");},ms);})]);
+}
+function lockLandscape(){
   try{
-    var el=$("player"), req=null;
-    if(el.requestFullscreen)req=el.requestFullscreen();
-    else if(el.webkitRequestFullscreen)req=el.webkitRequestFullscreen();
-    var lock=function(){
-      try{
-        if(screen.orientation&&screen.orientation.lock){
-          var p=screen.orientation.lock("landscape");
-          if(p&&p.then)p.then(syncForceLandscape).catch(syncForceLandscape);
-        }
-      }catch(e){/* lock na mile to CSS wala tedha player hai hi */}
-      syncForceLandscape();
-    };
-    if(req&&req.then)req.then(lock).catch(function(){lock();});
-    else lock();
-  }catch(e){syncForceLandscape();}
-  setTimeout(syncForceLandscape,400);
-  setTimeout(syncForceLandscape,1000);
+    if(screen.orientation&&screen.orientation.lock){
+      var p=null;
+      try{p=screen.orientation.lock("landscape");}catch(e){p=null;}
+      if(p&&p.then)fsWithTimeout(p,900).then(scheduleFsSync,scheduleFsSync);
+    }
+  }catch(e){/* lock na mile to CSS wala tedha player hai hi */}
+  scheduleFsSync();
 }
-window.addEventListener("resize",syncForceLandscape);
-window.addEventListener("orientationchange",function(){setTimeout(syncForceLandscape,120);});
-document.addEventListener("fullscreenchange",function(){setTimeout(syncForceLandscape,120);});
+function enterFs(){
+  if(isFs())return; /* pehle se full screen hai to dobara enter nahi */
+  fsExiting=false;
+  var gen=++fsGen;
+  var el=$("player");
+  watchScrollTop=el.scrollTop||0;
+  el.classList.add("fs");
+  syncForceLandscape(); pokeUI();
+  var req=null;
+  try{
+    if(el.requestFullscreen){
+      try{req=el.requestFullscreen({navigationUI:"hide"});}
+      catch(e){try{req=el.requestFullscreen();}catch(e2){req=null;}}
+    }else if(el.webkitRequestFullscreen){
+      try{req=el.webkitRequestFullscreen();}catch(e){req=null;}
+    }
+  }catch(e){req=null;}
+  /* Der se aaya jawab purana ho to use phenk do — user exit kar chuka
+     ho to full screen/orientation wapas nahi aana chahiye. */
+  function stale(){
+    if(gen===fsGen&&isFs())return false;
+    /* Naya enter chal raha hai to full screen usi ka hai — purana
+       jawab use band nahi karega, warna doosra enter marr jata hai. */
+    if(gen!==fsGen&&isFs())return true;
+    try{if(document.fullscreenElement)document.exitFullscreen().catch(function(){});}catch(e){}
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+    return true;
+  }
+  if(req&&req.then){
+    /* Timeout ke baad der se settle ho to bhi purana jawab saaf karo */
+    req.then(function(){stale();},function(){stale();});
+    fsWithTimeout(req,1500).then(function(r){
+      if(stale())return;
+      if(r==="fs-timeout"){lockLandscape();return;} /* jawab nahi aaya — CSS wala tedha full screen chalega */
+      nativeFs=!!document.fullscreenElement; nativeGen=gen; lockLandscape();
+    },function(){
+      if(stale())return;
+      /* navigationUI wala tareeka mana ho to ek baar saada try karo,
+         wo bhi timeout ke saath */
+      var r2=null;
+      try{r2=el.requestFullscreen?el.requestFullscreen():null;}catch(e){r2=null;}
+      if(r2&&r2.then){r2.then(function(){stale();},function(){stale();});fsWithTimeout(r2,1500).then(
+        function(){if(stale())return;nativeFs=!!document.fullscreenElement;nativeGen=gen;lockLandscape();},
+        function(){if(stale())return;nativeFs=false;lockLandscape();});}
+      else lockLandscape();
+    });
+  }else lockLandscape();
+  scheduleFsSync();
+}
+function exitFs(){
+  var el=$("player");
+  if(!isFs()&&!document.fullscreenElement)return;
+  fsGen++; /* pending enter ke jawab ab purane ho gaye */
+  fsExiting=true;
+  el.classList.remove("fs","force-landscape");
+  nativeFs=false;
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+  try{
+    if(document.fullscreenElement){
+      var p=document.exitFullscreen();
+      if(p&&p.then)fsWithTimeout(p,1200).then(
+        function(){fsExiting=false;},function(){fsExiting=false;});
+      else fsExiting=false;
+    }else fsExiting=false;
+  }catch(e){fsExiting=false;}
+  /* Chhoti watch screen wapas, wahi scroll jagah par */
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){el.scrollTop=watchScrollTop||0;});
+  pokeUI();
+}
+window.addEventListener("resize",scheduleFsSync);
+window.addEventListener("orientationchange",scheduleFsSync);
+document.addEventListener("fullscreenchange",function(){
+  if(fsExiting){scheduleFsSync();return;}
+  /* User ne system back/gesture se native fullscreen band kiya to
+     watch screen par wapas aa jao, player band mat karo. */
+  if(!document.fullscreenElement&&nativeFs&&nativeGen===fsGen&&isFs())exitFs();
+  else scheduleFsSync();
+});
 function countView(t){
   t.views=(t.views||0)+1;
   t.dailyViews=t.dailyViews||{};
@@ -1532,9 +1701,14 @@ function startPlayback(titleId,epId){
   playState.quality="Auto"; playState.speed=1;
   var label="Movie";
   if(epId!=="movie"){var ep=episodeById(t,epId);if(ep)label="Season "+ep._seasonNumber+" • Episode "+ep.number+(ep.title?" • "+ep.title:"");}
+  playState.label=label;
   $("playerTitle").textContent=t.title;
   $("playerSub").textContent=label;
   $("player").classList.add("on");
+  /* Naya episode khula hai to chhoti watch screen se shuru karo.
+     Pehle se full screen mein agla episode chalaya to full screen
+     waisa hi rehta hai. */
+  if(!alreadyOpen)$("player").classList.remove("fs","force-landscape");
   $("player").classList.remove("locked","hide-ui");
   $("gearSheet").classList.remove("on");
   hideNext();
@@ -1542,9 +1716,34 @@ function startPlayback(titleId,epId){
   countView(t);
   recordHistory(t,epId,label);
   loadSource(progress[t.id+"__"+epId]||0,true);
-  updateEpButtons(); renderGear(); pokeUI();
-  /* Episode dabate hi full screen + tedhi (landscape) lock */
-  goFullscreenLandscape();
+  updateEpButtons(); renderGear(); renderWatchBelow(); pokeUI();
+  if(!isFs())$("player").scrollTop=0;
+}
+/* Watch screen mein video ke neeche: title, jaankari aur SIRF agla
+   episode (Ep1 chal raha hai to neeche sirf Ep2, Ep2 par sirf Ep3).
+   Aakhri episode par koi agla nahi — message dikhta hai. */
+function renderWatchBelow(){
+  var t=playState.title, box=$("watchBelow");
+  if(!t||!box)return;
+  var n=epNeighbours();
+  var meta=[playState.label||"",
+    "👁 "+Number(t.views||0).toLocaleString("en-IN")+" views",
+    "❤️ "+Number(t.likesCount||0).toLocaleString("en-IN")+" likes",
+    (t.genres||[]).slice(0,3).join(" • ")].filter(Boolean).join("  •  ");
+  var html='<div class="watch-in"><h2>'+esc(t.title)+'</h2><p class="watch-sub">'+esc(meta)+"</p>";
+  if(t.description)html+='<p class="watch-desc">'+esc(t.description)+"</p>";
+  if(n.next){
+    var langNames=normalizeLangs(n.next.languages).map(function(l){return l.name;}).join(" • ");
+    html+='<h3 class="watch-next-h">⏭ Agla Episode</h3><div class="ep-list"><div class="ep">'+
+      '<div class="ep-num">'+esc(n.next.number)+"</div><div><h4>"+esc(n.next.title||("Episode "+n.next.number))+"</h4>"+
+      "<p>"+esc(langNames||"Video")+"</p></div>"+
+      '<div class="acts"><button type="button" class="mini-btn play" data-play="'+esc(t.id)+"|"+esc(n.next._id)+'">▶ Play</button>'+
+      '<button type="button" class="mini-btn" data-download="'+esc(t.id)+"|"+esc(n.next._id)+'">⬇ Download</button></div></div></div>';
+  }else if(playState.epId!=="movie"){
+    html+='<p class="watch-end">🎉 Ye aakhri episode hai. Naya episode aate hi yahin dikhega!</p>';
+  }
+  html+="</div>";
+  box.innerHTML=html;
 }
 function loadSource(resumeAt,autoplay){
   var lang=currentLang();
@@ -1572,7 +1771,8 @@ function closePlayer(fromPop){
   }
   saveProgress(true);
   video.pause(); video.removeAttribute("src"); video.load();
-  $("player").classList.remove("on","locked","force-landscape");
+  $("player").classList.remove("on","locked","force-landscape","fs");
+  nativeFs=false; fsExiting=false; fsGen++;
   hideNext();
   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
   if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
@@ -1650,13 +1850,31 @@ function saveProgress(force){
   if(user&&db&&(force||true))db.ref("users/"+user.uid+"/progress/"+key).set(sec||null).catch(function(){});
 }
 /* gear */
-$("gearBtn").addEventListener("click",function(e){e.stopPropagation();$("gearSheet").classList.toggle("on");renderGear();pokeUI(true);});
+function setGearTab(name){
+  document.querySelectorAll("[data-gear]").forEach(function(x){
+    x.classList.toggle("on",x.getAttribute("data-gear")===name);
+  });
+  ["quality","language","speed"].forEach(function(p){
+    $("gear-"+p).classList.toggle("on",p===name);
+  });
+  /* Sheet upar se shuru ho taaki teeno tabs hamesha saamne dikhen */
+  $("gearSheet").scrollTop=0;
+}
+$("gearBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  var sheet=$("gearSheet"), opening=!sheet.classList.contains("on");
+  sheet.classList.toggle("on");
+  if(opening){renderGear();setGearTab("quality");}
+  pokeUI(true);
+});
 document.querySelectorAll("[data-gear]").forEach(function(b){
-  b.addEventListener("click",function(){
-    document.querySelectorAll("[data-gear]").forEach(function(x){x.classList.toggle("on",x===b);});
-    ["quality","language","speed"].forEach(function(p){$("gear-"+p).classList.toggle("on",p===b.getAttribute("data-gear"));});
+  b.addEventListener("click",function(e){
+    e.stopPropagation();
+    setGearTab(b.getAttribute("data-gear"));
+    pokeUI(true);
   });
 });
+$("gearSheet").addEventListener("click",function(e){e.stopPropagation();pokeUI(true);});
 function renderGear(){
   if(!playState.title)return;
   var src=sourcesFor(playState.title,playState.epId);
@@ -1702,15 +1920,15 @@ function renderGear(){
 /* fullscreen / lock / download / report */
 $("fsBtn").addEventListener("click",function(e){
   e.stopPropagation();
-  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
-  else goFullscreenLandscape();
+  if(isFs())exitFs();
+  else enterFs();
 });
 $("lockBtn").addEventListener("click",function(e){e.stopPropagation();$("player").classList.add("locked");toast("Screen lock ho gayi 🔒");});
 $("unlockBtn").addEventListener("click",function(){$("player").classList.remove("locked");pokeUI();});
 $("playerDownload").addEventListener("click",function(e){e.stopPropagation();if(!playState.title)return;
-  if(document.fullscreenElement){document.exitFullscreen().catch(function(){});setTimeout(function(){openDownload(playState.title.id,playState.epId);},250);}
+  if(isFs()){exitFs();setTimeout(function(){openDownload(playState.title.id,playState.epId);},250);}
   else openDownload(playState.title.id,playState.epId);});
-$("playerReport").addEventListener("click",function(e){e.stopPropagation();reportBroken(playState.title);});
+$("playerReport").addEventListener("click",function(e){e.stopPropagation();if(isFs())exitFs();reportBroken(playState.title);});
 /* tap / double-tap / swipe */
 var lastTap=0,lastTapX=0,touchStart=null;
 function pokeUI(stay){
@@ -1769,16 +1987,44 @@ document.addEventListener("keydown",function(e){
   if(e.key===" "){e.preventDefault();togglePlay();}
   if(e.key==="ArrowRight")seekBy(10,"+10s");
   if(e.key==="ArrowLeft")seekBy(-10,"-10s");
-  if(e.key==="Escape")closePlayer();
+  if(e.key==="Escape"){if(isFs())exitFs();else closePlayer();}
 });
 
 /* ================= Auth ================= */
+/* Sign in ka option har jagah nahi dikhta. Naya user pehli baar app
+   khole to bada welcome banner aata hai: Guest account ya Sign up.
+   Sign up chune tab Google Gmail login khulta hai. Guest chune to
+   sign-in ka option sirf Profile tab mein dikhta hai. Choice yaad
+   rehti hai, banner dobara nahi aata. Login ho chuke user ko banner
+   kabhi nahi dikhta. */
+var bootAt=Date.now(), authKnown=false, welcomeChoice=null;
+try{welcomeChoice=localStorage.getItem("ha_welcome_choice");}catch(e){}
+function saveWelcomeChoice(v){
+  welcomeChoice=v;
+  try{localStorage.setItem("ha_welcome_choice",v);}catch(e){}
+}
+function maybeShowWelcome(){
+  if(user||welcomeChoice||!authKnown)return;
+  var delay=Math.max(0,2150-(Date.now()-bootAt)); /* splash ke baad */
+  setTimeout(function(){
+    if(!user&&!welcomeChoice)$("welcomeModal").classList.add("on");
+  },delay);
+}
+function chooseGuest(){
+  saveWelcomeChoice("guest");
+  $("welcomeModal").classList.remove("on");
+  toast("Guest account se dekh rahe ho 👤 Sign in Profile tab mein milega");
+}
+$("welcomeGuest").addEventListener("click",chooseGuest);
+$("welcomeSignup").addEventListener("click",function(){
+  $("welcomeModal").classList.remove("on");
+  signIn(); /* login safal hote hi choice "signup" save ho jati hai */
+});
 function refreshAuthUI(){
   var wasAdmin=isAdmin;
   checkAdmin(user&&user.email).then(function(ok){
     if(isAdmin!==ok){isAdmin=ok;refreshAuthUI();}
   });
-  $("authLabel").textContent=user?(user.displayName||user.email||"Profile"):"Sign in with Google";
   $("profileName").textContent=user?(user.displayName||"Anime Fan"):"Guest User";
   $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Google se sign in karke watchlist aur progress save karo";
   $("profileAvatar").innerHTML=user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc(user?(user.displayName||"A").charAt(0):"?");
@@ -1834,7 +2080,7 @@ function signIn(){
   if(signingIn)return;
   if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
   signingIn=true;
-  $("authBtn").disabled=true;$("profileAuthBtn").disabled=true;
+  $("profileAuthBtn").disabled=true;
   var provider=new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({prompt:"select_account"});
   /* Popup click ke turant baad, bina kisi wait ke khulta hai taaki
@@ -1855,14 +2101,13 @@ function signIn(){
     .catch(function(err){loginErrorHelp(err);})
     .then(function(){
       signingIn=false;
-      $("authBtn").disabled=false;$("profileAuthBtn").disabled=false;
+      $("profileAuthBtn").disabled=false;
     });
 }
 $("loginRetryBtn").addEventListener("click",function(){
   closeModalEl($("loginModal"));
   signIn();
 });
-$("authBtn").addEventListener("click",function(){ if(user)showView("profile"); else signIn(); });
 $("profileAuthBtn").addEventListener("click",function(){
   if(user&&auth){auth.signOut().then(function(){toast("Sign out ho gaya");}).catch(function(){toast("Sign out nahi hua, dobara try karo");});}
   else if(user){toast("Login abhi available nahi hai — internet check karo");}
@@ -2882,7 +3127,7 @@ $("dataSaverSwitch").addEventListener("click",function(){
   if(playState.title&&$("player").classList.contains("on"))loadSource(video.currentTime,false);
 });
 var I18N=[
- ["🏆 Top 10 Aaj Ke","🏆 Top 10 Today"],["auto scroll hota hai — haath se bhi swipe karo","auto-scrolls — swipe it yourself too"],
+ ["🏆 Top 10 Aaj Ke","🏆 Top 10 Today"],["haath se swipe karke dekho","swipe sideways to browse"],
  ["sabse zyada dekhe jaane wale","most watched"],["🆕 Recently Added","🆕 Recently Added"],
  ["jo sabse naya aaya","freshly added"],["series aur movies, sab ek jagah","series and movies, all in one place"],
  ["naya episode sabse pehle","newest episodes first"],["apni bhasha mein maza","enjoy in your language"],
@@ -2925,9 +3170,13 @@ function initFirebase(){
     if(typeof firebase==="undefined")throw new Error("Firebase load nahi hua");
     firebase.initializeApp(firebaseConfig);
     auth=firebase.auth(); db=firebase.database(); fbReady=true;
-    /* Login yaad rahe (browserLocalPersistence). Jahan browser storage
-       band/partitioned ho, wahan inMemoryPersistence par gir jao taaki
-       login crash na ho — bas app band karne par dobara login lagega. */
+    /* Login yaad rahe (browserLocalPersistence). Ek hi Gmail — admin
+       wala bhi — teen ya zyada phone par ek saath login reh sakta hai:
+       app mein koi single-session wala logic nahi hai, ek phone par
+       login karne se doosra phone kabhi logout nahi hota. Jahan
+       browser storage band/partitioned ho, wahan inMemoryPersistence
+       par gir jao taaki login crash na ho — bas app band karne par
+       dobara login lagega. */
     try{
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
         .catch(function(){
@@ -2937,6 +3186,7 @@ function initFirebase(){
     }catch(e){/* purane browser mein bhi app rukni nahi chahiye */}
   }catch(e){
     fbReady=false;
+    authKnown=true; maybeShowWelcome();
     toast("Online catalogue load nahi ho paya — demo dikh raha hai");
     return;
   }
@@ -2960,7 +3210,10 @@ function initFirebase(){
     if(v){applyAnnouncement(v);if(isAdmin)$("announceText").value=v;}
   },function(){/* announcement na mile to default banner */});
   auth.onAuthStateChanged(function(u){
-    user=u; refreshAuthUI();
+    user=u; authKnown=true;
+    if(u){saveWelcomeChoice("signup");$("welcomeModal").classList.remove("on");}
+    else maybeShowWelcome();
+    refreshAuthUI();
     if(u&&userListenersFor!==u.uid){
       userListenersFor=u.uid;
       db.ref("users/"+u.uid+"/watchlist").on("value",function(s){watchlist=s.val()||{};renderHome();renderWatchlist();});
@@ -2982,6 +3235,7 @@ function initFirebase(){
 renderAll();
 refreshAuthUI();
 initFirebase();
+setTimeout(function(){if(!authKnown){authKnown=true;maybeShowWelcome();}},4500);
 })();
 </script>
 </body>
