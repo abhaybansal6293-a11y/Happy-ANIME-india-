@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>HAPPY ANIME — Hindi Dub Anime Dekho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{
+  --bg:#07071a; --bg2:#0e0e2b; --card:#16163a; --card2:#1d1d4d;
+  --ink:#ffffff; --muted:#b9b9e6; --line:rgba(255,255,255,.12);
+  --pink:#ff2e88; --orange:#ff8a00; --yellow:#ffd60a; --cyan:#00e5ff; --violet:#8b5cf6; --green:#22e584;
+  --grad:linear-gradient(92deg,var(--pink),var(--orange) 55%,var(--yellow));
+  --grad2:linear-gradient(92deg,var(--cyan),var(--violet),var(--pink));
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:
+  radial-gradient(900px 500px at 110% -10%,rgba(255,46,136,.28),transparent 60%),
+  radial-gradient(800px 500px at -20% 20%,rgba(0,229,255,.18),transparent 60%),
+  radial-gradient(700px 600px at 50% 115%,rgba(139,92,246,.25),transparent 60%),
+  var(--bg);
+  color:var(--ink);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:var(--cyan)}
+h1,h2,h3,.display{font-family:"Baloo 2",Poppins,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;z-index:200;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(700px 420px at 50% 30%,rgba(255,46,136,.35),transparent 65%),radial-gradient(600px 400px at 80% 90%,rgba(0,229,255,.25),transparent 60%),#050514;
+  transition:opacity .25s ease}
+#splash.gone{opacity:0;pointer-events:none}
+.splash-letters{display:flex;flex-wrap:wrap;justify-content:center;padding:0 12px;max-width:100vw}
+.splash-letters span{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(40px,10vw,96px);line-height:1;
+  opacity:0;transform:translateY(34px) scale(.6) rotate(-6deg);animation:pop .38s cubic-bezier(.2,1.6,.4,1) forwards;
+  text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.splash-letters .sp{width:.45em}
+@keyframes pop{to{opacity:1;transform:none}}
+.splash-tag{color:var(--muted);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:0;animation:pop .4s ease 1.15s forwards}
+#splashSkip{background:rgba(255,255,255,.14);border:1px solid var(--line);border-radius:999px;padding:10px 26px;font-weight:700;color:#fff}
+@media (prefers-reduced-motion:reduce){.splash-letters span,.splash-tag,#splashSkip{animation-duration:.01s;animation-delay:0s}}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(7,7,26,.78);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1180px;margin:0 auto}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.logo small{display:block;font-size:10px;letter-spacing:.28em;color:var(--cyan);-webkit-text-fill-color:var(--cyan);font-family:Poppins,sans-serif;font-weight:700}
+.head .spacer{flex:1}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--bg)}
+#authBtn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:9px 18px;font-weight:700;background:#fff;color:#1a1a2e;min-height:44px;white-space:nowrap}
+@media(max-width:560px){#authBtn{padding:7px 10px;font-size:12px;gap:6px}.logo{font-size:18px}.logo small{font-size:8px}.head{gap:7px;padding:10px}.icon-btn{width:40px;height:40px}}
+#authBtn img{width:26px;height:26px;border-radius:50%}
+.g-badge{width:20px;height:20px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);display:inline-block;flex:none}
+/* ---------- Banner / sections ---------- */
+.update-banner{margin:14px 0 0;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;
+  background:linear-gradient(92deg,rgba(0,229,255,.2),rgba(139,92,246,.25),rgba(255,46,136,.2));border:1px solid var(--line);font-size:14px}
+.update-banner button{margin-left:auto;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:6px 14px;font-weight:600;flex:none}
+section{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:clamp(22px,4.5vw,30px)}
+.sec-head .bar{width:34px;height:6px;border-radius:99px;background:var(--grad);align-self:center;flex:none}
+.sec-head p{margin:0;color:var(--muted);font-size:13px}
+/* ---------- Hero ---------- */
+.hero{margin-top:18px;border-radius:26px;overflow:hidden;position:relative;border:1px solid var(--line);
+  background:linear-gradient(115deg,#2b0a4a,#6d0f4e 45%,#b91c1c 80%,#ff8a00);min-height:300px;display:flex}
+.hero-in{display:flex;gap:22px;align-items:center;padding:28px;width:100%;position:relative;z-index:2}
+.hero-poster{width:150px;flex:none;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55);transform:rotate(-3deg)}
+.hero h1{margin:8px 0 6px;font-size:clamp(30px,6vw,52px);line-height:1.05}
+.hero p{color:#ffe9f4;max-width:560px;margin:0 0 16px;font-size:15px}
+.kicker{font-weight:700;letter-spacing:.16em;font-size:11px;text-transform:uppercase;color:var(--yellow)}
+.btn{border:0;border-radius:999px;padding:12px 24px;font-weight:700;display:inline-flex;align-items:center;gap:9px;min-height:48px}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn-fire{background:var(--grad);color:#2a0a12;box-shadow:0 10px 28px rgba(255,90,0,.4)}
+.btn-ghost{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-cyan{background:var(--grad2);color:#fff}
+.btn-danger{background:#e11d48;color:#fff}
+.btn-sm{padding:8px 16px;min-height:40px;font-size:14px}
+@media(max-width:640px){.hero-in{padding:20px;gap:16px}.hero-poster{width:104px}.hero p{font-size:13.5px}}
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;width:100%;transition:transform .18s ease,border-color .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,138,0,.65)}
+.poster{aspect-ratio:2/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.92);text-shadow:0 8px 26px rgba(0,0,0,.5)}
+.poster .shine{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 42%,rgba(0,0,0,.35))}
+.badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:5px;z-index:2}
+.badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;backdrop-filter:blur(4px)}
+.badge.movie{background:var(--pink)} .badge.hindi{background:var(--green);color:#052e1b} .badge.demo{background:var(--yellow);color:#3a2b00}
+.badge.rate{background:rgba(0,0,0,.62);color:var(--yellow)}
+.card-body{padding:11px 12px 13px}
+.card-body h3{margin:0 0 3px;font-size:15.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-body p{margin:0;color:var(--muted);font-size:12px}
+/* genre chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700;color:#fff;min-height:46px}
+.chip:nth-child(8n+1){background:linear-gradient(92deg,#ff2e88,#ff8a00)}
+.chip:nth-child(8n+2){background:linear-gradient(92deg,#8b5cf6,#ec4899)}
+.chip:nth-child(8n+3){background:linear-gradient(92deg,#06b6d4,#3b82f6)}
+.chip:nth-child(8n+4){background:linear-gradient(92deg,#f59e0b,#ef4444)}
+.chip:nth-child(8n+5){background:linear-gradient(92deg,#10b981,#06b6d4)}
+.chip:nth-child(8n+6){background:linear-gradient(92deg,#6366f1,#a855f7)}
+.chip:nth-child(8n+7){background:linear-gradient(92deg,#0ea5e9,#22e584)}
+.chip:nth-child(8n+8){background:linear-gradient(92deg,#7c2d12,#dc2626)}
+/* continue watching */
+.cont-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cont-card{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:left;width:100%;align-items:center}
+.cont-card .poster{width:56px;flex:none;border-radius:10px}
+.cont-card h3{margin:0 0 2px;font-size:15px}
+.cont-card p{margin:0;color:var(--muted);font-size:12px}
+.progress{height:6px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:99px}
+/* ---------- Views / bottom nav ---------- */
+.view{display:none}.view.on{display:block}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;
+  width:min(640px,calc(100% - 20px));display:flex;background:rgba(16,16,44,.92);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+nav.bottom button{flex:1;background:none;border:0;border-radius:17px;color:var(--muted);font-size:11px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;min-height:56px}
+nav.bottom button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.on{color:#fff;background:var(--grad)}
+/* ---------- Search / forms ---------- */
+.search-box{display:flex;gap:10px;margin-top:20px}
+.search-box input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;min-height:54px;outline:none}
+.search-box input:focus{border-color:var(--orange)}
+.empty{text-align:center;padding:52px 20px;color:var(--muted);background:rgba(255,255,255,.04);border:1px dashed var(--line);border-radius:22px}
+.empty h3{color:#fff;margin:0 0 6px;font-size:21px}
+.empty p{margin:0}
+form.panel,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:18px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;color:#e6e6ff}
+.field input[type=text],.field input[type=url],.field input[type=number],.field textarea,.field select{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-height:48px;outline:none}
+.field textarea{min-height:86px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.frow{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:9px}
+.checks label{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:42px}
+.checks input{width:18px;height:18px;accent-color:var(--pink)}
+.toggle-row{display:flex;gap:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:12.5px;margin-top:5px}
+#posterPreview{width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:13px;display:none;margin-top:10px;border:1px solid var(--line)}
+.admin-item{display:flex;gap:13px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:11px;flex-wrap:wrap}
+.admin-item .poster{width:48px;border-radius:9px;flex:none}
+.admin-item h4{margin:0;font-size:15px}.admin-item p{margin:0;color:var(--muted);font-size:12px}
+.admin-item .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* ---------- Detail ---------- */
+.back-btn{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;margin-top:18px}
+.detail-head{display:flex;gap:24px;margin-top:18px;flex-wrap:wrap}
+.detail-poster{width:min(220px,52vw);border-radius:22px;overflow:hidden;flex:none;box-shadow:0 20px 48px rgba(0,0,0,.5)}
+.detail-info{flex:1;min-width:260px}
+.detail-info h1{margin:4px 0 8px;font-size:clamp(30px,6vw,46px);line-height:1.08}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.meta span{background:rgba(255,255,255,.09);border:1px solid var(--line);padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+.detail-info p.desc{color:#dcdcf5;line-height:1.65;max-width:680px}
+.detail-acts{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.ep-list{display:grid;gap:11px;margin-top:14px}
+.ep{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 15px;flex-wrap:wrap}
+.ep-num{width:48px;height:48px;border-radius:15px;background:var(--grad2);display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;flex:none}
+.ep h4{margin:0;font-size:15.5px}.ep p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.ep .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:999px;padding:9px 16px;font-weight:600;font-size:13.5px;display:inline-flex;gap:7px;align-items:center}
+.mini-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mini-btn.play{background:var(--grad);color:#2a0a12;border:0}
+/* ---------- Profile ---------- */
+.profile-card{display:flex;gap:17px;align-items:center;background:linear-gradient(115deg,rgba(139,92,246,.35),rgba(255,46,136,.3));border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:20px;flex-wrap:wrap}
+.avatar{width:74px;height:74px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",sans-serif;font-size:32px;font-weight:800;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-card h2{margin:0;font-size:24px}.profile-card p{margin:2px 0 0;color:#e9e9ff;font-size:13.5px}
+.menu-list{display:grid;gap:11px;margin-top:18px}
+.menu-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px 18px;text-align:left;width:100%;font-weight:600}
+.menu-item small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.menu-item .arr{margin-left:auto;color:var(--muted)}
+/* ---------- Player ---------- */
+#player{position:fixed;inset:0;z-index:120;background:#000;display:none;flex-direction:column}
+#player.on{display:flex}
+.player-stage{position:relative;flex:1;background:#000;overflow:hidden;touch-action:none}
+.player-stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.p-top{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);z-index:5;transition:opacity .25s}
+.p-top h3{margin:0;font-size:16px;text-shadow:0 2px 10px #000}
+.p-top p{margin:0;color:#ddd;font-size:12px}
+.p-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,34px);z-index:4;transition:opacity .25s}
+.p-btn{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,30,.55);backdrop-filter:blur(6px);
+  color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.p-btn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-btn.main{width:78px;height:78px;background:var(--grad);border:0;box-shadow:0 12px 34px rgba(255,90,0,.5)}
+.p-btn.main svg{width:34px;height:34px;fill:#2a0a12;stroke:#2a0a12}
+.p-btn small{font-size:10px;line-height:1}
+@media(max-width:560px){.p-center{gap:7px;padding:0 6px}.p-btn{width:47px;height:47px;font-size:11px}.p-btn svg{width:19px;height:19px}.p-btn.main{width:64px;height:64px}.p-btn.main svg{width:28px;height:28px}}
+.p-bottom{position:absolute;left:0;right:0;bottom:0;padding:10px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(0deg,rgba(0,0,0,.82),transparent);z-index:5;transition:opacity .25s}
+.seek-row{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600}
+.seek-row input[type=range]{flex:1;accent-color:var(--pink);height:36px}
+.p-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.p-controls .spacer{flex:1}
+.ctl-btn{background:none;border:0;color:#fff;min-width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;padding:0 8px}
+.ctl-btn svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quality-label{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
+#buffering{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:6;pointer-events:none}
+#buffering.on{display:flex}
+.spinner{width:64px;height:64px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:var(--pink);border-right-color:var(--orange);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tapFlash{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);border-radius:999px;padding:12px 20px;font-weight:700;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s}
+#nextOverlay{position:absolute;right:16px;bottom:110px;z-index:7;background:rgba(14,14,43,.94);border:1px solid var(--line);border-radius:18px;padding:16px;display:none;max-width:300px}
+#nextOverlay.on{display:block}
+#nextOverlay h4{margin:0 0 4px}#nextOverlay p{margin:0 0 12px;color:var(--muted);font-size:13px}
+#player.locked .p-top,#player.locked .p-center,#player.locked .p-bottom{opacity:0;pointer-events:none}
+#player.hide-ui .p-top,#player.hide-ui .p-center,#player.hide-ui .p-bottom{opacity:0;pointer-events:none}
+#unlockBtn{position:absolute;left:16px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none}
+#player.locked #unlockBtn{display:inline-flex}
+/* gear sheet */
+#gearSheet{position:absolute;right:12px;bottom:96px;z-index:9;width:min(340px,calc(100% - 24px));background:rgba(15,15,42,.97);
+  border:1px solid var(--line);border-radius:20px;padding:14px;display:none;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+#gearSheet.on{display:block}
+.gear-tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);border-radius:13px;padding:5px;margin-bottom:12px}
+.gear-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font-weight:700;font-size:13px;color:var(--muted);min-height:42px}
+.gear-tabs button.on{background:var(--grad);color:#2a0a12}
+.gear-pane{display:none}.gear-pane.on{display:block}
+.opt-row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:12px;padding:12px 13px;text-align:left;font-weight:600;min-height:48px}
+.opt-row:hover{background:rgba(255,255,255,.07)}
+.opt-row .tick{margin-left:auto;color:var(--green);font-weight:800;visibility:hidden}
+.opt-row.sel{background:rgba(255,138,0,.16)} .opt-row.sel .tick{visibility:visible}
+.opt-row small{color:var(--muted);font-weight:400}
+/* ---------- Modal / toast ---------- */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(3,3,14,.72);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px;width:min(520px,100%);max-height:86vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:22px}.sheet p.sub{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.dl-opt{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 17px;margin-bottom:10px;font-weight:700;text-align:left;min-height:56px}
+.dl-opt small{color:var(--muted);font-weight:400;display:block}
+.dl-opt .q{margin-left:auto;background:var(--grad);color:#2a0a12;border-radius:9px;padding:4px 11px;font-size:13px}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:300;
+  background:#fff;color:#14142e;font-weight:600;border-radius:999px;padding:12px 22px;box-shadow:0 16px 40px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center;font-size:14px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.hidden{display:none!important}
+.badge.rank{background:var(--grad);color:#2a0a12;font-size:13px;padding:4px 10px}
+.badge.ongoing{background:var(--cyan);color:#00303a}.badge.completed{background:rgba(255,255,255,.85);color:#222}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filter-chip{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:9px 18px;font-weight:700;min-height:44px}
+.filter-chip.on{background:var(--grad);color:#2a0a12;border:0}
+.filter-row select{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.season-chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+.season-chip{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:10px 20px;font-weight:700;min-height:46px}
+.season-chip.on{background:var(--grad2);border:0;color:#fff}
+.schedule-note{margin-top:14px;background:linear-gradient(92deg,rgba(0,229,255,.18),rgba(255,46,136,.18));border:1px solid var(--line);border-radius:15px;padding:12px 16px;font-weight:600}
+.lang-entry{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.lang-entry .lang-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.lang-entry .lang-head input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px;min-height:46px;font-weight:700;outline:none}
+.lang-entry .lang-head input:focus{border-color:var(--cyan)}
+.season-admin-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-bottom:10px}
+.season-admin-row.on{border-color:var(--orange)}
+.season-admin-row h4{margin:0}.season-admin-row p{margin:0;color:var(--muted);font-size:12px}
+.switch{margin-left:auto;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.12);position:relative;flex:none;min-height:32px}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--grad)}.switch.on::after{left:26px}
+#trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.hist-row{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:11px;width:100%;text-align:left;flex-wrap:wrap}
+.hist-row .poster{width:52px;border-radius:9px;flex:none}
+.hist-row h3{margin:0;font-size:15px}.hist-row p{margin:0;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash" aria-label="HAPPY ANIME loading">
+  <div class="splash-letters" id="splashLetters"></div>
+  <div class="splash-tag">Hindi Dub &bull; HD Quality &bull; Free</div>
+  <button id="splashSkip" type="button">Skip &rsaquo;</button>
+</div>
+
+<header>
+  <div class="head">
+    <div class="logo">HAPPY ANIME<small>HINDI DUB &bull; HD</small></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <button id="authBtn" type="button"><span class="g-badge"></span><span id="authLabel">Sign in with Google</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="update-banner" id="updateBanner">
+    <span><strong>Naya update!</strong> HAPPY ANIME ka fresh fire design aa gaya hai — genres, HD quality aur download ke saath.</span>
+    <button type="button" id="updateDismiss">Theek hai</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="view on" id="view-home">
+    <div id="heroSlot"></div>
+    <section id="continueSection" class="hidden">
+      <div class="sec-head"><span class="bar"></span><h2>Continue Watching</h2><p>jahaan chhoda tha, wahin se</p></div>
+      <div class="cont-row" id="continueRow"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="hTop10">🏆 Top 10 Aaj Ke</h2><p id="hTop10Sub">aaj sabse zyada dekhe jaane wale</p></div>
+      <div class="grid" id="top10Grid"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="hTrending">🔥 Trending Now</h2><p>sabse zyada dekhe jaane wale</p></div>
+      <div class="grid" id="trendingGrid"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="hRecent">🆕 Recently Added</h2><p>jo sabse naya aaya</p></div>
+      <div class="grid" id="recentGrid"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Genres</h2><p>series aur movies, sab ek jagah</p></div>
+      <div class="chips" id="genreChips"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Latest Episodes</h2><p>naya episode sabse pehle</p></div>
+      <div class="grid" id="latestGrid"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Hindi Dub Special</h2><p>apni bhasha mein maza</p></div>
+      <div class="grid" id="hindiGrid"></div>
+    </section>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="hAll">Sab Anime &amp; Movies</h2></div>
+      <div class="filter-row" id="statusFilter">
+        <button type="button" class="filter-chip on" data-status="all">Sab</button>
+        <button type="button" class="filter-chip" data-status="ongoing">▶ Ongoing</button>
+        <button type="button" class="filter-chip" data-status="completed">✔ Completed</button>
+        <select id="sortSelect" aria-label="Sort karo">
+          <option value="latest">Sort: Latest pehle</option>
+          <option value="rating">Sort: Rating (sabse achhi)</option>
+          <option value="popular">Sort: Popular (views)</option>
+          <option value="az">Sort: Naam A–Z</option>
+        </select>
+      </div>
+      <div class="grid" id="allGrid"></div>
+      <div id="homeEmpty"></div>
+    </section>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="view" id="view-search">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Anime ya movie ka naam likho…" autocomplete="off">
+    </div>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="searchTitle">Search Results</h2></div>
+      <div class="grid" id="searchGrid"></div>
+      <div id="searchEmpty"></div>
+    </section>
+  </div>
+
+  <!-- GENRES -->
+  <div class="view" id="view-genres">
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Genres Chuno</h2><p>movie ho ya series — genre ke andar milega</p></div>
+      <div class="chips" id="genreChips2"></div>
+    </section>
+    <section id="genreResultSection" class="hidden">
+      <div class="sec-head"><span class="bar"></span><h2 id="genreTitle"></h2></div>
+      <div class="grid" id="genreGrid"></div>
+      <div id="genreEmpty"></div>
+    </section>
+  </div>
+
+  <!-- WATCHLIST -->
+  <div class="view" id="view-watchlist">
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Meri Watchlist</h2><p>pasandeeda anime yahaan</p></div>
+      <div class="grid" id="watchlistGrid"></div>
+      <div id="watchlistEmpty"></div>
+    </section>
+  </div>
+
+  <!-- DOWNLOADS -->
+  <div class="view" id="view-downloads">
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Downloads</h2><p>quality chuno, episode download karo</p></div>
+      <div class="panel" style="margin-top:0">
+        <p style="margin:0;line-height:1.65;color:#dcdcf5">Kisi bhi episode ya movie ke <strong>Download</strong> button par tap karo — 1080p, 720p aur 480p quality ki list aayegi. Jis quality par tap karoge, video usi quality mein download hogi aur tumhare phone ki Downloads mein save hogi.</p>
+      </div>
+      <div class="grid" id="downloadsGrid" style="margin-top:18px"></div>
+    </section>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="view" id="view-history">
+    <button class="back-btn" type="button" data-back>‹ Wapas</button>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2 id="hHistory">History</h2><p>haal mein jo dekha</p></div>
+      <div id="historyList"></div>
+      <div id="historyEmpty"></div>
+      <button class="btn btn-danger btn-sm hidden" id="clearHistoryBtn" type="button" style="margin-top:14px">🗑 History Saaf Karo</button>
+    </section>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="view" id="view-profile">
+    <div class="profile-card">
+      <div class="avatar" id="profileAvatar">?</div>
+      <div style="flex:1;min-width:200px">
+        <h2 id="profileName">Guest User</h2>
+        <p id="profileEmail">Google se sign in karke watchlist aur progress save karo</p>
+      </div>
+      <button class="btn btn-fire btn-sm" id="profileAuthBtn" type="button"><span class="g-badge"></span> Sign in with Google</button>
+    </div>
+    <div class="menu-list">
+      <button class="menu-item hidden" id="adminEntry" type="button"><span>🛠 Admin Panel<small>Anime, movie aur episodes add / edit / delete karo</small></span><span class="arr">›</span></button>
+      <button class="menu-item" id="goWatchlist" type="button"><span>❤️ Meri Watchlist<small>Save kiye hue anime</small></span><span class="arr">›</span></button>
+      <button class="menu-item" id="goDownloads" type="button"><span>⬇ Downloads<small>Episode quality chun ke download karo</small></span><span class="arr">›</span></button>
+      <button class="menu-item" id="goNotifs" type="button"><span>🔔 Notifications<small>Naye episodes ki khabar</small></span><span class="arr">›</span></button>
+      <button class="menu-item" id="goReport" type="button"><span>⚠ Report Broken Link<small>Koi video na chale to batao</small></span><span class="arr">›</span></button>
+      <button class="menu-item" id="goHistory" type="button"><span>🕘 History<small>Haal mein jo dekha, uski list</small></span><span class="arr">›</span></button>
+      <div class="menu-item"><span>📉 Data Saver<small>Video hamesha kam quality mein chalegi, data bachega</small></span><button class="switch" id="dataSaverSwitch" type="button" aria-label="Data saver on/off"></button></div>
+      <div class="menu-item"><span>🌐 App ki Bhasha / App Language<small id="appLangLabel">Abhi: Hinglish</small></span><button class="mini-btn" id="appLangBtn" type="button">English</button></div>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="view" id="view-detail">
+    <button class="back-btn" type="button" data-back>‹ Wapas</button>
+    <div id="detailSlot"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="view" id="view-admin">
+    <button class="back-btn" type="button" data-back>‹ Wapas</button>
+    <section>
+      <div class="sec-head"><span class="bar"></span><h2>Admin Panel</h2><p>sirf admin ke liye</p></div>
+      <div id="adminGate"></div>
+      <div id="adminBody" class="hidden">
+        <form class="panel" id="titleForm" style="margin-top:0">
+          <h3 style="margin-top:0" id="titleFormHeading">Naya Anime / Movie Add Karo</h3>
+          <input type="hidden" id="fId">
+          <div class="frow">
+            <div class="field"><label for="fTitle">Title *</label><input type="text" id="fTitle" placeholder="Jaise: Solo Leveling" required></div>
+            <div class="field"><label for="fType">Type</label>
+              <select id="fType"><option value="series">Series (episodes wali)</option><option value="movie">Movie</option></select></div>
+          </div>
+          <div class="field"><label for="fPoster">Poster Photo URL</label>
+            <input type="url" id="fPoster" placeholder="https://…/poster.jpg">
+            <img id="posterPreview" alt="Poster preview">
+            <p class="hint">Photo ka direct link daalo, preview yahin dikhega.</p></div>
+          <div class="field"><label>Genres</label><div class="checks" id="fGenres"></div></div>
+          <div class="frow">
+            <div class="field"><label for="fYear">Year</label><input type="number" id="fYear" placeholder="2026" min="1950" max="2100"></div>
+            <div class="field"><label for="fRating">Rating (0–10)</label><input type="number" id="fRating" placeholder="8.5" step="0.1" min="0" max="10"></div>
+          </div>
+          <div class="field"><label for="fDesc">Description</label><textarea id="fDesc" placeholder="Kahani ke baare mein kuch lines…"></textarea></div>
+          <div class="frow">
+            <div class="field"><label for="fStatus">Status</label>
+              <select id="fStatus"><option value="ongoing">▶ Ongoing (chal raha hai)</option><option value="completed">✔ Completed (khatm ho gaya)</option></select></div>
+            <div class="field"><label for="fSchedule">Schedule — agla episode kab?</label>
+              <input type="text" id="fSchedule" placeholder="Jaise: Har Shukravaar / Friday 8 PM"></div>
+          </div>
+          <div class="field"><label for="fTrailer">Trailer URL (MP4 ya YouTube link)</label>
+            <input type="url" id="fTrailer" placeholder="https://…/trailer.mp4 ya https://youtube.com/watch?v=…"></div>
+          <div class="field"><label>Options</label>
+            <div class="toggle-row checks">
+              <label><input type="checkbox" id="fHindi"> Hindi Dub hai</label>
+              <label><input type="checkbox" id="fTrending"> Trending mein dikhao</label>
+            </div></div>
+          <div id="movieUrlsBox" class="hidden">
+            <h4>Movie ki Bhashayein aur MP4 URLs</h4>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye quality ke MP4 URL daalo.</p>
+            <div id="movieLangList"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="addMovieLang">+ Ek aur Bhasha Add Karo</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-fire" type="submit" id="titleSaveBtn">Save Karo</button>
+            <button class="btn btn-ghost hidden" type="button" id="titleCancelEdit">Edit Cancel</button>
+          </div>
+        </form>
+
+        <div class="panel hidden" id="episodePanel">
+          <h3 style="margin-top:0">Seasons &amp; Episodes — <span id="epPanelTitle"></span></h3>
+          <h4>Seasons</h4>
+          <div id="adminSeasonList"></div>
+          <form id="seasonForm" style="margin-bottom:18px">
+            <input type="hidden" id="sId">
+            <div class="frow">
+              <div class="field"><label for="sNumber">Season Number *</label><input type="number" id="sNumber" min="0" step="1" placeholder="1" required></div>
+              <div class="field"><label for="sTitle">Season ka Naam</label><input type="text" id="sTitle" placeholder="Jaise: Season 1 — Shuruaat"></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-fire btn-sm" type="submit" id="seasonSaveBtn">+ Naya Season Add Karo</button>
+              <button class="btn btn-ghost btn-sm hidden" type="button" id="seasonCancelEdit">Edit Cancel</button>
+            </div>
+          </form>
+          <h4 id="adminEpHeading">Episodes</h4>
+          <div id="adminEpList"></div>
+          <form id="episodeForm">
+            <h4 id="epFormHeading">Naya Episode Add Karo</h4>
+            <input type="hidden" id="eId">
+            <div class="frow">
+              <div class="field"><label for="eNumber">Episode Number *</label><input type="number" id="eNumber" min="0" step="0.5" placeholder="1" required></div>
+              <div class="field"><label for="eTitle">Episode Title</label><input type="text" id="eTitle" placeholder="Jaise: Shuruaat"></div>
+            </div>
+            <h4 style="margin-bottom:4px">Episode ki Bhashayein aur MP4 URLs</h4>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho.</p>
+            <div id="epLangList"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="addEpLang" style="margin-bottom:14px">+ Ek aur Bhasha Add Karo</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-cyan" type="submit">Episode Save Karo</button>
+              <button class="btn btn-ghost hidden" type="button" id="epCancelEdit">Edit Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">📢 Announcement / Update Notice</h3>
+          <p class="hint">Ye message app khulte hi sab users ko upar dikhega. Khaali chhodo to default message dikhega.</p>
+          <div class="field"><label for="announceText">Message</label><input type="text" id="announceText" placeholder="Jaise: Naya episode aa gaya hai! 🔥"></div>
+          <button class="btn btn-fire btn-sm" type="button" id="announceSave">Announcement Save Karo</button>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">Sab Titles (live)</h3>
+          <div id="adminTitleList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>HAPPY ANIME — Hindi dub anime aur movies, HD quality mein.<br>Naya episode aate hi yahin dikhega. Enjoy karo! 🍿</footer>
+</main>
+
+<!-- Bottom nav -->
+<nav class="bottom" aria-label="Main">
+  <button type="button" data-nav="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button type="button" data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
+  <button type="button" data-nav="genres"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Genres</button>
+  <button type="button" data-nav="watchlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.6 1.2 6 3.4C14.4 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9Z"/></svg>Watchlist</button>
+  <button type="button" data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>Profile</button>
+</nav>
+
+<!-- Player -->
+<div id="player" role="dialog" aria-label="Video player">
+  <div class="player-stage" id="playerStage">
+    <video id="video" playsinline preload="metadata"></video>
+    <div id="buffering"><div class="spinner"></div></div>
+    <div id="tapFlash"></div>
+    <div class="p-top">
+      <button class="ctl-btn" id="playerClose" type="button" aria-label="Player band karo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div><h3 id="playerTitle">—</h3><p id="playerSub">—</p></div>
+      <div class="spacer" style="flex:1"></div>
+      <button class="ctl-btn" id="playerReport" type="button" aria-label="Report broken link"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.5"/></svg></button>
+    </div>
+    <div class="p-center" id="playerCenter">
+      <button class="p-btn" id="prevEpBtn" type="button" aria-label="Pichhla episode"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7V5Z"/></svg><small>Prev</small></button>
+      <button class="p-btn" id="back10Btn" type="button" aria-label="10 second peeche"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><small>-10s</small></button>
+      <button class="p-btn main" id="playPauseBtn" type="button" aria-label="Play ya pause"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></button>
+      <button class="p-btn" id="fwd10Btn" type="button" aria-label="10 second aage"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><small>+10s</small></button>
+      <button class="p-btn" id="fwd90Btn" type="button" aria-label="90 second aage"><svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7M12 5l7 7-7 7"/></svg><small>+90s</small></button>
+      <button class="p-btn" id="nextEpBtn" type="button" aria-label="Agla episode"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7V5Z"/></svg><small>Next</small></button>
+    </div>
+    <div id="nextOverlay">
+      <h4>Agla episode <span id="nextCount">5</span>s mein…</h4>
+      <p id="nextName"></p>
+      <div style="display:flex;gap:9px">
+        <button class="btn btn-fire btn-sm" id="nextNowBtn" type="button">Abhi Chalao</button>
+        <button class="btn btn-ghost btn-sm" id="nextCancelBtn" type="button">Cancel</button>
+      </div>
+    </div>
+    <div id="gearSheet" aria-label="Player settings">
+      <div class="gear-tabs">
+        <button type="button" data-gear="quality" class="on">Quality</button>
+        <button type="button" data-gear="language">Bhasha</button>
+        <button type="button" data-gear="speed">Speed</button>
+      </div>
+      <div class="gear-pane on" id="gear-quality"></div>
+      <div class="gear-pane" id="gear-language"></div>
+      <div class="gear-pane" id="gear-speed"></div>
+    </div>
+    <div class="p-bottom">
+      <div class="seek-row">
+        <span id="curTime">0:00</span>
+        <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Video seek">
+        <span id="durTime">0:00</span>
+      </div>
+      <div class="p-controls">
+        <button class="ctl-btn" id="lockBtn" type="button" aria-label="Screen lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        <button class="ctl-btn" id="playerDownload" type="button" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></button>
+        <div class="spacer"></div>
+        <span class="quality-label" id="qualityLabel">Auto</span>
+        <button class="ctl-btn" id="gearBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
+        <button class="ctl-btn" id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <button class="mini-btn" id="unlockBtn" type="button">🔓 Unlock</button>
+  </div>
+</div>
+
+<!-- Download modal -->
+<div class="modal" id="downloadModal">
+  <div class="sheet">
+    <h3>Download Quality Chuno</h3>
+    <p class="sub" id="downloadSub">Jis quality par tap karoge, video usi mein download hogi.</p>
+    <div id="downloadOptions"></div>
+    <button class="btn btn-ghost" type="button" data-close-modal style="width:100%;justify-content:center">Band Karo</button>
+  </div>
+</div>
+
+<!-- Notifications modal -->
+<div class="modal" id="notifModal">
+  <div class="sheet">
+    <h3>Notifications 🔔</h3>
+    <p class="sub">Naya episode aate hi khabar yahin milegi.</p>
+    <div id="notifList"></div>
+    <button class="btn btn-ghost" type="button" data-close-modal style="width:100%;justify-content:center">Band Karo</button>
+  </div>
+</div>
+
+<!-- Trailer modal -->
+<div class="modal" id="trailerModal">
+  <div class="sheet" style="width:min(720px,100%)">
+    <h3 id="trailerTitle">Trailer</h3>
+    <p class="sub">Chhota sa jhalak dekh lo 🍿</p>
+    <div id="trailerBox"></div>
+    <button class="btn btn-ghost" type="button" data-close-modal style="width:100%;justify-content:center;margin-top:14px">Band Karo</button>
+  </div>
+</div>
+
+<!-- Exit confirm modal -->
+<div class="modal" id="exitModal">
+  <div class="sheet" style="text-align:center">
+    <h3>HAPPY ANIME band karein? 👋</h3>
+    <p class="sub">Kya aap app band karna chahte hain?</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-fire" type="button" id="exitYes">Haan, Band Karo</button>
+      <button class="btn btn-ghost" type="button" id="exitNo">Nahi, Dekhna Hai</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ================= Config ================= */
+/* Admin ki pehchan: email ka hash compare hota hai, asli email code mein nahi hai.
+   Asli suraksha Firebase rules mein hai — write sirf admin ko allowed hai. */
+var ADMIN_HASH = "13325b68c3cc0d48e389bfbc30238985f478330b20b6fcc71c6ff15cfbbf4ef7";
+function checkAdmin(email){
+  if(!email||!window.crypto||!crypto.subtle)return Promise.resolve(false);
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(email.toLowerCase()))
+    .then(function(buf){var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");return hex===ADMIN_HASH;})
+    .catch(function(){return false;});
+}
+var firebaseConfig = {
+  apiKey:"AIzaSyDwdZ-7jSEKvFX53ewQJ2sOvZZF1EDzsEQ",
+  authDomain:"happy-anime-india.firebaseapp.com",
+  databaseURL:"https://happy-anime-india-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"happy-anime-india",
+  storageBucket:"happy-anime-india.firebasestorage.app",
+  messagingSenderId:"943994558918",
+  appId:"1:943994558918:web:56a7c296cc5252f5497ac7",
+  measurementId:"G-HQYW2BNFM3"
+};
+var GENRES = ["Action","Adventure","Avant Garde","Award Winning","Boys Love","Comedy","Drama","Ecchi","Fantasy","Girls Love","Gourmet","Horror","Mystery","Romance","Sci-Fi","Slice of Life","Sports","Supernatural","Suspense","Thriller","Mecha","Music","Psychological","School","Military","Historical","Parody","Space","Vampire","Martial Arts","Demons","Game","Kids","Shounen","Shoujo","Seinen","Josei","Isekai","Cyberpunk","Samurai","Super Power","Magic","Police","Cars","Dementia"];
+var QUALITIES = ["1080p","720p","480p"];
+var LANGS = {hindi:"Hindi Dub", japanese:"Japanese"};
+var GRADS = [
+  "linear-gradient(150deg,#ff2e88,#ff8a00)","linear-gradient(150deg,#8b5cf6,#ec4899)",
+  "linear-gradient(150deg,#06b6d4,#3b82f6)","linear-gradient(150deg,#f59e0b,#ef4444)",
+  "linear-gradient(150deg,#10b981,#0ea5e9)","linear-gradient(150deg,#6366f1,#a855f7)",
+  "linear-gradient(150deg,#0ea5e9,#22e584)","linear-gradient(150deg,#dc2626,#7c2d12)"
+];
+
+/* ================= Demo data (jab tak admin real titles na daale) ================= */
+var DEMO_VIDEO = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+function demoEps(n){var o={};for(var i=1;i<=n;i++){o["demo-ep"+i]={number:i,title:"Episode "+i+" (Demo)",
+  languages:{hindi:{"1080p":DEMO_VIDEO,"720p":DEMO_VIDEO,"480p":DEMO_VIDEO},japanese:{"720p":DEMO_VIDEO,"480p":DEMO_VIDEO}},
+  createdAt:Date.now()-i*86400000};}return o;}
+var DEMO = [
+ {id:"demo-1",demo:true,title:"Shadow Hunter (Demo)",type:"series",genres:["Action","Fantasy"],hindiDub:true,year:2026,rating:9.1,trending:true,status:"ongoing",schedule:"Har Shukravaar (Friday)",views:15230,likesCount:2100,createdAt:Date.now()-2*86400000,description:"Demo title hai — admin jab real anime add karega to ye hat jayega. Player, quality aur download test karne ke liye episode chalao!",episodes:demoEps(4)},
+ {id:"demo-2",demo:true,title:"Dil Ka Safar (Demo)",type:"movie",genres:["Romance","Drama"],hindiDub:true,year:2025,rating:8.7,trending:true,status:"completed",views:11800,likesCount:1600,createdAt:Date.now()-4*86400000,description:"Demo movie — genres ke andar movie aise dikhegi, upar Movie badge ke saath. Alag Movies tab nahi hai.",movieUrls:{hindi:{"1080p":DEMO_VIDEO,"720p":DEMO_VIDEO,"480p":DEMO_VIDEO}}},
+ {id:"demo-3",demo:true,title:"Galaxy Warriors (Demo)",type:"series",genres:["Sci-Fi","Adventure"],hindiDub:false,year:2026,rating:8.9,trending:true,status:"ongoing",schedule:"Har Somvaar (Monday)",views:13400,likesCount:1400,createdAt:Date.now()-1*86400000,description:"Demo series. Japanese audio ke saath gear setting mein bhasha badal ke dekho.",episodes:demoEps(3)},
+ {id:"demo-4",demo:true,title:"Hasna Mana Hai (Demo)",type:"series",genres:["Comedy"],hindiDub:true,year:2024,rating:8.2,trending:false,createdAt:Date.now()-6*86400000,description:"Demo comedy series, Hindi dub ke saath.",episodes:demoEps(3)},
+ {id:"demo-5",demo:true,title:"Andheri Raat (Demo)",type:"movie",genres:["Horror","Drama"],hindiDub:true,year:2025,rating:8.4,trending:false,createdAt:Date.now()-3*86400000,description:"Demo horror movie.",movieUrls:{hindi:{"720p":DEMO_VIDEO,"480p":DEMO_VIDEO},japanese:{"1080p":DEMO_VIDEO,"720p":DEMO_VIDEO}}},
+ {id:"demo-6",demo:true,title:"Jadoo Nagri (Demo)",type:"series",genres:["Fantasy","Adventure","Comedy"],hindiDub:true,year:2026,rating:9.0,trending:false,createdAt:Date.now()-5*86400000,description:"Demo fantasy adventure series.",episodes:demoEps(5)}
+];
+
+/* ================= State ================= */
+var titles = DEMO.slice(), realTitles = [], usingDemo = true;
+var user = null, isAdmin = false;
+var watchlist = {}, progress = {}, likes = {}, historyItems = {};
+var dataSaver = false, appLang = "hi";
+var homeStatus = "all", homeSort = "latest";
+var selectedSeason = {}; /* titleId -> seasonId */
+var currentView = "home", prevView = "home";
+var currentTitle = null;
+var auth = null, db = null, fbReady = false, userListenersFor = null;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},3200);}
+function gradFor(t){var h=0,s=t.title||"";for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return GRADS[h%GRADS.length];}
+function seasonsArray(t){
+  if(!t)return[];
+  var out=[];
+  if(t.seasons)Object.keys(t.seasons).forEach(function(sid){
+    var sn=t.seasons[sid]||{};
+    out.push({_id:sid,number:(sn.number==null?1:sn.number),title:sn.title||("Season "+(sn.number==null?1:sn.number)),episodes:sn.episodes||{}});
+  });
+  if(t.episodes&&Object.keys(t.episodes).length)
+    out.push({_id:"legacy",number:1,title:"Season 1",episodes:t.episodes});
+  out.sort(function(a,b){return (a.number||0)-(b.number||0);});
+  return out;
+}
+function seasonEps(sn){
+  return Object.keys(sn.episodes||{}).map(function(id){
+    var e=sn.episodes[id];e._id=id;e._seasonId=sn._id;e._seasonNumber=sn.number;return e;
+  }).sort(function(a,b){return (a.number||0)-(b.number||0);});
+}
+function epArray(t){
+  var out=[];seasonsArray(t).forEach(function(sn){out=out.concat(seasonEps(sn));});
+  return out;
+}
+function episodeById(t,epId){
+  var eps=epArray(t);
+  for(var i=0;i<eps.length;i++)if(eps[i]._id===epId)return eps[i];
+  return null;
+}
+/* Bhashaon ko ek jaise roop mein lao: [{id,name,urls:{q:url}}]
+   Naya format: {langId:{name:"Hindi Dub",urls:{...}}}  Purana: {hindi:{...}} */
+function normalizeLangs(raw){
+  var out=[];
+  if(!raw)return out;
+  Object.keys(raw).forEach(function(k){
+    var v=raw[k]; if(!v)return;
+    if(v.urls){out.push({id:k,name:v.name||k,urls:v.urls});}
+    else out.push({id:k,name:LANGS[k]||(k.charAt(0).toUpperCase()+k.slice(1)),urls:v});
+  });
+  out=out.filter(function(l){return QUALITIES.some(function(q){return l.urls&&l.urls[q];});});
+  out.sort(function(a,b){
+    var ah=/hindi/i.test(a.name)?0:1,bh=/hindi/i.test(b.name)?0:1;
+    return ah-bh;
+  });
+  return out;
+}
+function popularity(t){return (t.views||0)+(t.likesCount||0)*3+(t.trending?5000:0);}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function todayViews(t){return (t.dailyViews&&t.dailyViews[todayKey()])||0;}
+function latestEpTime(t){var eps=epArray(t);if(!eps.length)return t.createdAt||0;return Math.max.apply(null,eps.map(function(e){return e.createdAt||0;}));}
+function findTitle(id){for(var i=0;i<titles.length;i++)if(titles[i].id===id)return titles[i];return null;}
+
+/* ================= Splash ================= */
+(function splash(){
+  var word="HAPPY ANIME", colors=["#ff2e88","#ff8a00","#ffd60a","#22e584","#00e5ff","#8b5cf6","#ff2e88","#ff8a00","#ffd60a","#00e5ff","#22e584"];
+  var box=$("splashLetters"), html="";
+  for(var i=0;i<word.length;i++){
+    if(word[i]===" "){html+='<span class="sp" style="animation-delay:'+(i*0.11)+'s"></span>';continue;}
+    html+='<span style="color:'+colors[i%colors.length]+';animation-delay:'+(i*0.11)+'s">'+word[i]+"</span>";
+  }
+  box.innerHTML=html;
+  var ctx=null, played=false;
+  function blips(){
+    if(played)return; played=true;
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state==="suspended")ctx.resume();
+      var notes=[523,587,659,784,880,0,1047,988,880,784,1047];
+      notes.forEach(function(f,i){
+        if(!f)return;
+        var o=ctx.createOscillator(),g=ctx.createGain(),t0=ctx.currentTime+i*0.11;
+        o.type="triangle";o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.16,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
+        o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+0.25);
+      });
+    }catch(e){/* audio blocked — koi baat nahi */}
+  }
+  blips();
+  document.addEventListener("pointerdown",function once(){blips();document.removeEventListener("pointerdown",once);});
+  function hide(){$("splash").classList.add("gone");setTimeout(function(){$("splash").style.display="none";},280);}
+  $("splashSkip").addEventListener("click",hide);
+  setTimeout(hide,2000);
+})();
+
+/* ================= Cards / rendering ================= */
+function posterHTML(t,cls,rank){
+  var badges='<div class="badges">';
+  if(rank)badges+='<span class="badge rank">#'+rank+"</span>";
+  if(t.type==="movie")badges+='<span class="badge movie">MOVIE</span>';
+  else if(t.status==="ongoing")badges+='<span class="badge ongoing">ONGOING</span>';
+  else if(t.status==="completed")badges+='<span class="badge completed">COMPLETED</span>';
+  if(t.hindiDub)badges+='<span class="badge hindi">HINDI DUB</span>';
+  if(t.demo)badges+='<span class="badge demo">DEMO</span>';
+  if(t.rating)badges+='<span class="badge rate">★ '+esc(t.rating)+"</span>";
+  badges+="</div>";
+  var inner = t.poster
+    ? '<img src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster" loading="lazy" onerror="this.remove()">'
+    : '<span class="big">'+esc((t.title||"?").trim().charAt(0).toUpperCase())+"</span>";
+  return '<div class="poster '+(cls||"")+'" style="background:'+gradFor(t)+'">'+badges+inner+'<span class="shine"></span></div>';
+}
+function cardHTML(t,rank){
+  var sub=[t.year||"", (t.genres||[]).slice(0,2).join(" • ")].filter(Boolean).join(" • ");
+  if(t.views)sub+=(sub?" • ":"")+"👁 "+Number(t.views).toLocaleString("en-IN");
+  return '<button type="button" class="card" data-open="'+esc(t.id)+'">'+posterHTML(t,"",rank)+
+    '<div class="card-body"><h3>'+esc(t.title)+"</h3><p>"+esc(sub||"Anime")+"</p></div></button>";
+}
+function gridInto(id,list,emptyHTML){
+  var el=$(id); el.innerHTML=list.map(function(t){return cardHTML(t);}).join("");
+  return list.length;
+}
+function emptyBox(title,msg){return '<div class="empty"><h3>'+esc(title)+"</h3><p>"+esc(msg)+"</p></div>";}
+
+function renderHome(){
+  var trending=titles.filter(function(t){return t.trending;});
+  if(!trending.length)trending=titles.slice(0,6);
+  var hero=trending[0];
+  $("heroSlot").innerHTML = hero ? (
+    '<div class="hero"><div class="hero-in"><div class="hero-poster">'+posterHTML(hero)+"</div>"+
+    '<div><div class="kicker">🔥 #1 Trending '+(hero.type==="movie"?"Movie":"Anime")+"</div>"+
+    "<h1>"+esc(hero.title)+"</h1><p>"+esc((hero.description||"").slice(0,150))+"</p>"+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button type="button" class="btn btn-fire" data-open="'+esc(hero.id)+'"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>Abhi Dekho</button>'+
+    '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(hero.id)+'">'+(watchlist[hero.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
+    "</div></div></div></div>") : "";
+  var top10=titles.slice().sort(function(a,b){return todayViews(b)-todayViews(a)||popularity(b)-popularity(a)||(b.rating||0)-(a.rating||0);}).slice(0,10);
+  $("top10Grid").innerHTML=top10.map(function(t,i){return cardHTML(t,i+1);}).join("");
+  gridInto("trendingGrid",trending);
+  var recent=titles.slice().sort(function(a,b){return Math.max(b.createdAt||0,latestEpTime(b))-Math.max(a.createdAt||0,latestEpTime(a));}).slice(0,12);
+  gridInto("recentGrid",recent);
+  var latest=titles.filter(function(t){return t.type!=="movie";}).sort(function(a,b){return latestEpTime(b)-latestEpTime(a);}).slice(0,12);
+  gridInto("latestGrid",latest);
+  gridInto("hindiGrid",titles.filter(function(t){return t.hindiDub;}));
+  renderAllGrid();
+  if(!titles.length)$("homeEmpty").innerHTML=emptyBox("Abhi koi anime nahi hai","Admin jald hi anime add karega. Thoda intezaar karo! 🍿");
+  renderContinue();
+}
+function renderAllGrid(){
+  var list=titles.filter(function(t){
+    if(homeStatus==="all")return true;
+    return (t.status||"ongoing")===homeStatus;
+  });
+  if(homeSort==="rating")list.sort(function(a,b){return (b.rating||0)-(a.rating||0);});
+  else if(homeSort==="popular")list.sort(function(a,b){return popularity(b)-popularity(a);});
+  else if(homeSort==="az")list.sort(function(a,b){return String(a.title).localeCompare(String(b.title));});
+  else list.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+  gridInto("allGrid",list);
+  if(titles.length&&!list.length)$("homeEmpty").innerHTML=emptyBox("Is filter mein kuch nahi hai","Doosra filter chuno — Ongoing ya Completed.");
+  else if(titles.length)$("homeEmpty").innerHTML="";
+}
+function renderHistory(){
+  var items=Object.keys(historyItems).map(function(k){var h=historyItems[k];h._key=k;return h;})
+    .sort(function(a,b){return (b.at||0)-(a.at||0);});
+  $("historyList").innerHTML=items.map(function(h){
+    var t=findTitle(h.titleId);
+    var when=h.at?new Date(h.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+    return '<button type="button" class="hist-row" data-resume="'+esc(h.titleId)+"|"+esc(h.epId)+'">'+
+      (t?posterHTML(t):"")+'<div style="flex:1;min-width:0"><h3>'+esc(h.title||(t?t.title:""))+"</h3><p>"+esc(h.label||"")+(when?" • "+esc(when):"")+"</p></div>"+
+      '<span class="mini-btn play">▶ Phir Dekho</span></button>';
+  }).join("");
+  $("historyEmpty").innerHTML=items.length?"":emptyBox("History khaali hai","Jo episode/movie dekhoge, wo yahaan dikhega.");
+  $("clearHistoryBtn").classList.toggle("hidden",!items.length);
+}
+function recordHistory(t,epId,label){
+  var key=t.id+"__"+epId;
+  historyItems[key]={titleId:t.id,epId:epId,title:t.title,label:label,at:Date.now()};
+  if(user&&db)db.ref("users/"+user.uid+"/history/"+key).set(historyItems[key]).catch(function(){});
+  renderHistory();
+}
+function renderContinue(){
+  var keys=Object.keys(progress).filter(function(k){return progress[k]>15;});
+  var items=[];
+  keys.forEach(function(k){
+    var parts=k.split("__"), t=findTitle(parts[0]); if(!t)return;
+    var epId=parts[1], label = epId==="movie" ? "Movie" : null;
+    if(!label){var eps=epArray(t);for(var i=0;i<eps.length;i++)if(eps[i]._id===epId)label="Episode "+eps[i].number;}
+    items.push({t:t,epId:epId,label:label||"Episode",sec:progress[k]});
+  });
+  $("continueSection").classList.toggle("hidden",!items.length);
+  $("continueRow").innerHTML=items.slice(0,6).map(function(it){
+    var pct=Math.min(95,Math.max(4,it.sec/14.4)); /* ~24min episode ka andaza */
+    return '<button type="button" class="cont-card" data-resume="'+esc(it.t.id)+"|"+esc(it.epId)+'">'+posterHTML(it.t)+
+      "<div style='flex:1;min-width:0'><h3>"+esc(it.t.title)+"</h3><p>"+esc(it.label)+" • "+fmtTime(it.sec)+' se aage</p>'+
+      '<div class="progress"><i style="width:'+pct+'%"></i></div></div></button>';
+  }).join("");
+}
+function renderGenres(){
+  var html=GENRES.map(function(g){return '<button type="button" class="chip" data-genre="'+esc(g)+'">'+esc(g)+"</button>";}).join("");
+  $("genreChips").innerHTML=html; $("genreChips2").innerHTML=html;
+}
+function openGenre(g){
+  showView("genres");pushNav({view:"genres",genre:g});
+  $("genreResultSection").classList.remove("hidden");
+  $("genreTitle").textContent=g;
+  var list=titles.filter(function(t){return (t.genres||[]).indexOf(g)>=0;});
+  gridInto("genreGrid",list);
+  $("genreEmpty").innerHTML=list.length?"":emptyBox(g+" mein abhi kuch nahi hai","Admin jald hi "+g+" anime/movie add karega.");
+  $("genreResultSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderSearch(q){
+  q=(q||"").trim().toLowerCase();
+  var list=!q?titles:titles.filter(function(t){
+    return (t.title||"").toLowerCase().indexOf(q)>=0 || (t.genres||[]).join(" ").toLowerCase().indexOf(q)>=0;
+  });
+  $("searchTitle").textContent=q?('"'+q+'" ke results'):"Sab Anime & Movies";
+  gridInto("searchGrid",list);
+  $("searchEmpty").innerHTML=list.length?"":emptyBox("Kuch nahi mila 😅","Naam dobara check karke likho, ya Genres mein dekho.");
+}
+function renderWatchlist(){
+  var list=titles.filter(function(t){return watchlist[t.id];});
+  gridInto("watchlistGrid",list);
+  $("watchlistEmpty").innerHTML=list.length?"":emptyBox("Watchlist khaali hai","Kisi anime par + Watchlist dabao, wo yahaan save ho jayega.");
+}
+function renderDownloads(){ gridInto("downloadsGrid",titles); }
+function renderAll(){
+  renderHome(); renderGenres(); renderSearch($("searchInput").value); renderWatchlist(); renderDownloads(); renderHistory();
+  if(currentView==="detail"&&currentTitle){var t=findTitle(currentTitle.id);if(t)openDetail(t.id,true);}
+  renderAdminList(); renderNotifs();
+}
+
+/* ================= Navigation ================= */
+var navStack=[{view:"home"},{view:"home"}];
+var restoring=false;
+function pushNav(state){
+  if(restoring)return;
+  var top=navStack[navStack.length-1];
+  if(top&&top.view===state.view&&top.titleId===state.titleId&&top.genre===state.genre&&state.view!=="modal"&&state.view!=="player")return;
+  navStack.push(state);
+  try{history.pushState(state,"");}catch(e){}
+}
+function showView(name){
+  if(name!==currentView && name!=="detail" && name!=="admin" && name!=="history") prevView=name;
+  currentView=name;
+  ["home","search","genres","watchlist","downloads","profile","detail","admin","history"].forEach(function(v){
+    $("view-"+v).classList.toggle("on",v===name);
+  });
+  document.querySelectorAll("nav.bottom button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-nav")===name);
+  });
+  window.scrollTo({top:0});
+}
+function openModal(id){$(id).classList.add("on");pushNav({view:"modal",modal:id});}
+function closeModalEl(m){
+  var top=navStack[navStack.length-1];
+  if(top&&top.view==="modal"&&top.modal===m.id){history.back();}
+  else m.classList.remove("on");
+}
+document.querySelectorAll("nav.bottom button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-nav");
+    showView(v);pushNav({view:v});
+  });
+});
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(navStack.length>2)history.back();
+    else{showView("home");}
+  });
+});
+try{history.replaceState({view:"home"},"");history.pushState({view:"home"},"");}catch(e){}
+window.addEventListener("popstate",function(e){
+  var popped=navStack.pop();
+  /* Player khula hai to pehle player band, app nahi */
+  if($("player").classList.contains("on")){
+    closePlayer(true);
+    return;
+  }
+  /* Modal khula hai to pehle modal band */
+  var openM=document.querySelector(".modal.on");
+  if(openM&&popped&&popped.view==="modal"){openM.classList.remove("on");stopTrailer();return;}
+  if(openM&&$("exitModal").classList.contains("on")){$("exitModal").classList.remove("on");pushNav({view:"home"});return;}
+  var target=e.state||navStack[navStack.length-1]||{view:"home"};
+  if(target.view==="modal"||target.view==="player")target=navStack[navStack.length-1]||{view:"home"};
+  /* Home par back = exit confirm, seedha band nahi */
+  if(currentView==="home"&&target.view==="home"){
+    pushNav({view:"home"});
+    $("exitModal").classList.add("on");
+    return;
+  }
+  restoring=true;
+  if(target.view==="detail"&&target.titleId)openDetail(target.titleId);
+  else if(target.view==="genres"&&target.genre)openGenre(target.genre);
+  else showView(target.view||"home");
+  restoring=false;
+  if(!navStack.length)navStack=[{view:"home"},{view:"home"}];
+});
+$("exitNo").addEventListener("click",function(){$("exitModal").classList.remove("on");});
+$("exitYes").addEventListener("click",function(){
+  $("exitModal").classList.remove("on");
+  try{window.close();}catch(e){}
+  toast("App band karne ke liye phone ka back/home dabao 👋");
+});
+$("updateDismiss").addEventListener("click",function(){$("updateBanner").style.display="none";});
+$("searchInput").addEventListener("input",function(e){renderSearch(e.target.value);});
+$("goWatchlist").addEventListener("click",function(){showView("watchlist");});
+$("goDownloads").addEventListener("click",function(){showView("downloads");});
+$("goNotifs").addEventListener("click",function(){openModal("notifModal");});
+$("goReport").addEventListener("click",function(){reportBroken(null);});
+$("adminEntry").addEventListener("click",function(){showView("admin");pushNav({view:"admin"});});
+$("goHistory").addEventListener("click",function(){renderHistory();showView("history");pushNav({view:"history"});});
+$("notifBtn").addEventListener("click",function(){openModal("notifModal");});
+document.querySelectorAll("[data-close-modal]").forEach(function(b){
+  b.addEventListener("click",function(){stopTrailer();closeModalEl(b.closest(".modal"));});
+});
+document.querySelectorAll(".modal").forEach(function(m){
+  m.addEventListener("click",function(e){if(e.target===m){stopTrailer();closeModalEl(m);}});
+});
+$("clearHistoryBtn").addEventListener("click",function(){
+  historyItems={};renderHistory();
+  if(user&&db)db.ref("users/"+user.uid+"/history").remove().catch(function(){});
+  toast("History saaf ho gayi 🗑");
+});
+document.querySelectorAll("#statusFilter [data-status]").forEach(function(b){
+  b.addEventListener("click",function(){
+    homeStatus=b.getAttribute("data-status");
+    document.querySelectorAll("#statusFilter [data-status]").forEach(function(x){x.classList.toggle("on",x===b);});
+    renderAllGrid();
+  });
+});
+$("sortSelect").addEventListener("change",function(e){homeSort=e.target.value;renderAllGrid();});
+
+/* global click delegation */
+document.addEventListener("click",function(e){
+  var el;
+  if(el=e.target.closest("[data-open]")){openDetail(el.getAttribute("data-open"));return;}
+  if(el=e.target.closest("[data-genre]")){openGenre(el.getAttribute("data-genre"));return;}
+  if(el=e.target.closest("[data-watchlist]")){toggleWatchlist(el.getAttribute("data-watchlist"));return;}
+  if(el=e.target.closest("[data-resume]")){var p=el.getAttribute("data-resume").split("|");startPlayback(p[0],p[1]);return;}
+  if(el=e.target.closest("[data-play]")){var q=el.getAttribute("data-play").split("|");startPlayback(q[0],q[1]);return;}
+  if(el=e.target.closest("[data-download]")){var d=el.getAttribute("data-download").split("|");openDownload(d[0],d[1]);return;}
+  if(el=e.target.closest("[data-season]")){var sp=el.getAttribute("data-season").split("|");selectedSeason[sp[0]]=sp[1];openDetail(sp[0],true);return;}
+  if(el=e.target.closest("[data-like]")){toggleLike(el.getAttribute("data-like"));return;}
+  if(el=e.target.closest("[data-trailer]")){openTrailer(el.getAttribute("data-trailer"));return;}
+});
+
+/* ================= Detail ================= */
+function openDetail(id,keepScroll){
+  var t=findTitle(id); if(!t)return;
+  currentTitle=t;
+  var seasons=seasonsArray(t), eps=epArray(t);
+  var meta=[];
+  if(t.year)meta.push("📅 "+t.year);
+  if(t.rating)meta.push("★ "+t.rating+" / 10");
+  meta.push(t.type==="movie"?"🎬 Movie":"📺 Series"+(seasons.length>1?" • "+seasons.length+" seasons":"")+(eps.length?" • "+eps.length+" episodes":""));
+  if(t.type!=="movie")meta.push(t.status==="completed"?"✔ Completed":"▶ Ongoing");
+  if(t.hindiDub)meta.push("🇮🇳 Hindi Dub");
+  if(t.views)meta.push("👁 "+Number(t.views).toLocaleString("en-IN")+" views");
+  if(t.likesCount)meta.push("❤️ "+Number(t.likesCount).toLocaleString("en-IN"));
+  (t.genres||[]).forEach(function(g){meta.push(g);});
+  var liked=!!likes[t.id];
+  var html='<div class="detail-head"><div class="detail-poster">'+posterHTML(t)+"</div>"+
+    '<div class="detail-info"><div class="kicker">'+(t.type==="movie"?"Movie":"Anime Series")+"</div>"+
+    "<h1>"+esc(t.title)+'</h1><div class="meta">'+meta.map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+"</div>"+
+    '<p class="desc">'+esc(t.description||"Description jald aayega.")+"</p>";
+  if(t.schedule&&t.status!=="completed")html+='<div class="schedule-note">🗓 Agla episode: '+esc(t.schedule)+"</div>";
+  html+='<div class="detail-acts">';
+  if(t.type==="movie"){
+    html+='<button type="button" class="btn btn-fire" data-play="'+esc(t.id)+'|movie">▶ Watch Now</button>'+
+          '<button type="button" class="btn btn-ghost" data-download="'+esc(t.id)+'|movie">⬇ Download</button>';
+  }else if(eps.length){
+    html+='<button type="button" class="btn btn-fire" data-play="'+esc(t.id)+"|"+esc(eps[0]._id)+'">▶ Episode 1 Dekho</button>';
+  }
+  if(t.trailer)html+='<button type="button" class="btn btn-cyan" data-trailer="'+esc(t.id)+'">🎞 Trailer</button>';
+  html+='<button type="button" class="btn '+(liked?"btn-fire":"btn-ghost")+'" data-like="'+esc(t.id)+'">'+(liked?"❤️ Liked":"🤍 Like")+(t.likesCount?" ("+Number(t.likesCount).toLocaleString("en-IN")+")":"")+"</button>"+
+        '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(t.id)+'">'+(watchlist[t.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
+        '<button type="button" class="btn btn-ghost" id="shareBtn">↗ Share</button>'+
+        '<button type="button" class="btn btn-ghost" id="detailReport">⚠ Report</button>'+
+        "</div></div></div>";
+  if(t.type!=="movie"){
+    var selId=selectedSeason[t.id];
+    var sel=seasons.filter(function(sn){return sn._id===selId;})[0]||seasons[0];
+    if(sel)selectedSeason[t.id]=sel._id;
+    html+='<section><div class="sec-head"><span class="bar"></span><h2>Episodes</h2><p>'+eps.length+" episodes"+(seasons.length>1?" • "+seasons.length+" seasons":"")+"</p></div>";
+    if(seasons.length>1){
+      html+='<div class="season-chips">'+seasons.map(function(sn){
+        return '<button type="button" class="season-chip'+(sel&&sn._id===sel._id?" on":"")+'" data-season="'+esc(t.id)+"|"+esc(sn._id)+'">'+esc(sn.title||("Season "+sn.number))+"</button>";
+      }).join("")+"</div>";
+    }else if(sel&&sel.title&&sel.title!=="Season 1"){
+      html+='<div class="season-chips"><span class="season-chip on">'+esc(sel.title)+"</span></div>";
+    }
+    var list=sel?seasonEps(sel):[];
+    if(!list.length)html+=emptyBox("Episodes jald aayenge","Admin episode add karte hi yahaan dikhega.");
+    else html+='<div class="ep-list">'+list.map(function(ep){
+      var langNames=normalizeLangs(ep.languages).map(function(l){return l.name;}).join(" • ");
+      var saved=progress[t.id+"__"+ep._id];
+      return '<div class="ep"><div class="ep-num">'+esc(ep.number)+"</div><div><h4>"+esc(ep.title||("Episode "+ep.number))+"</h4>"+
+        "<p>"+esc(langNames||"Video")+(saved&&saved>15?" • "+fmtTime(saved)+" dekha hua":"")+"</p></div>"+
+        '<div class="acts"><button type="button" class="mini-btn play" data-play="'+esc(t.id)+"|"+esc(ep._id)+'">▶ Play</button>'+
+        '<button type="button" class="mini-btn" data-download="'+esc(t.id)+"|"+esc(ep._id)+'">⬇ Download</button></div></div>';
+    }).join("")+"</div>";
+    html+="</section>";
+  }
+  var related=titles.filter(function(x){return x.id!==t.id && (x.genres||[]).some(function(g){return (t.genres||[]).indexOf(g)>=0;});})
+    .sort(function(a,b){return popularity(b)-popularity(a);}).slice(0,6);
+  if(related.length)html+='<section><div class="sec-head"><span class="bar"></span><h2>Similar Anime — Ye Bhi Pasand Aayega</h2></div><div class="grid">'+related.map(function(x){return cardHTML(x);}).join("")+"</div></section>";
+  $("detailSlot").innerHTML=html;
+  var sb=$("shareBtn"); if(sb)sb.addEventListener("click",function(){shareTitle(t);});
+  var rb=$("detailReport"); if(rb)rb.addEventListener("click",function(){reportBroken(t);});
+  if(!keepScroll){showView("detail");pushNav({view:"detail",titleId:t.id});}
+  else currentView="detail";
+}
+function toggleLike(id){
+  var t=findTitle(id);
+  if(likes[id]){delete likes[id];if(t&&t.likesCount)t.likesCount=Math.max(0,t.likesCount-1);toast("Like hataya");}
+  else{likes[id]=true;if(t)t.likesCount=(t.likesCount||0)+1;toast("Like ho gaya ❤️");}
+  if(user&&db){
+    db.ref("users/"+user.uid+"/likes/"+id).set(likes[id]?true:null).catch(function(){});
+    if(t&&!t.demo&&db)db.ref("titles/"+id+"/likesCount").transaction(function(c){return Math.max(0,(c||0)+(likes[id]?1:-1));}).catch(function(){});
+  }else if(!user)toast("Like save karne ke liye Google se sign in karo");
+  renderHome();
+  if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
+}
+function openTrailer(id){
+  var t=findTitle(id);if(!t||!t.trailer)return;
+  $("trailerTitle").textContent=t.title+" — Trailer";
+  var url=t.trailer, yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  $("trailerBox").innerHTML=yt
+    ? '<iframe src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>'
+    : '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
+  openModal("trailerModal");
+}
+function stopTrailer(){var b=$("trailerBox");if(b)b.innerHTML="";}
+function shareTitle(t){
+  var text="HAPPY ANIME par dekho: "+t.title+(t.hindiDub?" (Hindi Dub)":"")+" 🔥";
+  if(navigator.share){navigator.share({title:"HAPPY ANIME",text:text}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("Share text copy ho gaya 📋");}).catch(function(){toast(text);});}
+  else toast(text);
+}
+function toggleWatchlist(id){
+  if(watchlist[id]){delete watchlist[id];toast("Watchlist se hataya");}
+  else{watchlist[id]=true;toast("Watchlist mein add ho gaya ❤️");}
+  if(user&&db){db.ref("users/"+user.uid+"/watchlist/"+id).set(watchlist[id]?true:null).catch(function(){toast("Save nahi ho paya, internet check karo");});}
+  renderHome();renderWatchlist();
+  if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
+}
+function reportBroken(t){
+  var name=t?t.title:"(koi title nahi chuna)";
+  if(user&&db){
+    db.ref("users/"+user.uid+"/reports").push({title:name,titleId:t?t.id:null,at:Date.now()})
+      .then(function(){toast("Report bhej diya, dhanyavaad! 🙏");})
+      .catch(function(){toast("Report nahi gaya, dobara try karo");});
+  }else{
+    toast("Report ke liye pehle Google se sign in karo");
+    showView("profile");
+  }
+}
+function renderNotifs(){
+  var latest=titles.slice().sort(function(a,b){return latestEpTime(b)-latestEpTime(a);}).slice(0,5);
+  $("notifList").innerHTML=latest.map(function(t){
+    return '<button type="button" class="dl-opt" data-open="'+esc(t.id)+'"><span>🆕 '+esc(t.title)+"<small>"+(t.type==="movie"?"Movie":"Naya episode / series")+(t.hindiDub?" • Hindi Dub":"")+'</small></span><span class="q">Dekho</span></button>';
+  }).join("")||"<p class='sub'>Abhi koi notification nahi hai.</p>";
+  $("notifList").querySelectorAll("[data-open]").forEach(function(b){
+    b.addEventListener("click",function(){closeModalEl($("notifModal"));});
+  });
+}
+
+/* ================= Download ================= */
+function sourcesFor(t,epId){
+  if(epId==="movie")return normalizeLangs(t.movieUrls);
+  var ep=episodeById(t,epId);
+  return normalizeLangs(ep?ep.languages:null);
+}
+function openDownload(titleId,epId){
+  var t=findTitle(titleId); if(!t)return;
+  var src=sourcesFor(t,epId), html="";
+  var epLabel="Movie";
+  if(epId!=="movie"){var ep=episodeById(t,epId);epLabel="S"+(ep?ep._seasonNumber:1)+" Episode "+(ep?ep.number:"");}
+  src.forEach(function(lang){
+    QUALITIES.forEach(function(q){
+      var url=lang.urls[q]; if(!url)return;
+      html+='<a class="dl-opt" href="'+esc(url)+'" download target="_blank" rel="noopener" style="text-decoration:none;color:#fff">'+
+        "<span>⬇ "+esc(t.title)+"<small>"+esc(lang.name)+" • "+esc(epLabel)+"</small></span>"+
+        '<span class="q">'+q+"</span></a>";
+    });
+  });
+  $("downloadSub").textContent=html?"Jis quality par tap karoge, video usi mein download hogi.":"Is video ka download link abhi nahi hai.";
+  $("downloadOptions").innerHTML=html||emptyBox("Download link nahi hai","Admin jald hi link add karega.");
+  openModal("downloadModal");
+}
+
+/* ================= Player ================= */
+var video=$("video"), stage=$("playerStage");
+var playState={title:null,epId:null,lang:null,quality:"Auto",actualQuality:null,speed:1,brightness:1};
+var nextTimer=null, hideTimer=null, lastSave=0;
+
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return (h?h+":":"")+(h&&m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function currentLang(){
+  var src=sourcesFor(playState.title,playState.epId);
+  for(var i=0;i<src.length;i++)if(src[i].id===playState.lang)return src[i];
+  return src[0]||null;
+}
+function pickAutoQuality(quals){
+  if(dataSaver){
+    for(var j=QUALITIES.length-1;j>=0;j--)if(quals.indexOf(QUALITIES[j])>=0)return QUALITIES[j];
+  }
+  var down=(navigator.connection&&navigator.connection.downlink)||0;
+  var want = down>=6?"1080p":down>=2.5?"720p":down>0?"480p":"1080p";
+  if(quals.indexOf(want)>=0)return want;
+  for(var i=0;i<QUALITIES.length;i++)if(quals.indexOf(QUALITIES[i])>=0)return QUALITIES[i];
+  return quals[0];
+}
+function goFullscreenLandscape(){
+  try{
+    var el=stage;
+    var req=el.requestFullscreen?el.requestFullscreen():null;
+    var lock=function(){
+      try{
+        if(screen.orientation&&screen.orientation.lock)
+          screen.orientation.lock("landscape").catch(function(){});
+      }catch(e){}
+    };
+    if(req&&req.then)req.then(lock).catch(function(){lock();});
+    else lock();
+  }catch(e){/* fullscreen na ho to player waise hi chalega */}
+}
+function countView(t){
+  t.views=(t.views||0)+1;
+  t.dailyViews=t.dailyViews||{};
+  var k=todayKey();t.dailyViews[k]=(t.dailyViews[k]||0)+1;
+  if(db&&!t.demo){
+    /* Rules mein titles write admin-only hai; fail ho to chup-chaap aage badho */
+    try{db.ref("titles/"+t.id+"/views").transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
+    try{db.ref("titles/"+t.id+"/dailyViews/"+k).transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
+  }
+}
+function startPlayback(titleId,epId){
+  var t=findTitle(titleId); if(!t)return;
+  var src=sourcesFor(t,epId);
+  if(!src.length){toast("Is video ka link abhi nahi hai 😅");return;}
+  var alreadyOpen=$("player").classList.contains("on");
+  playState.title=t; playState.epId=epId;
+  /* Default bhasha: Hindi wali ho to wahi, warna admin ki pehli bhasha */
+  playState.lang=src[0].id;
+  playState.quality="Auto"; playState.speed=1;
+  var label="Movie";
+  if(epId!=="movie"){var ep=episodeById(t,epId);if(ep)label="Season "+ep._seasonNumber+" • Episode "+ep.number+(ep.title?" • "+ep.title:"");}
+  $("playerTitle").textContent=t.title;
+  $("playerSub").textContent=label;
+  $("player").classList.add("on");
+  $("player").classList.remove("locked","hide-ui");
+  $("gearSheet").classList.remove("on");
+  hideNext();
+  if(!alreadyOpen)pushNav({view:"player"});
+  countView(t);
+  recordHistory(t,epId,label);
+  loadSource(progress[t.id+"__"+epId]||0,true);
+  updateEpButtons(); renderGear(); pokeUI();
+  /* Episode dabate hi full screen + tedhi (landscape) lock */
+  goFullscreenLandscape();
+}
+function loadSource(resumeAt,autoplay){
+  var lang=currentLang();
+  if(!lang){toast("Is bhasha mein video nahi hai");return;}
+  playState.lang=lang.id;
+  var quals=QUALITIES.filter(function(q){return lang.urls[q];});
+  if(!quals.length){toast("Is bhasha mein video nahi hai");return;}
+  var q = playState.quality==="Auto" ? pickAutoQuality(quals) : (lang.urls[playState.quality]?playState.quality:pickAutoQuality(quals));
+  playState.actualQuality=q;
+  $("qualityLabel").textContent = playState.quality==="Auto" ? (dataSaver?"Data Saver • "+q:"Auto • "+q) : q;
+  var wasPlaying=!video.paused;
+  video.src=lang.urls[q];
+  video.playbackRate=playState.speed;
+  video.addEventListener("loadedmetadata",function once(){
+    video.removeEventListener("loadedmetadata",once);
+    if(resumeAt>5&&resumeAt<video.duration-10)video.currentTime=resumeAt;
+    if(autoplay||wasPlaying)video.play().catch(function(){});
+  });
+  renderGear();
+}
+function closePlayer(fromPop){
+  if(!fromPop){
+    var top=navStack[navStack.length-1];
+    if(top&&top.view==="player"){history.back();return;}
+  }
+  saveProgress(true);
+  video.pause(); video.removeAttribute("src"); video.load();
+  $("player").classList.remove("on","locked");
+  hideNext();
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+  renderContinue();renderHistory();
+  if(currentTitle&&currentView==="detail")openDetail(currentTitle.id,true);
+}
+$("playerClose").addEventListener("click",closePlayer);
+function togglePlay(){ if(video.paused)video.play().catch(function(){}); else video.pause(); pokeUI(); }
+$("playPauseBtn").addEventListener("click",function(e){e.stopPropagation();togglePlay();});
+video.addEventListener("play",function(){$("playIcon").innerHTML='<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>';pokeUI();});
+video.addEventListener("pause",function(){$("playIcon").innerHTML='<path d="M7 4.5v15l13-7.5-13-7.5Z"/>';pokeUI(true);});
+video.addEventListener("waiting",function(){$("buffering").classList.add("on");});
+video.addEventListener("playing",function(){$("buffering").classList.remove("on");});
+video.addEventListener("canplay",function(){$("buffering").classList.remove("on");});
+video.addEventListener("error",function(){if($("player").classList.contains("on"))toast("Video load nahi hua — link kharab ho sakta hai, report karo ⚠");});
+video.addEventListener("timeupdate",function(){
+  if(video.duration)$("seekBar").value=Math.round(video.currentTime/video.duration*1000);
+  $("curTime").textContent=fmtTime(video.currentTime);
+  if(Date.now()-lastSave>5000){lastSave=Date.now();saveProgress(false);}
+});
+video.addEventListener("loadedmetadata",function(){$("durTime").textContent=fmtTime(video.duration);});
+$("seekBar").addEventListener("input",function(e){
+  if(video.duration)video.currentTime=e.target.value/1000*video.duration;
+  pokeUI();
+});
+function seekBy(sec,label){
+  if(!video.duration)return;
+  video.currentTime=Math.min(video.duration,Math.max(0,video.currentTime+sec));
+  flash(label||((sec>0?"+":"")+sec+"s"),sec>=0);
+  pokeUI();
+}
+function flash(text,right){
+  var f=$("tapFlash");f.textContent=text;
+  f.style.left=right?"auto":"8%";f.style.right=right?"8%":"auto";
+  f.style.opacity="1";clearTimeout(f._t);f._t=setTimeout(function(){f.style.opacity="0";},650);
+}
+$("back10Btn").addEventListener("click",function(e){e.stopPropagation();seekBy(-10,"-10s");});
+$("fwd10Btn").addEventListener("click",function(e){e.stopPropagation();seekBy(10,"+10s");});
+$("fwd90Btn").addEventListener("click",function(e){e.stopPropagation();seekBy(90,"+90s ⏩");});
+function epNeighbours(){
+  if(!playState.title||playState.epId==="movie")return{prev:null,next:null};
+  var eps=epArray(playState.title),idx=-1;
+  eps.forEach(function(e,i){if(e._id===playState.epId)idx=i;});
+  return{prev:idx>0?eps[idx-1]:null,next:idx>=0&&idx<eps.length-1?eps[idx+1]:null};
+}
+function updateEpButtons(){
+  var n=epNeighbours();
+  $("prevEpBtn").style.opacity=n.prev?"1":".35";
+  $("nextEpBtn").style.opacity=n.next?"1":".35";
+}
+$("prevEpBtn").addEventListener("click",function(e){e.stopPropagation();var n=epNeighbours();if(n.prev)startPlayback(playState.title.id,n.prev._id);else toast("Ye pehla episode hai");});
+$("nextEpBtn").addEventListener("click",function(e){e.stopPropagation();var n=epNeighbours();if(n.next)startPlayback(playState.title.id,n.next._id);else toast("Ye aakhri episode hai");});
+video.addEventListener("ended",function(){
+  saveProgress(true);
+  var n=epNeighbours();
+  if(!n.next)return;
+  $("nextName").textContent="Episode "+n.next.number+(n.next.title?" • "+n.next.title:"");
+  $("nextOverlay").classList.add("on");
+  var c=5;$("nextCount").textContent=c;
+  clearInterval(nextTimer);
+  nextTimer=setInterval(function(){
+    c--;$("nextCount").textContent=Math.max(0,c);
+    if(c<=0){hideNext();startPlayback(playState.title.id,n.next._id);}
+  },1000);
+});
+function hideNext(){$("nextOverlay").classList.remove("on");clearInterval(nextTimer);}
+$("nextCancelBtn").addEventListener("click",hideNext);
+$("nextNowBtn").addEventListener("click",function(){var n=epNeighbours();hideNext();if(n.next)startPlayback(playState.title.id,n.next._id);});
+function saveProgress(force){
+  if(!playState.title||!video.currentTime)return;
+  var key=playState.title.id+"__"+playState.epId;
+  var sec=Math.floor(video.currentTime);
+  if(video.duration&&sec>video.duration-15)sec=0;
+  progress[key]=sec;
+  if(user&&db&&(force||true))db.ref("users/"+user.uid+"/progress/"+key).set(sec||null).catch(function(){});
+}
+/* gear */
+$("gearBtn").addEventListener("click",function(e){e.stopPropagation();$("gearSheet").classList.toggle("on");renderGear();pokeUI(true);});
+document.querySelectorAll("[data-gear]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-gear]").forEach(function(x){x.classList.toggle("on",x===b);});
+    ["quality","language","speed"].forEach(function(p){$("gear-"+p).classList.toggle("on",p===b.getAttribute("data-gear"));});
+  });
+});
+function renderGear(){
+  if(!playState.title)return;
+  var src=sourcesFor(playState.title,playState.epId);
+  var lang=currentLang();
+  var langSrc=lang?lang.urls:{};
+  var qhtml='<button type="button" class="opt-row'+(playState.quality==="Auto"?" sel":"")+'" data-q="Auto">Auto <small>('+(dataSaver?"data saver on hai":"internet ke hisaab se")+')</small><span class="tick">✓</span></button>';
+  QUALITIES.forEach(function(q){
+    if(!langSrc[q])return;
+    qhtml+='<button type="button" class="opt-row'+(playState.quality===q?" sel":"")+'" data-q="'+q+'">'+q+(q==="1080p"?' <small>Full HD</small>':q==="720p"?' <small>HD</small>':' <small>Data saver</small>')+'<span class="tick">✓</span></button>';
+  });
+  $("gear-quality").innerHTML=qhtml;
+  $("gear-quality").querySelectorAll("[data-q]").forEach(function(b){
+    b.addEventListener("click",function(){
+      playState.quality=b.getAttribute("data-q");
+      loadSource(video.currentTime,false);
+      toast("Quality: "+playState.quality);
+    });
+  });
+  /* Bhasha tab: sirf wahi bhashayein jo admin ne is episode/movie mein daali hain — sab ki sab */
+  $("gear-language").innerHTML=src.length?src.map(function(l){
+    var qs=QUALITIES.filter(function(q){return l.urls[q];}).join(" • ");
+    return '<button type="button" class="opt-row'+(playState.lang===l.id?" sel":"")+'" data-lang="'+esc(l.id)+'">'+esc(l.name)+' <small>'+esc(qs)+'</small><span class="tick">✓</span></button>';
+  }).join(""):'<p class="hint" style="padding:8px 12px">Koi bhasha add nahi hai.</p>';
+  $("gear-language").querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click",function(){
+      playState.lang=b.getAttribute("data-lang");
+      var l=currentLang();
+      loadSource(video.currentTime,false);
+      toast("Bhasha: "+(l?l.name:playState.lang));
+    });
+  });
+  $("gear-speed").innerHTML=[0.5,0.75,1,1.25,1.5,2].map(function(sp){
+    return '<button type="button" class="opt-row'+(playState.speed===sp?" sel":"")+'" data-speed="'+sp+'">'+sp+"x"+(sp===1?' <small>Normal</small>':"")+'<span class="tick">✓</span></button>';
+  }).join("");
+  $("gear-speed").querySelectorAll("[data-speed]").forEach(function(b){
+    b.addEventListener("click",function(){
+      playState.speed=parseFloat(b.getAttribute("data-speed"));
+      video.playbackRate=playState.speed;renderGear();
+      toast("Speed: "+playState.speed+"x");
+    });
+  });
+}
+/* fullscreen / lock / download / report */
+$("fsBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+  else if(stage.requestFullscreen)goFullscreenLandscape();
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+});
+$("lockBtn").addEventListener("click",function(e){e.stopPropagation();$("player").classList.add("locked");toast("Screen lock ho gayi 🔒");});
+$("unlockBtn").addEventListener("click",function(){$("player").classList.remove("locked");pokeUI();});
+$("playerDownload").addEventListener("click",function(e){e.stopPropagation();if(!playState.title)return;
+  if(document.fullscreenElement){document.exitFullscreen().catch(function(){});setTimeout(function(){openDownload(playState.title.id,playState.epId);},250);}
+  else openDownload(playState.title.id,playState.epId);});
+$("playerReport").addEventListener("click",function(e){e.stopPropagation();reportBroken(playState.title);});
+/* tap / double-tap / swipe */
+var lastTap=0,lastTapX=0,touchStart=null;
+function pokeUI(stay){
+  $("player").classList.remove("hide-ui");
+  clearTimeout(hideTimer);
+  if(!stay&&!video.paused)hideTimer=setTimeout(function(){
+    if(!$("gearSheet").classList.contains("on"))$("player").classList.add("hide-ui");
+  },3200);
+}
+stage.addEventListener("click",function(e){
+  if(e.target.closest("button")||e.target.closest("#gearSheet")||e.target.closest("#nextOverlay")||e.target.closest("input"))return;
+  var now=Date.now(),rect=stage.getBoundingClientRect(),x=e.clientX-rect.left;
+  if(now-lastTap<320){
+    if(x<rect.width/2)seekBy(-10,"-10s");else seekBy(10,"+10s");
+    lastTap=0;return;
+  }
+  lastTap=now;lastTapX=x;
+  setTimeout(function(){
+    if(lastTap===now){
+      if($("player").classList.contains("hide-ui"))pokeUI();
+      else if(!$("gearSheet").classList.contains("on"))$("player").classList.add("hide-ui");
+      else $("gearSheet").classList.remove("on");
+    }
+  },330);
+});
+stage.addEventListener("touchstart",function(e){
+  if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,vol:video.volume,bri:playState.brightness};
+},{passive:true});
+stage.addEventListener("touchmove",function(e){
+  if(!touchStart||e.touches.length!==1||$("player").classList.contains("locked"))return;
+  var dy=touchStart.y-e.touches[0].clientY,rect=stage.getBoundingClientRect();
+  if(Math.abs(dy)<24)return;
+  var ratio=dy/rect.height;
+  if(touchStart.x<rect.width/2){
+    playState.brightness=Math.min(1.6,Math.max(.35,touchStart.bri+ratio*1.4));
+    video.style.filter="brightness("+playState.brightness+")";
+    flash("☀ "+Math.round(playState.brightness*100)+"%",false);
+  }else{
+    video.volume=Math.min(1,Math.max(0,touchStart.vol+ratio*1.4));
+    flash("🔊 "+Math.round(video.volume*100)+"%",true);
+  }
+},{passive:true});
+stage.addEventListener("touchend",function(){touchStart=null;},{passive:true});
+document.addEventListener("keydown",function(e){
+  if(!$("player").classList.contains("on"))return;
+  if(e.key===" "){e.preventDefault();togglePlay();}
+  if(e.key==="ArrowRight")seekBy(10,"+10s");
+  if(e.key==="ArrowLeft")seekBy(-10,"-10s");
+  if(e.key==="Escape")closePlayer();
+});
+
+/* ================= Auth ================= */
+function refreshAuthUI(){
+  var wasAdmin=isAdmin;
+  checkAdmin(user&&user.email).then(function(ok){
+    if(isAdmin!==ok){isAdmin=ok;refreshAuthUI();}
+  });
+  $("authLabel").textContent=user?(user.displayName||user.email||"Profile"):"Sign in with Google";
+  $("profileName").textContent=user?(user.displayName||"Anime Fan"):"Guest User";
+  $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Google se sign in karke watchlist aur progress save karo";
+  $("profileAvatar").innerHTML=user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc(user?(user.displayName||"A").charAt(0):"?");
+  $("profileAuthBtn").innerHTML=user?"Sign Out":'<span class="g-badge"></span> Sign in with Google';
+  $("adminEntry").classList.toggle("hidden",!isAdmin);
+  renderAdminGate();
+}
+function signIn(){
+  if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
+  var provider=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider)
+    .then(function(){toast("Welcome to HAPPY ANIME! 🎉");})
+    .catch(function(err){
+      if(err&&err.code==="auth/popup-blocked"||err&&err.code==="auth/cancelled-popup-request"){
+        auth.signInWithRedirect(provider).catch(function(){toast("Login nahi ho paya, dobara try karo");});
+      }else if(err&&err.code!=="auth/popup-closed-by-user"){
+        toast("Login nahi ho paya: "+(err.message||"dobara try karo"));
+      }
+    });
+}
+$("authBtn").addEventListener("click",function(){ if(user)showView("profile"); else signIn(); });
+$("profileAuthBtn").addEventListener("click",function(){
+  if(user){auth.signOut().then(function(){toast("Sign out ho gaya");});}
+  else signIn();
+});
+
+/* ================= Admin ================= */
+function renderAdminGate(){
+  $("adminGate").innerHTML=isAdmin?"":emptyBox("Admin Panel band hai 🔒",
+    user?"Ye panel sirf admin ke Google account se khulta hai.":"Admin panel ke liye admin wale Google account se sign in karo.");
+  $("adminBody").classList.toggle("hidden",!isAdmin);
+}
+function buildGenreChecks(){
+  $("fGenres").innerHTML=GENRES.map(function(g){
+    return '<label><input type="checkbox" class="f-genre" value="'+esc(g)+'"> '+esc(g)+"</label>";
+  }).join("");
+}
+buildGenreChecks();
+$("fType").addEventListener("change",function(){
+  $("movieUrlsBox").classList.toggle("hidden",$("fType").value!=="movie");
+});
+$("fPoster").addEventListener("input",function(){
+  var v=$("fPoster").value.trim(),img=$("posterPreview");
+  if(v){img.src=v;img.style.display="block";}else img.style.display="none";
+});
+function validUrl(u){return !u||/^https?:\/\/\S+$/i.test(u);}
+function addLangEntry(containerId,name,urls){
+  var box=$(containerId);
+  var div=document.createElement("div");
+  div.className="lang-entry";
+  div.innerHTML='<div class="lang-head"><input type="text" class="lang-name" placeholder="Bhasha ka naam — jaise Hindi Dub / English / Tamil" value="'+esc(name||"")+'">'+
+    '<button type="button" class="mini-btn lang-remove">✕ Hatao</button></div>'+
+    '<div class="frow">'+QUALITIES.map(function(q){
+      return '<div class="field" style="margin-bottom:0"><label>'+q+' MP4 URL</label><input type="url" class="lang-url" data-q="'+q+'" placeholder="https://…/'+q+'.mp4" value="'+esc((urls&&urls[q])||"")+'"></div>';
+    }).join("")+"</div>";
+  div.querySelector(".lang-remove").addEventListener("click",function(){div.remove();});
+  box.appendChild(div);
+}
+function renderLangEditor(containerId,raw){
+  var box=$(containerId);box.innerHTML="";
+  var langs=normalizeLangs(raw);
+  if(!langs.length){addLangEntry(containerId,"Hindi Dub",{});addLangEntry(containerId,"Japanese",{});return;}
+  langs.forEach(function(l){addLangEntry(containerId,l.name,l.urls);});
+}
+function collectLangEditor(containerId){
+  var out={},bad=false,idx=0;
+  $(containerId).querySelectorAll(".lang-entry").forEach(function(entry){
+    var name=entry.querySelector(".lang-name").value.trim();
+    var urls={};
+    entry.querySelectorAll(".lang-url").forEach(function(inp){
+      var v=inp.value.trim();if(!v)return;
+      if(!validUrl(v)){bad=true;return;}
+      urls[inp.getAttribute("data-q")]=v;
+    });
+    if(!Object.keys(urls).length)return;
+    if(!name)name="Bhasha "+(idx+1);
+    idx++;
+    out["lang"+Date.now()+"_"+idx]={name:name,urls:urls};
+  });
+  return bad?null:out;
+}
+$("addMovieLang").addEventListener("click",function(){addLangEntry("movieLangList","",{});});
+$("addEpLang").addEventListener("click",function(){addLangEntry("epLangList","",{});});
+renderLangEditor("movieLangList",null);
+renderLangEditor("epLangList",null);
+function resetTitleForm(){
+  $("titleForm").reset();$("fId").value="";
+  $("titleFormHeading").textContent="Naya Anime / Movie Add Karo";
+  $("titleCancelEdit").classList.add("hidden");
+  $("movieUrlsBox").classList.add("hidden");
+  $("posterPreview").style.display="none";
+  $("episodePanel").classList.add("hidden");
+  renderLangEditor("movieLangList",null);
+}
+$("titleCancelEdit").addEventListener("click",resetTitleForm);
+$("titleForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!isAdmin||!db){toast("Sirf admin save kar sakta hai");return;}
+  var title=$("fTitle").value.trim();
+  if(!title){toast("Title likhna zaroori hai");return;}
+  var poster=$("fPoster").value.trim();
+  if(!validUrl(poster)){toast("Poster URL sahi nahi hai");return;}
+  var genres=[];document.querySelectorAll(".f-genre:checked").forEach(function(c){genres.push(c.value);});
+  var type=$("fType").value;
+  var trailer=$("fTrailer").value.trim();
+  if(!validUrl(trailer)){toast("Trailer URL sahi nahi hai");return;}
+  var data={
+    title:title,poster:poster||null,type:type,genres:genres,
+    hindiDub:$("fHindi").checked,trending:$("fTrending").checked,
+    year:parseInt($("fYear").value,10)||null,
+    rating:parseFloat($("fRating").value)||null,
+    description:$("fDesc").value.trim()||null,
+    status:$("fStatus").value,
+    schedule:$("fSchedule").value.trim()||null,
+    trailer:trailer||null
+  };
+  if(type==="movie"){
+    var urls=collectLangEditor("movieLangList");
+    if(urls===null){toast("Movie ka koi URL galat hai, check karo");return;}
+    data.movieUrls=urls;
+    if(Object.keys(urls).some(function(k){return /hindi/i.test(urls[k].name);}))data.hindiDub=true;
+  }
+  var id=$("fId").value;
+  var done=function(msg){toast(msg);};
+  if(id){
+    db.ref("titles/"+id).update(data)
+      .then(function(){done("Update ho gaya ✅");openEpisodePanel(id);})
+      .catch(function(err){toast("Save nahi hua: "+err.message);});
+  }else{
+    data.createdAt=Date.now();
+    var ref=db.ref("titles").push();
+    ref.set(data).then(function(){
+      done("Add ho gaya 🎉 Ab episodes daalo");
+      $("fId").value=ref.key;
+      $("titleFormHeading").textContent="Edit: "+title;
+      $("titleCancelEdit").classList.remove("hidden");
+      openEpisodePanel(ref.key);
+    }).catch(function(err){toast("Save nahi hua: "+err.message);});
+  }
+});
+function editTitle(id){
+  var t=null;realTitles.forEach(function(x){if(x.id===id)t=x;});
+  if(!t)return;
+  $("fId").value=t.id;$("fTitle").value=t.title||"";$("fType").value=t.type||"series";
+  $("fPoster").value=t.poster||"";$("fPoster").dispatchEvent(new Event("input"));
+  document.querySelectorAll(".f-genre").forEach(function(c){c.checked=(t.genres||[]).indexOf(c.value)>=0;});
+  $("fYear").value=t.year||"";$("fRating").value=t.rating||"";$("fDesc").value=t.description||"";
+  $("fHindi").checked=!!t.hindiDub;$("fTrending").checked=!!t.trending;
+  $("fStatus").value=t.status||"ongoing";$("fSchedule").value=t.schedule||"";$("fTrailer").value=t.trailer||"";
+  $("movieUrlsBox").classList.toggle("hidden",t.type!=="movie");
+  renderLangEditor("movieLangList",t.movieUrls||null);
+  $("titleFormHeading").textContent="Edit: "+t.title;
+  $("titleCancelEdit").classList.remove("hidden");
+  openEpisodePanel(id);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function twoTap(btn,fn){
+  if(btn.dataset.armed){fn();return;}
+  btn.dataset.armed="1";var old=btn.textContent;btn.textContent="Pakka delete?";
+  btn.style.background="#e11d48";btn.style.color="#fff";
+  setTimeout(function(){delete btn.dataset.armed;btn.textContent=old;btn.style.background="";btn.style.color="";},3000);
+}
+function deleteTitle(id,name){
+  db.ref("titles/"+id).remove()
+    .then(function(){toast("Delete ho gaya");if($("fId").value===id)resetTitleForm();})
+    .catch(function(err){toast("Delete nahi hua: "+err.message);});
+}
+var adminEpTitleId=null, adminSeasonId=null;
+function adminTitle(){var t=null;realTitles.forEach(function(x){if(x.id===adminEpTitleId)t=x;});return t;}
+function openEpisodePanel(id){
+  adminEpTitleId=id;
+  var t=adminTitle();
+  if(!t||t.type==="movie"){$("episodePanel").classList.add("hidden");return;}
+  $("episodePanel").classList.remove("hidden");
+  $("epPanelTitle").textContent=t.title;
+  var seasons=seasonsArray(t);
+  if(!seasons.some(function(sn){return sn._id===adminSeasonId;}))
+    adminSeasonId=seasons.length?seasons[seasons.length-1]._id:null;
+  var maxNum=seasons.reduce(function(m,sn){return Math.max(m,sn.number||0);},0);
+  if(!$("sId").value)$("sNumber").value=maxNum+1;
+  renderAdminSeasons();
+  renderAdminEps();
+}
+function renderAdminSeasons(){
+  var t=adminTitle();if(!t)return;
+  var seasons=seasonsArray(t);
+  $("adminSeasonList").innerHTML=seasons.length?seasons.map(function(sn){
+    var count=Object.keys(sn.episodes||{}).length;
+    return '<div class="season-admin-row'+(sn._id===adminSeasonId?" on":"")+'"><div style="flex:1;min-width:140px"><h4>'+esc(sn.title||("Season "+sn.number))+"</h4><p>"+count+" episodes"+(sn._id==="legacy"?" • purane episodes":"")+"</p></div>"+
+      '<button type="button" class="mini-btn" data-season-select="'+esc(sn._id)+'">'+(sn._id===adminSeasonId?"✔ Chuna hua":"Episodes Dekho")+"</button>"+
+      (sn._id!=="legacy"?'<button type="button" class="mini-btn" data-season-edit="'+esc(sn._id)+'">Edit</button>'+
+      '<button type="button" class="mini-btn" data-season-del="'+esc(sn._id)+'">Delete</button>':"")+"</div>";
+  }).join(""):'<p class="hint">Abhi koi season nahi hai — neeche se Season 1 add karo, phir usme episodes daalo.</p>';
+  $("adminSeasonList").querySelectorAll("[data-season-select]").forEach(function(b){
+    b.addEventListener("click",function(){adminSeasonId=b.getAttribute("data-season-select");resetEpForm();renderAdminSeasons();renderAdminEps();});
+  });
+  $("adminSeasonList").querySelectorAll("[data-season-edit]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var sn=seasonsArray(adminTitle()).filter(function(x){return x._id===b.getAttribute("data-season-edit");})[0];
+      if(!sn)return;
+      $("sId").value=sn._id;$("sNumber").value=sn.number;$("sTitle").value=sn.title||"";
+      $("seasonSaveBtn").textContent="Season Update Karo";
+      $("seasonCancelEdit").classList.remove("hidden");
+    });
+  });
+  $("adminSeasonList").querySelectorAll("[data-season-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      twoTap(b,function(){
+        db.ref("titles/"+adminEpTitleId+"/seasons/"+b.getAttribute("data-season-del")).remove()
+          .then(function(){toast("Season delete ho gaya");if(adminSeasonId===b.getAttribute("data-season-del"))adminSeasonId=null;})
+          .catch(function(err){toast("Delete nahi hua: "+err.message);});
+      });
+    });
+  });
+}
+function resetSeasonForm(){
+  $("seasonForm").reset();$("sId").value="";
+  $("seasonSaveBtn").textContent="+ Naya Season Add Karo";
+  $("seasonCancelEdit").classList.add("hidden");
+  var seasons=seasonsArray(adminTitle()||{});
+  $("sNumber").value=seasons.reduce(function(m,sn){return Math.max(m,sn.number||0);},0)+1;
+}
+$("seasonCancelEdit").addEventListener("click",resetSeasonForm);
+$("seasonForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!isAdmin||!db||!adminEpTitleId){toast("Pehle title save karo");return;}
+  var num=parseInt($("sNumber").value,10);
+  if(isNaN(num)){toast("Season number likho");return;}
+  var data={number:num,title:$("sTitle").value.trim()||("Season "+num)};
+  var sid=$("sId").value;
+  var ref=sid?db.ref("titles/"+adminEpTitleId+"/seasons/"+sid):db.ref("titles/"+adminEpTitleId+"/seasons").push();
+  (sid?ref.update(data):ref.set(data))
+    .then(function(){
+      toast(sid?"Season update ho gaya ✅":"Naya season add ho gaya 🎉 Ab isme episodes daalo");
+      if(!sid)adminSeasonId=ref.key;
+      resetSeasonForm();renderAdminSeasons();renderAdminEps();
+    })
+    .catch(function(err){toast("Season save nahi hua: "+err.message);});
+});
+function episodeBasePath(){
+  if(adminSeasonId==="legacy")return "titles/"+adminEpTitleId+"/episodes";
+  return "titles/"+adminEpTitleId+"/seasons/"+adminSeasonId+"/episodes";
+}
+function renderAdminEps(){
+  var t=adminTitle();if(!t)return;
+  var sn=seasonsArray(t).filter(function(x){return x._id===adminSeasonId;})[0];
+  $("adminEpHeading").textContent=sn?("Episodes — "+(sn.title||("Season "+sn.number))):"Episodes";
+  var eps=sn?seasonEps(sn):[];
+  $("adminEpList").innerHTML=!sn?'<p class="hint">Pehle upar se ek season add karo / chuno, phir episode daalo.</p>'
+    :eps.length?eps.map(function(ep){
+    var qs=[];normalizeLangs(ep.languages).forEach(function(l){Object.keys(l.urls).forEach(function(q){qs.push(l.name+" "+q);});});
+    return '<div class="admin-item"><div class="ep-num">'+esc(ep.number)+'</div><div><h4>'+esc(ep.title||("Episode "+ep.number))+"</h4><p>"+esc(qs.join(" • ")||"Koi link nahi")+"</p></div>"+
+      '<div class="acts"><button type="button" class="mini-btn" data-ep-edit="'+esc(ep._id)+'">Edit</button>'+
+      '<button type="button" class="mini-btn" data-ep-del="'+esc(ep._id)+'">Delete</button></div></div>';
+  }).join(""):'<p class="hint">Is season mein abhi koi episode nahi hai — neeche se pehla episode add karo.</p>';
+  $("adminEpList").querySelectorAll("[data-ep-edit]").forEach(function(b){
+    b.addEventListener("click",function(){editEpisode(b.getAttribute("data-ep-edit"));});
+  });
+  $("adminEpList").querySelectorAll("[data-ep-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      twoTap(b,function(){
+        db.ref(episodeBasePath()+"/"+b.getAttribute("data-ep-del")).remove()
+          .then(function(){toast("Episode delete ho gaya");})
+          .catch(function(err){toast("Delete nahi hua: "+err.message);});
+      });
+    });
+  });
+}
+function editEpisode(epId){
+  var ep=episodeById(adminTitle()||{},epId);
+  if(!ep)return;
+  adminSeasonId=ep._seasonId;
+  $("eId").value=epId;$("eNumber").value=ep.number||"";$("eTitle").value=ep.title||"";
+  renderLangEditor("epLangList",ep.languages||null);
+  $("epFormHeading").textContent="Episode "+ep.number+" Edit Karo";
+  $("epCancelEdit").classList.remove("hidden");
+  renderAdminSeasons();renderAdminEps();
+}
+function resetEpForm(){
+  $("episodeForm").reset();$("eId").value="";
+  renderLangEditor("epLangList",null);
+  $("epFormHeading").textContent="Naya Episode Add Karo";
+  $("epCancelEdit").classList.add("hidden");
+}
+$("epCancelEdit").addEventListener("click",resetEpForm);
+$("episodeForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!isAdmin||!db||!adminEpTitleId){toast("Pehle title save karo");return;}
+  var num=parseFloat($("eNumber").value);
+  if(isNaN(num)){toast("Episode number likho");return;}
+  var urls=collectLangEditor("epLangList");
+  if(urls===null){toast("Koi MP4 URL galat hai, check karo");return;}
+  if(!Object.keys(urls).length){toast("Kam se kam ek bhasha ka MP4 URL daalo");return;}
+  var data={number:num,title:$("eTitle").value.trim()||("Episode "+num),languages:urls};
+  var epId=$("eId").value;
+  function saveEp(){
+    var ref=epId?db.ref(episodeBasePath()+"/"+epId):db.ref(episodeBasePath()).push();
+    if(!epId)data.createdAt=Date.now();
+    (epId?ref.update(data):ref.set(data))
+      .then(function(){toast("Episode save ho gaya 🎉");resetEpForm();})
+      .catch(function(err){toast("Save nahi hua: "+err.message);});
+  }
+  if(!adminSeasonId){
+    /* Season na ho to Season 1 apne aap bana do */
+    var sref=db.ref("titles/"+adminEpTitleId+"/seasons").push();
+    sref.set({number:1,title:"Season 1"}).then(function(){adminSeasonId=sref.key;saveEp();})
+      .catch(function(err){toast("Season nahi bana: "+err.message);});
+  }else saveEp();
+});
+$("announceSave").addEventListener("click",function(){
+  if(!isAdmin||!db){toast("Sirf admin announcement badal sakta hai");return;}
+  var text=$("announceText").value.trim();
+  db.ref("settings/announcement").set(text||null)
+    .then(function(){toast("Announcement save ho gaya 📢");applyAnnouncement(text);})
+    .catch(function(){toast("Announcement save nahi hua — Firebase rules mein settings write admin ko allow karo");});
+});
+function applyAnnouncement(text){
+  var banner=$("updateBanner");
+  if(text){banner.querySelector("span").innerHTML="<strong>📢 "+esc(text)+"</strong>";banner.style.display="flex";}
+}
+function renderAdminList(){
+  var el=$("adminTitleList"); if(!el)return;
+  if(!realTitles.length){
+    el.innerHTML=emptyBox("Abhi real titles nahi hain","Upar form se pehla anime/movie add karo — demo titles apne aap hat jayenge.");
+    return;
+  }
+  el.innerHTML=realTitles.map(function(t){
+    return '<div class="admin-item">'+posterHTML(t)+"<div><h4>"+esc(t.title)+"</h4><p>"+
+      (t.type==="movie"?"Movie":"Series • "+seasonsArray(t).length+" season • "+epArray(t).length+" episodes • "+(t.status==="completed"?"Completed":"Ongoing"))+
+      " • 👁 "+Number(t.views||0).toLocaleString("en-IN")+" views • ❤️ "+Number(t.likesCount||0).toLocaleString("en-IN")+
+      (t.schedule?" • 🗓 "+esc(t.schedule):"")+"<br>"+esc((t.genres||[]).join(", "))+"</p></div>"+
+      '<div class="acts"><button type="button" class="mini-btn" data-admin-edit="'+esc(t.id)+'">Edit / Episodes</button>'+
+      '<button type="button" class="mini-btn" data-admin-del="'+esc(t.id)+'">Delete</button></div></div>';
+  }).join("");
+  el.querySelectorAll("[data-admin-edit]").forEach(function(b){
+    b.addEventListener("click",function(){editTitle(b.getAttribute("data-admin-edit"));});
+  });
+  el.querySelectorAll("[data-admin-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=findTitle(b.getAttribute("data-admin-del"));
+      twoTap(b,function(){deleteTitle(b.getAttribute("data-admin-del"),t?t.title:"");});
+    });
+  });
+  if(adminEpTitleId&&!$("episodePanel").classList.contains("hidden")){renderAdminSeasons();renderAdminEps();}
+}
+
+/* ================= Settings: Data Saver + App Language ================= */
+function saveSettings(){
+  if(user&&db)db.ref("users/"+user.uid+"/settings").set({dataSaver:dataSaver,appLang:appLang}).catch(function(){});
+}
+function applySettingsUI(){
+  $("dataSaverSwitch").classList.toggle("on",dataSaver);
+  $("appLangLabel").textContent=appLang==="en"?"Now: English":"Abhi: Hinglish";
+  $("appLangBtn").textContent=appLang==="en"?"Hinglish":"English";
+}
+$("dataSaverSwitch").addEventListener("click",function(){
+  dataSaver=!dataSaver;applySettingsUI();saveSettings();
+  toast(dataSaver?"Data Saver ON 📉 — video kam quality mein chalegi":"Data Saver OFF");
+  if(playState.title&&$("player").classList.contains("on"))loadSource(video.currentTime,false);
+});
+var I18N=[
+ ["🏆 Top 10 Aaj Ke","🏆 Top 10 Today"],["aaj sabse zyada dekhe jaane wale","most watched today"],
+ ["sabse zyada dekhe jaane wale","most watched"],["🆕 Recently Added","🆕 Recently Added"],
+ ["jo sabse naya aaya","freshly added"],["series aur movies, sab ek jagah","series and movies, all in one place"],
+ ["naya episode sabse pehle","newest episodes first"],["apni bhasha mein maza","enjoy in your language"],
+ ["Sab Anime & Movies","All Anime & Movies"],["Genres Chuno","Choose Genres"],
+ ["movie ho ya series — genre ke andar milega","movies and series live inside genres"],
+ ["Meri Watchlist","My Watchlist"],["pasandeeda anime yahaan","your favourite anime here"],
+ ["quality chuno, episode download karo","pick a quality, download the episode"],
+ ["jahaan chhoda tha, wahin se","pick up where you left off"],["haal mein jo dekha","recently watched"],
+ ["Search Results","Search Results"],["Save kiye hue anime","Your saved anime"],
+ ["Episode quality chun ke download karo","Download episodes in your quality"],
+ ["Naye episodes ki khabar","News about new episodes"],["Koi video na chale to batao","Tell us if a video does not play"],
+ ["Haal mein jo dekha, uski list","What you watched recently"],
+ ["Video hamesha kam quality mein chalegi, data bachega","Video always plays in lower quality to save data"],
+ ["Genres","Genres"],["Latest Episodes","Latest Episodes"],["Hindi Dub Special","Hindi Dub Special"],
+ ["Continue Watching","Continue Watching"],["History","History"],["Downloads","Downloads"]
+];
+function applyAppLang(){
+  var walker=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var txt=n.nodeValue.trim();if(!txt)return;
+    I18N.forEach(function(pair){
+      if(appLang==="en"&&txt===pair[0])n.nodeValue=n.nodeValue.replace(pair[0],pair[1]);
+      if(appLang==="hi"&&txt===pair[1])n.nodeValue=n.nodeValue.replace(pair[1],pair[0]);
+    });
+  });
+  $("searchInput").placeholder=appLang==="en"?"Type an anime or movie name…":"Anime ya movie ka naam likho…";
+  applySettingsUI();
+}
+$("appLangBtn").addEventListener("click",function(){
+  appLang=appLang==="en"?"hi":"en";
+  applyAppLang();saveSettings();
+  toast(appLang==="en"?"App language: English 🌐":"App ki bhasha: Hinglish 🌐");
+});
+applySettingsUI();
+
+/* ================= Firebase ================= */
+function initFirebase(){
+  try{
+    if(typeof firebase==="undefined")throw new Error("Firebase load nahi hua");
+    firebase.initializeApp(firebaseConfig);
+    auth=firebase.auth(); db=firebase.database(); fbReady=true;
+  }catch(e){
+    fbReady=false;
+    toast("Online catalogue load nahi ho paya — demo dikh raha hai");
+    return;
+  }
+  db.ref("titles").on("value",function(snap){
+    var val=snap.val()||{};
+    realTitles=Object.keys(val).map(function(id){var t=val[id]||{};t.id=id;return t;})
+      .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+    usingDemo=!realTitles.length;
+    titles=usingDemo?DEMO.slice():realTitles;
+    renderAll();
+  },function(){
+    toast("Catalogue load nahi hua — internet check karo");
+  });
+  db.ref("settings/announcement").on("value",function(snap){
+    var v=snap.val();
+    if(v){applyAnnouncement(v);if(isAdmin)$("announceText").value=v;}
+  },function(){/* announcement na mile to default banner */});
+  auth.onAuthStateChanged(function(u){
+    user=u; refreshAuthUI();
+    if(u&&userListenersFor!==u.uid){
+      userListenersFor=u.uid;
+      db.ref("users/"+u.uid+"/watchlist").on("value",function(s){watchlist=s.val()||{};renderHome();renderWatchlist();});
+      db.ref("users/"+u.uid+"/progress").on("value",function(s){progress=s.val()||{};renderContinue();});
+      db.ref("users/"+u.uid+"/likes").on("value",function(s){likes=s.val()||{};});
+      db.ref("users/"+u.uid+"/history").on("value",function(s){historyItems=s.val()||{};renderHistory();});
+      db.ref("users/"+u.uid+"/settings").on("value",function(s){
+        var v=s.val()||{};
+        if(typeof v.dataSaver==="boolean")dataSaver=v.dataSaver;
+        if(v.appLang&&v.appLang!==appLang){appLang=v.appLang;applyAppLang();}
+        applySettingsUI();
+      });
+    }
+    if(!u){watchlist={};progress={};likes={};historyItems={};userListenersFor=null;renderHome();renderWatchlist();renderHistory();}
+  });
+  auth.getRedirectResult().catch(function(){});
+}
+
+/* ================= Go ================= */
+renderAll();
+refreshAuthUI();
+initFirebase();
+})();
+</script>
+</body>
+</html>
