@@ -112,8 +112,10 @@ section{margin-top:30px}
 .chip:nth-child(8n+7){background:linear-gradient(92deg,#0ea5e9,#22e584)}
 .chip:nth-child(8n+8){background:linear-gradient(92deg,#7c2d12,#dc2626)}
 /* continue watching */
-.cont-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.cont-card{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:left;width:100%;align-items:center}
+.cont-row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.cont-row::-webkit-scrollbar{display:none}
+.cont-row:active{cursor:grabbing}
+.cont-card{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:left;align-items:center;flex:0 0 min(300px,84vw);scroll-snap-align:start}
 .cont-card .poster{width:56px;flex:none;border-radius:10px}
 .cont-card h3{margin:0 0 2px;font-size:15px}
 .cont-card p{margin:0;color:var(--muted);font-size:12px}
@@ -279,16 +281,16 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
    upar chipka hua; video peeche dikhti rehti hai. Options zyada hon
    to sirf options wali list sheet ke andar scroll hoti hai aur
    Quality/Bhasha/Speed teeno tabs hamesha upar dikhte rehte hain. */
-#gearSheet{position:absolute;right:8px;bottom:56px;z-index:9;width:min(248px,calc(100% - 16px));
-  max-height:min(172px,calc(100% - 64px));background:rgba(15,15,42,.97);
-  border:1px solid var(--line);border-radius:16px;padding:8px;display:none;box-shadow:0 18px 42px rgba(0,0,0,.6)}
-#player.fs #gearSheet{bottom:82px;max-height:min(236px,calc(100% - 94px))}
+#gearSheet{position:absolute;right:6px;bottom:50px;z-index:9;width:min(204px,calc(100% - 12px));
+  max-height:min(146px,calc(100% - 58px));background:rgba(15,15,42,.97);
+  border:1px solid var(--line);border-radius:14px;padding:6px;display:none;box-shadow:0 18px 42px rgba(0,0,0,.6)}
+#player.fs #gearSheet{bottom:76px;max-height:min(196px,calc(100% - 88px))}
 #gearSheet.on{display:flex;flex-direction:column}
-.gear-tabs{display:flex;gap:4px;background:#23234d;border-radius:11px;padding:3px;margin-bottom:6px;flex:none}
-.gear-tabs button{flex:1;border:0;background:none;border-radius:8px;padding:6px 2px;font-weight:700;font-size:12px;color:var(--muted);min-height:32px}
+.gear-tabs{display:flex;gap:3px;background:#23234d;border-radius:10px;padding:3px;margin-bottom:5px;flex:none}
+.gear-tabs button{flex:1;border:0;background:none;border-radius:7px;padding:4px 2px;font-weight:700;font-size:11.5px;color:var(--muted);min-height:28px}
 .gear-tabs button.on{background:var(--grad);color:#2a0a12}
 .gear-pane{display:none}.gear-pane.on{display:block;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
-.opt-row{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:10px;padding:7px 9px;text-align:left;font-weight:600;font-size:13.5px;min-height:36px}
+.opt-row{display:flex;align-items:center;gap:7px;width:100%;background:none;border:0;border-radius:9px;padding:5px 8px;text-align:left;font-weight:600;font-size:12.5px;min-height:31px}
 .opt-row:hover{background:rgba(255,255,255,.07)}
 .opt-row .tick{margin-left:auto;color:var(--green);font-weight:800;visibility:hidden}
 .opt-row.sel{background:rgba(255,138,0,.16)} .opt-row.sel .tick{visibility:visible}
@@ -412,6 +414,79 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 #player.fs.force-landscape .player-stage{position:fixed;inset:auto;top:50%;left:50%;
   width:100vh;width:100dvh;height:100vw;height:100dvw;max-width:none;aspect-ratio:auto;
   transform:translate(-50%,-50%) rotate(90deg)}
+
+/* ---------- Ads / rating / subtitles / intro skip / offline ---------- */
+#appUpdateBanner{flex-wrap:wrap}
+#adOverlay{position:fixed;inset:0;z-index:190;background:rgba(3,3,14,.94);display:none;align-items:center;justify-content:center;padding:14px}
+#adOverlay.on{display:flex}
+.ad-sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:18px;width:min(560px,100%);max-height:94dvh;overflow:auto;text-align:center}
+.ad-label{display:inline-block;background:var(--yellow);color:#3a2b00;font-weight:800;font-size:11px;letter-spacing:.14em;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.ad-media{border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);min-height:180px;display:flex;align-items:center;justify-content:center}
+.ad-media img,.ad-media video,.ad-media iframe{width:100%;max-height:56dvh;object-fit:contain;border:0;display:block;background:#000}
+.ad-media iframe{aspect-ratio:16/9}
+.ad-linkcard{padding:38px 20px;width:100%;background:linear-gradient(115deg,rgba(139,92,246,.4),rgba(255,46,136,.35));color:#fff;text-decoration:none}
+.ad-linkcard b{font-family:"Baloo 2",sans-serif;font-size:24px;display:block;margin-bottom:6px}
+.ad-count{font-weight:700;color:var(--muted);margin:14px 0 4px;font-size:14px}
+.ad-count b{color:var(--yellow);font-size:18px}
+#adSkipBtn{width:100%;justify-content:center;margin-top:10px;min-height:56px;font-size:16px}
+#adSkipBtn:disabled{opacity:.45;cursor:wait}
+#ytError{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);text-align:center}
+#ytError.on{display:flex}
+#ytError .box{max-width:420px}
+#ytError h4{margin:0 0 8px;font-size:19px}
+#ytError p{margin:0 0 14px;color:#ddd;font-size:13.5px;line-height:1.6}
+#introSkipBtn{position:absolute;right:12px;bottom:104px;z-index:8;display:none;background:rgba(10,10,30,.85);color:#fff;border:1.5px solid var(--yellow);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;backdrop-filter:blur(6px)}
+#introSkipBtn.on{display:block}
+#player.fs #introSkipBtn{bottom:118px}
+.star-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.star-row .lbl{font-weight:700;margin-right:6px}
+.star-btn{background:none;border:0;font-size:30px;line-height:1;padding:4px 2px;color:rgba(255,255,255,.28);min-height:44px;min-width:40px}
+.star-btn.on{color:var(--yellow);text-shadow:0 2px 12px rgba(255,214,10,.55)}
+.star-avg{color:var(--muted);font-size:13px;font-weight:600;margin-left:8px}
+.offline-item{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin-bottom:11px;flex-wrap:wrap}
+.offline-item h4{margin:0;font-size:15px}.offline-item p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.offline-item .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#ccBtn.on{background:var(--grad);color:#2a0a12}
+#ccBtn.on svg{stroke:#2a0a12}
+video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
+.ad-entry{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.ad-entry img{width:100%;max-height:170px;object-fit:contain;border-radius:12px;background:#000;display:none;margin-top:8px}
+.photo-panel .avatar{width:64px;height:64px;font-size:26px}
+/* ---------- Admin phone-friendly (360-430px par aaram se) ---------- */
+#adminNav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:64px;z-index:40;background:rgba(7,7,26,.9);backdrop-filter:blur(12px);border-radius:16px}
+#adminNav::-webkit-scrollbar{display:none}
+#adminNav button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 17px;font-weight:700;font-size:13.5px;min-height:46px;color:#fff}
+#adminNav button:active{background:var(--grad);color:#2a0a12}
+.admin-collapse>h3{cursor:pointer;display:flex;align-items:center;gap:8px}
+.admin-collapse>h3::after{content:"▾";margin-left:auto;color:var(--muted);font-size:18px}
+.admin-collapse.closed>h3::after{content:"▸"}
+.admin-collapse.closed>*:not(h3){display:none!important}
+.save-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30;background:rgba(14,14,43,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:14px}
+@media(max-width:700px){
+  #view-admin .panel{padding:15px 14px;border-radius:18px}
+  #view-admin .frow{grid-template-columns:1fr;gap:0}
+  #view-admin .field input,#view-admin .field select,#view-admin .field textarea{font-size:16px;min-height:54px;padding:13px 14px}
+  #view-admin .field label{font-size:14px}
+  #view-admin .btn{min-height:54px;padding:13px 20px;font-size:15px}
+  #view-admin .btn-sm{min-height:50px}
+  #view-admin .mini-btn{min-height:48px;padding:10px 15px;font-size:14px;justify-content:center}
+  .save-bar .btn{flex:1 1 100%;justify-content:center}
+  .save-bar .dirty-badge{width:100%;justify-content:center}
+  #view-admin .admin-item{align-items:flex-start;padding:13px}
+  #view-admin .admin-item .acts{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #view-admin .season-admin-row .mini-btn{flex:1 1 30%}
+  #view-admin .stat-grid{grid-template-columns:1fr 1fr}
+  #view-admin .checks label{min-height:48px;padding:11px 16px;font-size:14px}
+  #view-admin .lang-head{flex-wrap:wrap}
+  #view-admin .lang-head input{flex:1 1 100%;font-size:16px;min-height:52px}
+  #view-admin .lang-head .mini-btn{flex:1}
+  #view-admin .url-row{gap:7px}
+  #view-admin .url-row .mini-btn{flex:none;min-width:76px}
+  #view-admin .admin-toolbar{grid-template-columns:1fr}
+  #view-admin .admin-toolbar input,#view-admin .admin-toolbar select{font-size:16px;min-height:54px}
+  #view-admin .bulk-bar .mini-btn{flex:1 1 42%}
+  .detail-acts .btn{flex:1 1 42%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -435,6 +510,11 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 </header>
 
 <main class="wrap">
+  <div class="update-banner hidden" id="appUpdateBanner">
+    <span id="appUpdateText"><strong>🚀 Naya version aa gaya hai!</strong> App update karo.</span>
+    <a class="btn btn-fire btn-sm" id="appUpdateLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;margin-left:auto;flex:none">Update Karo</a>
+    <button type="button" id="appUpdateDismiss">Baad Mein</button>
+  </div>
   <div class="update-banner" id="updateBanner">
     <span><strong>Naya update!</strong> HAPPY ANIME ka fresh fire design aa gaya hai — genres, HD quality aur download ke saath.</span>
     <button type="button" id="updateDismiss">Theek hai</button>
@@ -530,7 +610,15 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <div class="panel" style="margin-top:0">
         <p style="margin:0;line-height:1.65;color:#dcdcf5">Kisi bhi episode ya movie ke <strong>Download</strong> button par tap karo — 1080p, 720p aur 480p quality ki list aayegi. Jis quality par tap karoge, video usi quality mein download hogi aur tumhare phone ki Downloads mein save hogi.</p>
       </div>
-      <div class="grid" id="downloadsGrid" style="margin-top:18px"></div>
+      <section style="margin-top:22px">
+        <div class="sec-head"><span class="bar"></span><h2>📥 Offline Downloads</h2><p>bina internet ke chalenge</p></div>
+        <div id="offlineList"></div>
+        <div id="offlineEmpty"></div>
+      </section>
+      <section>
+        <div class="sec-head"><span class="bar"></span><h2>Download Karne Ke Liye Anime</h2></div>
+        <div class="grid" id="downloadsGrid"></div>
+      </section>
     </section>
   </div>
 
@@ -583,6 +671,23 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <button class="btn btn-ghost auth-google hidden" type="button" id="profileGoogleBtn"><span class="g-badge"></span> Sign in with Google</button>
       <p class="hint" style="margin-top:12px">👑 Admin ke liye: pehli baar apne admin Gmail se <strong>Naya Account Banao</strong> dabakar password set karo, admin panel apne aap khul jayega. Agar &ldquo;account pehle se hai&rdquo; aaye to <strong>Password bhool gaye?</strong> dabakar email wale link se password set kar lo.</p>
     </div>
+    <div class="panel photo-panel" id="photoPanel">
+      <h3 style="margin-top:0">📷 Profile Photo Badlo</h3>
+      <p class="hint" style="margin-bottom:12px">Apni photo lagao — phone se photo chuno, ya photo ka link (URL) daalo.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div class="avatar" id="photoPreview">?</div>
+        <div style="flex:1;min-width:210px">
+          <div class="field" style="margin-bottom:10px"><label for="photoFile">Phone se photo chuno</label>
+            <input type="file" id="photoFile" accept="image/*" style="width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-height:50px"></div>
+          <div class="field" style="margin-bottom:0"><label for="photoUrl">Ya photo ka link (URL)</label>
+            <input type="url" id="photoUrl" placeholder="https://…/meri-photo.jpg"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-fire btn-sm" type="button" id="photoSaveBtn">📷 Photo Lagao</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="photoRemoveBtn">Photo Hatao</button>
+      </div>
+    </div>
     <div class="menu-list">
       <button class="menu-item hidden" id="adminEntry" type="button"><span>🛠 Admin Panel<small>Anime, movie aur episodes add / edit / delete karo</small></span><span class="arr">›</span></button>
       <button class="menu-item" id="goWatchlist" type="button"><span>❤️ Meri Watchlist<small>Save kiye hue anime</small></span><span class="arr">›</span></button>
@@ -608,12 +713,22 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <div class="sec-head"><span class="bar"></span><h2>Admin Panel</h2><p>sirf admin ke liye</p></div>
       <div id="adminGate"></div>
       <div id="adminBody" class="hidden">
-        <div class="panel" style="margin-top:0">
+        <div id="adminNav" aria-label="Admin sections">
+          <button type="button" data-admin-jump="dashboardPanel">📊 Dashboard</button>
+          <button type="button" data-admin-jump="titleForm">➕ Naya Anime</button>
+          <button type="button" data-admin-jump="episodePanel">🎬 Episodes</button>
+          <button type="button" data-admin-jump="adsPanel">📣 Ads</button>
+          <button type="button" data-admin-jump="appSettingsPanel">⚙ App Settings</button>
+          <button type="button" data-admin-jump="titlesPanel">📺 Sab Titles</button>
+          <button type="button" data-admin-jump="reportsPanel">⚠ Reports</button>
+          <button type="button" data-admin-jump="backupPanel">💾 Backup</button>
+        </div>
+        <div class="panel" id="dashboardPanel" style="margin-top:0">
           <h3 style="margin-top:0">📊 Admin Dashboard</h3>
           <div class="stat-grid" id="adminStats"></div>
         </div>
 
-        <div class="panel">
+        <div class="panel admin-collapse closed" id="demoPanel">
           <h3 style="margin-top:0">🧹 Demo Titles Hatao</h3>
           <p class="hint">Pehle se dale hue demo poster/video yahaan se hata sakte ho. Ek saath saare demo hatao, ya har demo ko alag se hatao. Hatane ke baad users ko sirf tumhare real Firebase titles dikhenge — real title na ho to home khaali (empty) dikhega. Demo ke views/likes hamesha <strong>0</strong> se shuru hote hain.</p>
           <p class="hint" id="demoStatus" style="font-weight:700;color:#fff"></p>
@@ -625,7 +740,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
           <div id="demoAdminList"></div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="quickPanel">
           <h3 style="margin-top:0">⚡ Quick Add Episode</h3>
           <p class="hint" style="margin-bottom:12px">Anime chuno, season chuno — seedha episode add karne wale form par le jayega. Har bhasha ke liye 1080p HD, 720p aur 480p ke teen box milenge — har box mein MP4 URL ya YouTube link, dono chalenge.</p>
           <div class="frow">
@@ -651,6 +766,10 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
             <li><strong>Duplicate, upar-neeche, quick toggle:</strong> title/episode ki copy banao, episode/season ka order ↑ ↓ se badlo, list se hi Trending / Hindi Dub / Ongoing-Completed on-off karo.</li>
             <li><strong>Demo hatao:</strong> upar "🧹 Demo Titles Hatao" panel se saare demo ek saath ya ek-ek karke hata sakte ho. Uske baad sirf real titles dikhenge.</li>
             <li><strong>Views/Likes zero se:</strong> har title ki ginti 0 se shuru hoti hai aur sirf asal users ke dekhne/like karne se badhti hai. Purani ginti saaf karni ho to usi panel mein "Views/Likes Zero Karo" hai.</li>
+            <li><strong>Ads:</strong> "📣 Ads" panel se ad ka direct link jodo, kitne second rukna hai tay karo, ON/OFF karo aur Preview se check karo. Tumhe kabhi ad nahi dikhega; user ko 24 ghante mein sirf ek ad dikhega.</li>
+            <li><strong>Subtitle:</strong> har bhasha ke box ke neeche subtitle file (VTT/SRT) ka link daal sakte ho — user player mein CC button se on karega (sirf MP4 par).</li>
+            <li><strong>Intro Skip:</strong> "⚙ App Settings" mein sab episodes ke liye, ya har episode/movie ke form mein alag second daalo.</li>
+            <li><strong>App Update:</strong> naya version aur link "⚙ App Settings" mein daalo, purane users ko update ka message dikhega.</li>
             <li><strong>Backup:</strong> neeche se poori catalogue ki JSON file download karo. Kuch gadbad ho to wahi file Import karke wapas la sakte ho.</li>
           </ul>
         </details>
@@ -694,6 +813,12 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
               <label><input type="checkbox" id="fHindi"> Hindi Dub hai</label>
               <label><input type="checkbox" id="fTrending"> Trending mein dikhao</label>
             </div></div>
+          <div class="frow">
+            <div class="field"><label for="fIntroStart">⏩ Intro Skip shuru (second) — movie ke liye</label>
+              <input type="number" id="fIntroStart" min="0" step="1" placeholder="Jaise: 5 (khaali = global setting)"></div>
+            <div class="field"><label for="fIntroEnd">⏩ Intro Skip khatm (second)</label>
+              <input type="number" id="fIntroEnd" min="0" step="1" placeholder="Jaise: 95"></div>
+          </div>
           <div id="movieUrlsBox" class="hidden">
             <h4>Movie ki Bhashayein — har bhasha ke 3 box (1080p / 720p / 480p)</h4>
             <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye teen box hain — 1080p HD, 720p aur 480p. Har box mein <strong>MP4 URL ya YouTube link</strong> daalo, dono chalenge. Jo quality nahi hai, wo box khaali chhod do.</p>
@@ -701,7 +826,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
             <div id="movieLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addMovieLang">+ Ek aur Bhasha Add Karo</button>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="save-bar">
             <button class="btn btn-fire" type="submit" id="titleSaveBtn">Save Karo</button>
             <button class="btn btn-ghost hidden" type="button" id="titleCancelEdit">Edit Cancel</button>
             <button class="btn btn-ghost hidden" type="button" id="titleDuplicateBtn">⧉ Duplicate Banao</button>
@@ -737,12 +862,18 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
               <div class="field"><label for="eNumber">Episode Number *</label><input type="number" id="eNumber" min="0" step="0.5" placeholder="1" required></div>
               <div class="field"><label for="eTitle">Episode Title</label><input type="text" id="eTitle" placeholder="Jaise: Shuruaat"></div>
             </div>
+            <div class="frow">
+              <div class="field"><label for="eIntroStart">⏩ Intro Skip shuru (second)</label>
+                <input type="number" id="eIntroStart" min="0" step="1" placeholder="Jaise: 5 (khaali = global setting)"></div>
+              <div class="field"><label for="eIntroEnd">⏩ Intro Skip khatm (second)</label>
+                <input type="number" id="eIntroEnd" min="0" step="1" placeholder="Jaise: 95"></div>
+            </div>
             <h4 style="margin-bottom:4px">Episode ki Bhashayein — har bhasha ke 3 box (1080p / 720p / 480p)</h4>
             <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho. Har bhasha ke liye teen box hain — 1080p HD, 720p aur 480p. Har box mein <strong>MP4 URL ya YouTube link</strong> daalo, dono chalenge.</p>
             <div class="lang-quick" data-lang-quick="epLangList"></div>
             <div id="epLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addEpLang" style="margin-bottom:14px">+ Ek aur Bhasha Add Karo</button>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <div class="save-bar">
               <button class="btn btn-cyan" type="submit" id="epSaveBtn">Episode Save Karo</button>
               <button class="btn btn-ghost hidden" type="button" id="epCancelEdit">Edit Cancel</button>
               <button class="btn btn-ghost hidden" type="button" id="epDuplicateBtn">⧉ Duplicate Banao</button>
@@ -752,7 +883,54 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
           </form>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="adsPanel">
+          <h3 style="margin-top:0">📣 Ads — 24 Ghante Mein Sirf 1 Ad</h3>
+          <p class="hint" style="margin-bottom:12px">Ad ka <strong>direct link</strong> daalo (video MP4, YouTube link, photo, ya koi bhi link). Ek se zyada ad daal sakte ho — app bari-bari dikhayegi. <strong>Tumhe (admin ko) kabhi ad nahi dikhega.</strong> User ko 24 ghante mein sirf <strong>ek</strong> ad dikhega, aur bina ad dekhe episode/movie nahi chalega. Ad kharab nikle to episode apne aap chal jayega, user atkega nahi.</p>
+          <div class="field"><label>Ads chalu rakho?</label>
+            <div class="toggle-row checks">
+              <label><input type="checkbox" id="adsEnabled"> 📣 Ads ON karo</label>
+            </div></div>
+          <div class="field"><label for="adsSeconds">User kitne second ad mein rukega? (uske baad Skip aayega)</label>
+            <input type="number" id="adsSeconds" min="0" max="120" step="1" placeholder="Jaise: 5"></div>
+          <p class="hint" id="adsViewsInfo" style="font-weight:700;color:#fff;margin-bottom:12px"></p>
+          <div id="adsList"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="adsAddBtn" style="margin-bottom:6px">+ Ek Aur Ad Jodo</button>
+          <div class="save-bar">
+            <button class="btn btn-fire" type="button" id="adsSaveBtn">📣 Ads Save Karo</button>
+            <button class="btn btn-cyan" type="button" id="adsPreviewBtn">👁 Ad Check Karo (Preview)</button>
+          </div>
+        </div>
+
+        <div class="panel admin-collapse" id="appSettingsPanel">
+          <h3 style="margin-top:0">⚙ App Settings — Update, Intro Skip</h3>
+          <h4>🚀 App Update Message</h4>
+          <p class="hint">Naya version aaye to yahaan version aur update link daalo — purane version wale users ko app khulte hi "Update Karo" dikhega. Is file ka version: <strong id="appVersionLabel"></strong></p>
+          <div class="frow">
+            <div class="field"><label for="updVersion">Naya version number</label>
+              <input type="text" id="updVersion" placeholder="Jaise: 2.1"></div>
+            <div class="field"><label for="updLink">Update link (download page)</label>
+              <input type="url" id="updLink" placeholder="https://…"></div>
+          </div>
+          <div class="field"><label for="updMessage">Update message</label>
+            <input type="text" id="updMessage" placeholder="Jaise: Naya version aa gaya hai — update karo! 🚀"></div>
+          <h4>⏩ Intro Skip (sab episodes ke liye)</h4>
+          <p class="hint">Intro ke second tay karo — us samay player mein "Intro Skip Karo" button aayega. Kisi episode ke apne second daale hon to wahi chalenge. Band karna ho to tick hata do.</p>
+          <div class="field"><label>Intro Skip chalu rakho?</label>
+            <div class="toggle-row checks">
+              <label><input type="checkbox" id="introEnabled"> ⏩ Intro Skip ON karo</label>
+            </div></div>
+          <div class="frow">
+            <div class="field"><label for="introStart">Intro shuru (second)</label>
+              <input type="number" id="introStart" min="0" step="1" placeholder="Jaise: 5"></div>
+            <div class="field"><label for="introEnd">Intro khatm (second)</label>
+              <input type="number" id="introEnd" min="0" step="1" placeholder="Jaise: 95"></div>
+          </div>
+          <div class="save-bar">
+            <button class="btn btn-fire" type="button" id="appSettingsSaveBtn">⚙ Settings Save Karo</button>
+          </div>
+        </div>
+
+        <div class="panel admin-collapse" id="announcePanel">
           <h3 style="margin-top:0">📢 Announcement / Update Notice</h3>
           <p class="hint">Ye message app khulte hi sab users ko upar dikhega. Khaali chhodo to default message dikhega.</p>
           <div class="field"><label for="announceText">Message</label><input type="text" id="announceText" placeholder="Jaise: Naya episode aa gaya hai! 🔥"></div>
@@ -762,7 +940,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="titlesPanel">
           <h3 style="margin-top:0">Sab Titles (live) <span id="adminListCount" style="color:var(--muted);font-size:14px"></span></h3>
           <p class="hint" style="margin-bottom:12px">Har title ke saamne <strong>✏️ Edit / Episodes</strong> aur laal <strong>🗑 Delete</strong> button hai. Tick karke ek saath kai titles par action bhi kar sakte ho.</p>
           <div class="admin-toolbar">
@@ -802,14 +980,14 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
           <div id="adminTitleList"></div>
         </div>
 
-        <div class="panel">
+        <div class="panel admin-collapse closed" id="reportsPanel">
           <h3 style="margin-top:0">⚠ Reports Inbox — Broken Link Reports</h3>
           <p class="hint">Users ne jo "video nahi chal raha" report bheji hain, wo yahaan dikhengi.</p>
           <div id="adminReports"><p class="hint">Reports load ho rahi hain…</p></div>
           <button class="btn btn-ghost btn-sm" type="button" id="reportsRefresh" style="margin-top:10px">↻ Reports Dobara Load Karo</button>
         </div>
 
-        <div class="panel">
+        <div class="panel admin-collapse closed" id="backupPanel">
           <h3 style="margin-top:0">💾 Backup — Export / Import</h3>
           <p class="hint">Poori catalogue (sab anime, seasons, episodes, bhashayein, video link) ek JSON file mein download karo. Kuch gadbad ho jaye to wahi file import karke sab wapas la sakte ho.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
@@ -848,6 +1026,15 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
     <video id="video" playsinline preload="metadata"></video>
     <div id="ytWrap"><div id="ytPlayer"></div></div>
     <div id="ytShield"></div>
+    <div id="ytError"><div class="box">
+      <h4>⚠ Ye YouTube video app mein nahi chal raha</h4>
+      <p>Video ke malik ne app ke andar chalana band kiya ho sakta hai, ya video private hai. Neeche dabakar YouTube par dekh lo, ya admin ko report karo.</p>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-fire btn-sm" id="ytOpenLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">▶ YouTube Par Kholo</a>
+        <button class="btn btn-ghost btn-sm" type="button" id="ytErrorClose">Band Karo</button>
+      </div>
+    </div></div>
+    <button type="button" id="introSkipBtn">⏩ Intro Skip Karo</button>
     <div id="buffering"><div class="spinner"></div></div>
     <div id="tapFlash"></div>
     <div class="p-top">
@@ -892,6 +1079,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
         <button class="ctl-btn" id="lockBtn" type="button" aria-label="Screen lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button class="ctl-btn" id="playerDownload" type="button" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></button>
         <div class="spacer"></div>
+        <button class="ctl-btn" id="ccBtn" type="button" aria-label="Subtitle on/off" style="display:none;font-size:13px;font-weight:800;border:1.5px solid rgba(255,255,255,.5);border-radius:9px;min-width:42px;height:34px">CC</button>
         <span class="quality-label" id="qualityLabel">Auto</span>
         <button class="ctl-btn" id="gearBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg></button>
         <button class="ctl-btn" id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -918,6 +1106,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
     <h3>Notifications 🔔</h3>
     <p class="sub">Naya episode aate hi khabar yahin milegi.</p>
     <div id="notifList"></div>
+    <button class="btn btn-cyan" type="button" id="notifPermBtn" style="width:100%;justify-content:center;margin:6px 0 10px">🔔 Phone Par Notification Chalu Karo</button>
     <button class="btn btn-ghost" type="button" data-close-modal style="width:100%;justify-content:center">Band Karo</button>
   </div>
 </div>
@@ -1006,6 +1195,17 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
   </div>
 </div>
 
+<!-- Ad overlay: 24 ghante mein sirf ek ad, admin ko kabhi nahi -->
+<div id="adOverlay" role="dialog" aria-label="Ad">
+  <div class="ad-sheet">
+    <span class="ad-label" id="adLabel">AD • विज्ञापन</span>
+    <div class="ad-media" id="adMedia"></div>
+    <p class="ad-count" id="adCount"></p>
+    <a class="btn btn-ghost btn-sm hidden" id="adClickLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;justify-content:center">↗ Ad Kholo</a>
+    <button class="btn btn-fire" type="button" id="adSkipBtn" disabled>Skip karke Episode Dekho ▶</button>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 
 <script>
@@ -1065,7 +1265,14 @@ function computeTitles(){
   else if(hideDemo){usingDemo=false;titles=[];}
   else{usingDemo=true;titles=DEMO.filter(function(t){return !demoHidden[t.id];});}
 }
+var APP_VERSION = "2.0";
 var user = null, isAdmin = false;
+var adsSettings = {enabled:false,seconds:5,items:{},views:0}, adsSettingsLoaded=false;
+var appUpdateSettings = null, introSettings = {enabled:false,start:0,end:0};
+var myRatings = {}, customPhoto = null, userStats = null;
+try{customPhoto=localStorage.getItem("ha_profile_photo")||null;}catch(e){}
+try{myRatings=JSON.parse(localStorage.getItem("ha_my_ratings")||"{}")||{};}catch(e){myRatings={};}
+try{var _ac=JSON.parse(localStorage.getItem("ha_ads_cache")||"null");if(_ac&&typeof _ac==="object")adsSettings=_ac;}catch(e){}
 var watchlist = {}, progress = {}, likes = {}, historyItems = {};
 var dataSaver = false, appLang = "hi";
 var homeStatus = "all", homeSort = "latest";
@@ -1159,10 +1366,10 @@ function normalizeLangs(raw,keepEmpty){
     var fallback=LANGS[k]||(k.charAt(0).toUpperCase()+k.slice(1));
     if(typeof v==="string"){out.push({id:k,name:fallback,urls:{"720p":v}});}
     else if(v.urls){
-      out.push({id:k,name:v.name||fallback,
+      out.push({id:k,name:v.name||fallback,subtitle:v.subtitle||null,
         urls:typeof v.urls==="string"?{"720p":v.urls}:cleanQualityUrls(v.urls)});
     }
-    else out.push({id:k,name:fallback,urls:cleanQualityUrls(v)});
+    else out.push({id:k,name:fallback,subtitle:(v&&v.subtitle)||null,urls:cleanQualityUrls(v)});
   });
   if(!keepEmpty)out=out.filter(function(l){return QUALITIES.some(function(q){return l.urls&&l.urls[q];});});
   out.sort(function(a,b){
@@ -1350,7 +1557,7 @@ function renderContinue(){
     items.push({t:t,epId:epId,label:label||"Episode",sec:progress[k]});
   });
   $("continueSection").classList.toggle("hidden",!items.length);
-  $("continueRow").innerHTML=items.slice(0,6).map(function(it){
+  $("continueRow").innerHTML=items.map(function(it){
     var pct=Math.min(95,Math.max(4,it.sec/14.4)); /* ~24min episode ka andaza */
     return '<button type="button" class="cont-card" data-resume="'+esc(it.t.id)+"|"+esc(it.epId)+'">'+posterHTML(it.t)+
       "<div style='flex:1;min-width:0'><h3>"+esc(it.t.title)+"</h3><p>"+esc(it.label)+" • "+fmtTime(it.sec)+' se aage</p>'+
@@ -1384,7 +1591,7 @@ function renderWatchlist(){
   gridInto("watchlistGrid",list);
   $("watchlistEmpty").innerHTML=list.length?"":emptyBox("Watchlist khaali hai","Kisi anime par + Watchlist dabao, wo yahaan save ho jayega.");
 }
-function renderDownloads(){ gridInto("downloadsGrid",titles); }
+function renderDownloads(){ gridInto("downloadsGrid",titles); renderOfflineList(); }
 function renderAll(){
   renderHome(); renderGenres(); renderSearch($("searchInput").value); renderWatchlist(); renderDownloads(); renderHistory();
   if(currentView==="detail"&&currentTitle){var t=findTitle(currentTitle.id);if(t)openDetail(t.id,true);}
@@ -1468,11 +1675,11 @@ $("updateDismiss").addEventListener("click",function(){$("updateBanner").style.d
 $("searchInput").addEventListener("input",function(e){renderSearch(e.target.value);});
 $("goWatchlist").addEventListener("click",function(){showView("watchlist");});
 $("goDownloads").addEventListener("click",function(){showView("downloads");});
-$("goNotifs").addEventListener("click",function(){openModal("notifModal");});
+$("goNotifs").addEventListener("click",function(){renderNotifs();openModal("notifModal");markNotifsSeen();});
 $("goReport").addEventListener("click",function(){reportBroken(null);});
 $("adminEntry").addEventListener("click",function(){showView("admin");pushNav({view:"admin"});renderAdminList();loadReports();});
 $("goHistory").addEventListener("click",function(){renderHistory();showView("history");pushNav({view:"history"});});
-$("notifBtn").addEventListener("click",function(){openModal("notifModal");});
+$("notifBtn").addEventListener("click",function(){renderNotifs();openModal("notifModal");markNotifsSeen();});
 document.querySelectorAll("[data-close-modal]").forEach(function(b){
   b.addEventListener("click",function(){stopTrailer();closeModalEl(b.closest(".modal"));});
 });
@@ -1510,6 +1717,10 @@ document.addEventListener("click",function(e){
   if(el=e.target.closest("[data-season]")){var sp=el.getAttribute("data-season").split("|");selectedSeason[sp[0]]=sp[1];openDetail(sp[0],true);return;}
   if(el=e.target.closest("[data-like]")){toggleLike(el.getAttribute("data-like"));return;}
   if(el=e.target.closest("[data-trailer]")){openTrailer(el.getAttribute("data-trailer"));return;}
+  if(el=e.target.closest("[data-rate]")){var rp=el.getAttribute("data-rate").split("|");rateTitle(rp[0],parseInt(rp[1],10));return;}
+  if(el=e.target.closest("[data-offline-dl]")){offlineDownload(el);return;}
+  if(el=e.target.closest("[data-offline-play]")){playOffline(el.getAttribute("data-offline-play"));return;}
+  if(el=e.target.closest("[data-offline-del]")){deleteOffline(el.getAttribute("data-offline-del"));return;}
 });
 
 /* ================= Detail ================= */
@@ -1544,7 +1755,7 @@ function openDetail(id,keepScroll){
         '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(t.id)+'">'+(watchlist[t.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
         '<button type="button" class="btn btn-ghost" id="shareBtn">↗ Share</button>'+
         '<button type="button" class="btn btn-ghost" id="detailReport">⚠ Report</button>'+
-        "</div></div></div>";
+        "</div>"+starRatingHTML(t)+"</div></div>";
   if(t.type!=="movie"){
     var selId=selectedSeason[t.id];
     var sel=seasons.filter(function(sn){return sn._id===selId;})[0]||seasons[0];
@@ -1626,13 +1837,34 @@ function reportBroken(t){
   }
 }
 function renderNotifs(){
-  var latest=titles.slice().sort(function(a,b){return latestEpTime(b)-latestEpTime(a);}).slice(0,5);
-  $("notifList").innerHTML=latest.map(function(t){
-    return '<button type="button" class="dl-opt" data-open="'+esc(t.id)+'"><span>🆕 '+esc(t.title)+"<small>"+(t.type==="movie"?"Movie":"Naya episode / series")+(t.hindiDub?" • Hindi Dub":"")+'</small></span><span class="q">Dekho</span></button>';
+  var items=[];
+  var ann=null;
+  try{ann=localStorage.getItem("ha_announcement");}catch(e){}
+  if(ann)items.push({icon:"📢",title:ann,sub:"Admin ka message",at:Date.now(),open:null});
+  titles.slice().sort(function(a,b){return latestEpTime(b)-latestEpTime(a);}).slice(0,8).forEach(function(t){
+    items.push({icon:"🆕",title:t.title,sub:(t.type==="movie"?"Movie":"Naya episode / series")+(t.hindiDub?" • Hindi Dub":""),at:latestEpTime(t),open:t.id});
+  });
+  $("notifList").innerHTML=items.map(function(n){
+    var when=n.at?new Date(n.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
+    return '<button type="button" class="dl-opt"'+(n.open?' data-open="'+esc(n.open)+'"':"")+'><span>'+n.icon+" "+esc(n.title)+"<small>"+esc(n.sub)+(when?" • "+esc(when):"")+'</small></span><span class="q">'+(n.open?"Dekho":"")+"</span></button>";
   }).join("")||"<p class='sub'>Abhi koi notification nahi hai.</p>";
   $("notifList").querySelectorAll("[data-open]").forEach(function(b){
     b.addEventListener("click",function(){closeModalEl($("notifModal"));});
   });
+  updateNotifDot();
+}
+function latestNotifTime(){
+  var m=0;titles.forEach(function(t){m=Math.max(m,latestEpTime(t)||0,t.createdAt||0);});
+  return m;
+}
+function updateNotifDot(){
+  var seen=0;try{seen=parseInt(localStorage.getItem("ha_notif_seen")||"0",10)||0;}catch(e){}
+  var dot=document.querySelector("#notifBtn .dot");
+  if(dot)dot.style.display=latestNotifTime()>seen?"":"none";
+}
+function markNotifsSeen(){
+  try{localStorage.setItem("ha_notif_seen",String(Date.now()));}catch(e){}
+  updateNotifDot();
 }
 
 /* ================= Download ================= */
@@ -1651,14 +1883,14 @@ function openDownload(titleId,epId){
       var url=lang.urls[q]; if(!url)return;
       /* YouTube wali video download nahi hoti — sirf MP4 wali hogi */
       if(isYouTubeUrl(url)){ytCount++;return;}
-      html+='<a class="dl-opt" href="'+esc(url)+'" download target="_blank" rel="noopener" style="text-decoration:none;color:#fff">'+
-        "<span>⬇ "+esc(t.title)+"<small>"+esc(lang.name)+" • "+esc(epLabel)+"</small></span>"+
-        '<span class="q">'+q+"</span></a>";
+      html+='<button type="button" class="dl-opt" data-offline-dl="1" data-url="'+esc(url)+'" data-title-id="'+esc(t.id)+'" data-ep-id="'+esc(epId)+'" data-label="'+esc(epLabel)+'" data-lang="'+esc(lang.name)+'" data-q="'+q+'">'+
+        "<span>⬇ "+esc(t.title)+"<small>"+esc(lang.name)+" • "+esc(epLabel)+" • offline save hoga</small></span>"+
+        '<span class="q">'+q+"</span></button>";
     });
   });
   if(html&&ytCount)html+='<p class="hint" style="margin-top:4px">▶ Kuch quality YouTube par hain — YouTube wali video download nahi hogi, wo app mein hi chalegi. Upar sirf MP4 wali quality download ke liye hain.</p>';
   $("downloadSub").textContent=html
-    ? "Jis quality par tap karoge, video usi mein download hogi."
+    ? "Jis quality par tap karoge, video usi mein app ke andar offline save hogi — bina internet chalegi."
     : (ytCount?"Ye video YouTube par hai — YouTube wali video download nahi hoti, app mein hi dekho ▶":"Is video ka download link abhi nahi hai.");
   $("downloadOptions").innerHTML=html||(ytCount
     ? emptyBox("YouTube video hai ▶","Download nahi hoga, lekin episode app ke andar hi chalega — Play dabao aur dekho!")
@@ -1685,7 +1917,8 @@ var nextTimer=null, hideTimer=null, lastSave=0;
    Agar API load hi na ho paye (net/bandish), to YouTube ke apne
    controls wala seedha embed aa jata hai taaki video phir bhi chale. */
 var ytPlayer=null, ytReady=false, ytPlaying=false, ytPending=null,
-    ytPollTimer=null, ytApiState="idle", ytFallback=false, ytApiTimer=null;
+    ytPollTimer=null, ytApiState="idle", ytFallback=false, ytApiTimer=null,
+    ytToken=0, ytWatchdog=null, ytMutedStart=false;
 function setPlayIcon(playing){
   $("playIcon").innerHTML=playing
     ? '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>'
@@ -1711,84 +1944,124 @@ function ytCall(fn){
   if(!ytReady||!ytPlayer)return false;
   try{fn(ytPlayer);return true;}catch(e){return false;}
 }
+/* YouTube episode fix: trailer ki tarah seedha iframe embed turant
+   (user ke tap ke saath hi) lagta hai — purana tareeka API load hone
+   ka intezaar karke loadVideoById karta tha, jo file:// / APK mein
+   origin ki wajah se atak jata tha aur video chalti hi nahi thi.
+   Ab: 1) nocookie embed autoplay=1 + mute=1 (mute se autoplay kabhi
+   block nahi hota), playsinline=1; origin param bilkul nahi bhejte
+   (file:// par origin "null" hota hai, usi se API atakti thi).
+   2) IFrame API aaram se peeche load hokar isi iframe ko pakad leti
+   hai — phir awaaz unmute, aur hamare play/pause/seek/speed controls
+   kaam karte hain. 3) API na aaye to 6 second mein YouTube ke apne
+   controls wala plain embed aa jata hai, video phir bhi chalti hai.
+   4) Embed band ho (malik ne roka ho) to Hindi message + "YouTube
+   Par Kholo" link dikhta hai. */
 function loadYouTubeApi(){
-  if(ytApiState==="ready"||ytApiState==="loading"||ytApiState==="failed")return;
+  if(ytApiState==="ready"||ytApiState==="loading")return;
   ytApiState="loading";
   var prev=window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady=function(){
     ytApiState="ready";clearTimeout(ytApiTimer);
     if(prev)try{prev();}catch(e){}
-    if(ytPending&&playState.isYT)createYtPlayer();
+    attachYtApi();
   };
   var tag=document.createElement("script");
   tag.src="https://www.youtube.com/iframe_api";
   tag.onerror=function(){ytApiFailed();};
   document.head.appendChild(tag);
-  /* 9 second mein API na aaye to seedha embed fallback */
   ytApiTimer=setTimeout(function(){
     if(ytApiState!=="ready")ytApiFailed();
   },9000);
 }
 function ytApiFailed(){
   if(ytApiState==="ready")return;
-  ytApiState="failed";ytFallback=true;clearTimeout(ytApiTimer);
-  if(playState.isYT&&$("player").classList.contains("on")&&ytPending){
-    showYtFallback(ytPending.id,ytPending.resumeAt,ytPending.autoplay);
-  }
+  ytApiState="failed";clearTimeout(ytApiTimer);
+  if(playState.isYT&&$("player").classList.contains("on")&&playState.ytId&&!ytReady)
+    showYtFallback(playState.ytId,curTimeSec(),true);
 }
 function showYtFallback(id,resumeAt,autoplay){
-  /* YouTube ke apne controls ke saath seedha embed */
+  /* YouTube ke apne controls ke saath seedha embed — hamesha chalta hai */
+  ytFallback=true;ytReady=false;ytPlayer=null;ytPending=null;
+  clearTimeout(ytWatchdog);
   stage.classList.add("yt-fallback");
   $("player").classList.remove("locked","hide-ui","show-unlock");
   clearTimeout(unlockTimer);
   $("buffering").classList.remove("on");
+  hideYtError();
   var start=(resumeAt>5)?"&start="+Math.floor(resumeAt):"";
   $("ytWrap").innerHTML='<iframe src="'+youtubeEmbedUrl(id,(autoplay?"&autoplay=1":"")+start)+
     '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
-  ytPending=null;
 }
-function createYtPlayer(){
-  if(ytPlayer||!ytPending)return;
-  if(!(window.YT&&window.YT.Player)){loadYouTubeApi();return;}
-  var startAt=(ytPending.resumeAt>5)?Math.floor(ytPending.resumeAt):0;
+function showYtError(id){
+  $("buffering").classList.remove("on");
+  $("ytOpenLink").href="https://www.youtube.com/watch?v="+encodeURIComponent(id||playState.ytId||"");
+  $("ytError").classList.add("on");
+  pokeUI(true);
+}
+function hideYtError(){$("ytError").classList.remove("on");}
+$("ytErrorClose").addEventListener("click",function(e){e.stopPropagation();hideYtError();});
+function attachYtApi(){
+  if(!(window.YT&&window.YT.Player))return;
+  var frame=$("ytPlayerFrame");
+  if(!frame||ytPlayer||!playState.isYT)return;
+  var token=ytToken;
   try{
-    ytPlayer=new window.YT.Player("ytPlayer",{
-      videoId:ytPending.id,
-      playerVars:{autoplay:0,controls:0,rel:0,playsinline:1,modestbranding:1,enablejsapi:1,start:startAt},
+    ytPlayer=new window.YT.Player(frame,{
       events:{
         onReady:function(){
-          ytReady=true;
-          ytCall(function(pl){pl.setPlaybackRate(playState.speed);pl.setVolume(Math.round(playState.volume*100));});
-          var pend=ytPending;ytPending=null;
-          if(!pend||!playState.isYT||!$("player").classList.contains("on")){
-            ytCall(function(pl){pl.pauseVideo();});return;
-          }
-          ytLoad(pend.id,pend.resumeAt,pend.autoplay);
+          if(token!==ytToken)return;
+          ytReady=true;clearTimeout(ytWatchdog);
+          ytCall(function(pl){
+            pl.setPlaybackRate(playState.speed);
+            pl.setVolume(Math.round(playState.volume*100));
+            if(ytMutedStart&&playState.volume>0&&pl.unMute)pl.unMute();
+          });
+          updateYtTimes();
         },
-        onStateChange:function(e){onYtState(e.data);},
-        onError:function(){
-          $("buffering").classList.remove("on");
-          if(playState.isYT&&$("player").classList.contains("on"))
-            toast("YouTube video load nahi hua — link check karo, video private ho sakta hai ya embed band ho sakta hai ⚠");
+        onStateChange:function(e){if(token===ytToken)onYtState(e.data);},
+        onError:function(e){
+          if(token!==ytToken)return;
+          /* 101/150 = malik ne embed band kiya; 100 = video nahi mila/private */
+          var code=e&&e.data;
+          if(code===101||code===150||code===100){
+            showYtError(playState.ytId);
+            toast("Ye YouTube video app mein nahi chal sakta — YouTube par kholo ya admin ko report karo ⚠");
+          }else if(!ytFallback){
+            showYtFallback(playState.ytId,0,true);
+          }
         }
       }
     });
-  }catch(e){ytApiFailed();}
+  }catch(e){/* API na jude to watchdog fallback le aayega */}
 }
 function ytLoad(id,resumeAt,shouldPlay){
-  if(ytFallback){showYtFallback(id,resumeAt,shouldPlay);return;}
-  if(!ytReady){
-    ytPending={id:id,resumeAt:resumeAt||0,autoplay:!!shouldPlay};
-    if(window.YT&&window.YT.Player)createYtPlayer();else loadYouTubeApi();
-    return;
-  }
+  ytToken++;
+  var token=ytToken;
+  ytPlayer=null;ytReady=false;ytPlaying=false;ytFallback=false;ytPending=null;
+  clearTimeout(ytWatchdog);
+  stage.classList.remove("yt-fallback");
+  hideYtError();
   var startAt=(resumeAt>5)?Math.floor(resumeAt):0;
-  ytCall(function(pl){
-    if(shouldPlay)pl.loadVideoById({videoId:id,startSeconds:startAt});
-    else pl.cueVideoById({videoId:id,startSeconds:startAt});
-    pl.setPlaybackRate(playState.speed);
-    pl.setVolume(Math.round(playState.volume*100));
-  });
+  ytMutedStart=!!shouldPlay;
+  /* Trailer jaisa seedha embed, tap ke saath hi — yahi asal fix hai */
+  var src=youtubeEmbedUrl(id,
+    (shouldPlay?"&autoplay=1&mute=1":"")+
+    "&controls=0&modestbranding=1&enablejsapi=1"+
+    (startAt?"&start="+startAt:""));
+  $("ytWrap").innerHTML='<iframe id="ytPlayerFrame" src="'+src+
+    '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
+  if(window.YT&&window.YT.Player)attachYtApi();
+  else loadYouTubeApi();
+  /* API 6 second mein na jude to YouTube controls wala embed.
+     Video muted autoplay se tab tak chal rahi hoti hai, isliye
+     resume time wahi se aage badhta hai jahan tak dekha. */
+  ytWatchdog=setTimeout(function(){
+    if(token!==ytToken||ytReady||!playState.isYT)return;
+    if(!$("player").classList.contains("on"))return;
+    showYtFallback(id,Math.max(resumeAt||0,startAt+6),shouldPlay);
+    toast("YouTube ke apne controls aa gaye hain — video yahin chalegi ▶");
+  },6000);
 }
 function onYtState(state){
   if(!playState.isYT)return;
@@ -1796,7 +2069,10 @@ function onYtState(state){
   if(state===1){
     ytPlaying=true;setPlayIcon(true);
     $("buffering").classList.remove("on");
-    ytCall(function(pl){pl.setPlaybackRate(playState.speed);});
+    ytCall(function(pl){
+      pl.setPlaybackRate(playState.speed);
+      if(ytMutedStart&&playState.volume>0&&pl.unMute)pl.unMute();
+    });
     pokeUI();
   }else if(state===2){
     ytPlaying=false;setPlayIcon(false);
@@ -1819,6 +2095,7 @@ function updateYtTimes(){
   if(d)$("seekBar").value=Math.round(c/d*1000);
   $("curTime").textContent=fmtTime(c);
   if(d)$("durTime").textContent=fmtTime(d);
+  checkIntroSkip();
 }
 function startYtPoll(){
   stopYtPoll();
@@ -1830,11 +2107,12 @@ function startYtPoll(){
 }
 function stopYtPoll(){if(ytPollTimer){clearInterval(ytPollTimer);ytPollTimer=null;}}
 function pauseYt(){
-  ytPending=null;ytPlaying=false;
-  ytCall(function(pl){pl.pauseVideo();});
-  /* Fallback embed chhupa dene se awaaz band nahi hoti — iframe hi
-     hata do, warna player band karne par bhi peeche bajta rahega */
-  if(ytFallback)$("ytWrap").innerHTML="";
+  ytToken++;ytPending=null;ytPlaying=false;ytReady=false;ytPlayer=null;
+  clearTimeout(ytWatchdog);
+  hideYtError();
+  /* Iframe hi hata do, warna player band karne par bhi peeche
+     awaaz bajti rahegi */
+  $("ytWrap").innerHTML="";
 }
 
 function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
@@ -1981,6 +2259,11 @@ function countView(t){
   }
 }
 function startPlayback(titleId,epId){
+  /* Ads gate: admin ko kabhi ad nahi; user ko 24 ghante mein sirf
+     ek ad — bina ad dekhe episode/movie nahi chalega (ads ON hon to) */
+  maybeShowAdBeforePlay(titleId,epId,function(){beginPlayback(titleId,epId);});
+}
+function beginPlayback(titleId,epId){
   var t=findTitle(titleId); if(!t)return;
   var src=sourcesFor(t,epId);
   if(!src.length){toast("Is video ka link abhi nahi hai 😅");return;}
@@ -2051,6 +2334,8 @@ function loadSource(resumeAt,autoplay){
   playState.isYT=!!ytId;
   playState.ytId=ytId;
   $("qualityLabel").textContent = (playState.quality==="Auto" ? (dataSaver?"Data Saver • "+q:"Auto • "+q) : q) + (ytId?" • YouTube":"");
+  updateCcButton(lang,ytId);
+  checkIntroSkip();
   /* YouTube wali video download nahi hoti — button chhupa do */
   $("playerDownload").style.display=ytId?"none":"";
   $("seekBar").value=0;
@@ -2073,6 +2358,7 @@ function loadSource(resumeAt,autoplay){
     $("ytWrap").classList.remove("on");
     video.style.display="";
     video.src=url;
+    attachSubtitle(lang);
     video.playbackRate=playState.speed;
     video.volume=playState.volume;
     video.style.filter="brightness("+playState.brightness+")";
@@ -2098,6 +2384,8 @@ function closePlayer(fromPop){
   $("buffering").classList.remove("on");
   video.pause(); video.removeAttribute("src"); video.load();
   video.style.display="";
+  $("introSkipBtn").classList.remove("on");
+  removeSubtitleTrack();
   $("player").classList.remove("on","locked","force-landscape","fs","show-unlock");
   clearTimeout(unlockTimer);
   nativeFs=false; fsExiting=false; fsGen++;
@@ -2112,9 +2400,9 @@ function togglePlay(){
   if(playState.isYT){
     if(ytFallback){pokeUI();return;} /* fallback mein YouTube ke apne controls hain */
     if(!ytReady){
-      /* API abhi load ho raha hai — play/pause ki ichha yaad rakho */
-      if(ytPending){ytPending.autoplay=!ytPending.autoplay;setPlayIcon(ytPending.autoplay);
-        toast(ytPending.autoplay?"Video load ho raha hai, abhi chalega ▶":"Video load ho raha hai…");}
+      /* Video embed se chal rahi hai, API abhi jud raha hai —
+         thodi der mein play/pause yahin se chalega */
+      toast("Video load ho raha hai, ek pal ruko ▶");
       pokeUI();return;
     }
     if(ytPlaying)ytCall(function(pl){pl.pauseVideo();});
@@ -2135,6 +2423,7 @@ video.addEventListener("timeupdate",function(){
   if(playState.isYT)return;
   if(video.duration)$("seekBar").value=Math.round(video.currentTime/video.duration*1000);
   $("curTime").textContent=fmtTime(video.currentTime);
+  checkIntroSkip();
   if(Date.now()-lastSave>5000){lastSave=Date.now();saveProgress(false);}
 });
 video.addEventListener("loadedmetadata",function(){if(!playState.isYT)$("durTime").textContent=fmtTime(video.duration);});
@@ -2230,6 +2519,22 @@ document.querySelectorAll("[data-gear]").forEach(function(b){
   });
 });
 $("gearSheet").addEventListener("click",function(e){e.stopPropagation();pokeUI(true);});
+var gearClosedAt=0;
+function closeGear(){
+  if($("gearSheet").classList.contains("on")){
+    $("gearSheet").classList.remove("on");
+    gearClosedAt=Date.now();
+  }
+}
+/* Gear khula ho to kahin bhi bahar tap karne se band ho jata hai */
+/* Capture phase: kuch button click ko rok dete hain (stopPropagation),
+   phir bhi bahar tap par gear band hona chahiye */
+document.addEventListener("click",function(e){
+  if(!$("gearSheet").classList.contains("on"))return;
+  if(e.target.closest("#gearSheet")||e.target.closest("#gearBtn"))return;
+  closeGear();
+  pokeUI();
+},true);
 function renderGear(){
   if(!playState.title)return;
   var src=sourcesFor(playState.title,playState.epId);
@@ -2243,6 +2548,7 @@ function renderGear(){
       ' <small>'+(q==="1080p"?"Full HD":q==="720p"?"HD":"Data saver")+(yt?" • ▶ YouTube":"")+'</small><span class="tick">✓</span></button>';
   });
   if(playState.isYT)qhtml+='<p class="hint" style="padding:6px 9px 2px;margin:0">▶ Ye YouTube video hai — download nahi hoga, app mein hi dekho.</p>';
+  if(lang&&lang.subtitle&&!playState.isYT)qhtml+='<button type="button" class="opt-row" id="gearCcRow">CC Subtitle <small>'+(ccOn?"ON hai":"OFF hai")+'</small><span class="tick" style="visibility:'+(ccOn?"visible":"hidden")+'">✓</span></button>';
   $("gear-quality").innerHTML=qhtml;
   $("gear-quality").querySelectorAll("[data-q]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -2252,6 +2558,8 @@ function renderGear(){
     });
   });
   /* Bhasha tab: sirf wahi bhashayein jo admin ne is episode/movie mein daali hain — sab ki sab */
+  var ccRow=$("gearCcRow");
+  if(ccRow)ccRow.addEventListener("click",function(){toggleCc();renderGear();});
   $("gear-language").innerHTML=src.length?src.map(function(l){
     var qs=QUALITIES.filter(function(q){return l.urls[q];}).join(" • ");
     return '<button type="button" class="opt-row'+(playState.lang===l.id?" sel":"")+'" data-lang="'+esc(l.id)+'">'+esc(l.name)+' <small>'+esc(qs)+'</small><span class="tick">✓</span></button>';
@@ -2340,9 +2648,10 @@ stage.addEventListener("click",function(e){
   lastTap=now;lastTapX=x;
   setTimeout(function(){
     if(lastTap===now){
-      if($("player").classList.contains("hide-ui"))pokeUI();
+      if(Date.now()-gearClosedAt<600)pokeUI();
+      else if($("player").classList.contains("hide-ui"))pokeUI();
       else if(!$("gearSheet").classList.contains("on"))$("player").classList.add("hide-ui");
-      else $("gearSheet").classList.remove("on");
+      else closeGear();
     }
   },330);
 });
@@ -2436,7 +2745,10 @@ function refreshAuthUI(){
   });
   $("profileName").textContent=user?(user.displayName||"Anime Fan"):"Guest User";
   $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Email se login karke watchlist aur progress save karo";
-  $("profileAvatar").innerHTML=user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
+  var photoSrc=customPhoto||(user&&user.photoURL)||null;
+  $("profileAvatar").innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
+  var pp=$("photoPreview");
+  if(pp)pp.innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
   $("profileAuthBtn").textContent="Sign Out";
   $("profileAuthBtn").classList.toggle("hidden",!user);
   $("profileAuthPanel").classList.toggle("hidden",!!user);
@@ -2750,7 +3062,7 @@ function testVideoUrl(url,label){
   }
   openModal("testModal");
 }
-function addLangEntry(containerId,name,urls){
+function addLangEntry(containerId,name,urls,subtitle){
   var box=$(containerId);
   var div=document.createElement("div");
   div.className="lang-entry";
@@ -2761,7 +3073,10 @@ function addLangEntry(containerId,name,urls){
       return '<div class="field"><label>'+QUALITY_LABEL[q]+'</label><div class="url-row">'+
         '<input type="url" class="lang-url" data-q="'+q+'" placeholder="MP4 URL ya YouTube link — https://…/'+q+'.mp4 ya youtube.com/watch?v=…" value="'+esc((urls&&urls[q])||"")+'">'+
         '<button type="button" class="mini-btn lang-test" data-q="'+q+'">▶ Test</button></div></div>';
-    }).join("");
+    }).join("")+
+    '<div class="field" style="margin-bottom:2px"><label>CC Subtitle file URL (VTT / SRT) — khaali chhod sakte ho</label>'+
+    '<input type="url" class="lang-subtitle" placeholder="https://…/subtitle.vtt ya .srt" value="'+esc(subtitle||"")+'">'+
+    '<p class="hint">User player mein CC button dabakar subtitle on karega (sirf MP4 video par).</p></div>';
   div.querySelector(".lang-remove").addEventListener("click",function(){
     var filled=false;
     div.querySelectorAll(".lang-url").forEach(function(i){if(i.value.trim())filled=true;});
@@ -2772,7 +3087,8 @@ function addLangEntry(containerId,name,urls){
   div.querySelector(".lang-duplicate").addEventListener("click",function(){
     var u={};
     div.querySelectorAll(".lang-url").forEach(function(i){if(i.value.trim())u[i.getAttribute("data-q")]=i.value.trim();});
-    addLangEntry(containerId,(div.querySelector(".lang-name").value.trim()||"Bhasha")+" (Copy)",u);
+    var subEl2=div.querySelector(".lang-subtitle");
+    addLangEntry(containerId,(div.querySelector(".lang-name").value.trim()||"Bhasha")+" (Copy)",u,subEl2?subEl2.value.trim():"");
     toast("Bhasha ki copy ban gayi — naam badal lo");
   });
   div.querySelectorAll(".lang-test").forEach(function(b){
@@ -2806,7 +3122,7 @@ function renderLangEditor(containerId,raw){
      wali bhasha bhi dikhegi taaki admin wahi box bhar sake */
   var langs=normalizeLangs(raw,true);
   if(!langs.length){addLangEntry(containerId,"Hindi Dub",{});addLangEntry(containerId,"Japanese",{});return;}
-  langs.forEach(function(l){addLangEntry(containerId,l.name,l.urls);});
+  langs.forEach(function(l){addLangEntry(containerId,l.name,l.urls,l.subtitle);});
 }
 function collectLangEditor(containerId){
   var out={},bad=false,idx=0;
@@ -2822,7 +3138,10 @@ function collectLangEditor(containerId){
     if(!Object.keys(urls).length)return;
     if(!name)name="Bhasha "+(idx+1);
     idx++;
-    out["lang"+Date.now()+"_"+idx]={name:name,urls:urls};
+    var subEl=entry.querySelector(".lang-subtitle");
+    var sub=subEl?subEl.value.trim():"";
+    if(sub&&!validUrl(sub)){bad=true;return;}
+    out["lang"+Date.now()+"_"+idx]={name:name,urls:urls,subtitle:sub||null};
   });
   return bad?null:out;
 }
@@ -2876,7 +3195,9 @@ $("titleForm").addEventListener("submit",function(e){
     description:$("fDesc").value.trim()||null,
     status:$("fStatus").value,
     schedule:$("fSchedule").value.trim()||null,
-    trailer:trailer||null
+    trailer:trailer||null,
+    introStart:parseInt($("fIntroStart").value,10)||null,
+    introEnd:parseInt($("fIntroEnd").value,10)||null
   };
   if(type==="movie"){
     var urls=collectLangEditor("movieLangList");
@@ -2916,6 +3237,7 @@ function editTitle(id){
   $("fYear").value=t.year||"";$("fRating").value=t.rating||"";$("fDesc").value=t.description||"";
   $("fHindi").checked=!!t.hindiDub;$("fTrending").checked=!!t.trending;
   $("fStatus").value=t.status||"ongoing";$("fSchedule").value=t.schedule||"";$("fTrailer").value=t.trailer||"";
+  $("fIntroStart").value=t.introStart||"";$("fIntroEnd").value=t.introEnd||"";
   $("movieUrlsBox").classList.toggle("hidden",t.type!=="movie");
   renderLangEditor("movieLangList",t.movieUrls||null);
   $("titleFormHeading").textContent="Edit: "+t.title;
@@ -3184,6 +3506,7 @@ function editEpisode(epId){
   if(!ep)return;
   adminSeasonId=ep._seasonId;
   $("eId").value=epId;$("eNumber").value=ep.number||"";$("eTitle").value=ep.title||"";
+  $("eIntroStart").value=ep.introStart||"";$("eIntroEnd").value=ep.introEnd||"";
   renderLangEditor("epLangList",ep.languages||null);
   $("epFormHeading").textContent="✏️ Episode "+ep.number+" Edit Karo — har bhasha ke 3 box, MP4 URL ya YouTube link (1080p / 720p / 480p)";
   $("epSaveBtn").textContent="Episode Update Karo";
@@ -3229,7 +3552,9 @@ $("episodeForm").addEventListener("submit",function(e){
   var urls=collectLangEditor("epLangList");
   if(urls===null){toast("Koi link galat hai — MP4 URL ya sahi YouTube link daalo, check karo");return;}
   if(!Object.keys(urls).length){toast("Kam se kam ek bhasha ka MP4 URL ya YouTube link daalo");return;}
-  var data={number:num,title:$("eTitle").value.trim()||("Episode "+num),languages:urls};
+  var data={number:num,title:$("eTitle").value.trim()||("Episode "+num),languages:urls,
+    introStart:parseInt($("eIntroStart").value,10)||null,
+    introEnd:parseInt($("eIntroEnd").value,10)||null};
   var epId=$("eId").value;
   function saveEp(){
     var ref=epId?db.ref(episodeBasePath()+"/"+epId):db.ref(episodeBasePath()).push();
@@ -3359,6 +3684,9 @@ function renderAdminStats(){
     if(t.status==="completed")completed++;else if(t.type!=="movie")ongoing++;
   });
   var stats=[
+    [userStats?userStats.total:"—","👥 Total Users"],
+    [userStats?userStats.today:"—","🟢 Aaj Aaye Users"],
+    [Number((adsSettings&&adsSettings.views)||0).toLocaleString("en-IN"),"📣 Ad Views"],
     [realTitles.length,"Total Titles"],[series,"Anime Series"],[movies,"Movies"],
     [eps,"Total Episodes"],[seasons,"Seasons"],
     [Number(views).toLocaleString("en-IN"),"Total Views 👁"],
@@ -3569,6 +3897,14 @@ function loadReports(){
   db.ref("users").once("value").then(function(snap){
     reportsLoaded=true;
     var users=snap.val()||{},reports=[];
+    var todayStart=new Date();todayStart.setHours(0,0,0,0);
+    var todayCount=0;
+    Object.keys(users).forEach(function(uid){
+      var prof=(users[uid]||{}).profile||{};
+      if(prof.lastSeen&&prof.lastSeen>=todayStart.getTime())todayCount++;
+    });
+    userStats={total:Object.keys(users).length,today:todayCount};
+    renderAdminStats();
     Object.keys(users).forEach(function(uid){
       var reps=(users[uid]||{}).reports||{};
       Object.keys(reps).forEach(function(rid){
@@ -3747,12 +4083,19 @@ function initFirebase(){
     toast("Online catalogue load nahi ho paya — demo dikh raha hai");
     return;
   }
+  var firstTitlesLoad=true, prevLatestEp=0;
   db.ref("titles").on("value",function(snap){
     var val=snap.val()||{};
     realTitles=Object.keys(val).map(function(id){var t=val[id]||{};t.id=id;return t;})
       .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
     computeTitles();
     renderAll();
+    var nowLatest=latestNotifTime();
+    if(!firstTitlesLoad&&nowLatest>prevLatestEp&&nowLatest>Date.now()-7*86400000){
+      var newest=titles.slice().sort(function(a,b){return latestEpTime(b)-latestEpTime(a);})[0];
+      if(newest)browserNotify("🆕 Naya episode aa gaya!",newest.title+" — HAPPY ANIME par dekho 🔥");
+    }
+    firstTitlesLoad=false;prevLatestEp=Math.max(prevLatestEp,nowLatest);
   },function(){
     toast("Catalogue load nahi hua — internet check karo");
   });
@@ -3764,8 +4107,28 @@ function initFirebase(){
   },function(){});
   db.ref("settings/announcement").on("value",function(snap){
     var v=snap.val();
+    try{if(v)localStorage.setItem("ha_announcement",v);else localStorage.removeItem("ha_announcement");}catch(e){}
     if(v){applyAnnouncement(v);if(isAdmin)$("announceText").value=v;}
+    renderNotifs();
   },function(){/* announcement na mile to default banner */});
+  db.ref("settings/ads").on("value",function(snap){
+    var v=snap.val();
+    adsSettingsLoaded=true;
+    if(v&&typeof v==="object"){
+      adsSettings={enabled:!!v.enabled,seconds:(v.seconds==null?5:v.seconds),items:v.items||{},views:v.views||0};
+      try{localStorage.setItem("ha_ads_cache",JSON.stringify(adsSettings));}catch(e){}
+    }
+    renderAdsAdmin();renderAdminStats();
+  },function(){adsSettingsLoaded=true;/* rules na dein to cache wala chalega */});
+  db.ref("settings/appUpdate").on("value",function(snap){
+    appUpdateSettings=snap.val()||null;
+    applyAppUpdateBanner();renderAppSettingsAdmin();
+  },function(){});
+  db.ref("settings/introSkip").on("value",function(snap){
+    var v=snap.val()||{};
+    introSettings={enabled:!!v.enabled,start:v.start||0,end:v.end||0};
+    renderAppSettingsAdmin();
+  },function(){});
   auth.onAuthStateChanged(function(u){
     user=u; authKnown=true;
     if(u){saveWelcomeChoice("signup");$("welcomeModal").classList.remove("on");}
@@ -3773,6 +4136,25 @@ function initFirebase(){
     refreshAuthUI();
     if(u&&userListenersFor!==u.uid){
       userListenersFor=u.uid;
+      /* User ginti ke liye: profile mein lastSeen (admin dashboard) */
+      try{
+        db.ref("users/"+u.uid+"/profile").update({
+          email:u.email||null,lastSeen:Date.now()
+        }).catch(function(){});
+        db.ref("users/"+u.uid+"/profile/createdAt").once("value").then(function(sn){
+          if(!sn.val())db.ref("users/"+u.uid+"/profile/createdAt").set(Date.now()).catch(function(){});
+        }).catch(function(){});
+      }catch(e){}
+      db.ref("users/"+u.uid+"/ratings").on("value",function(sn){
+        var v=sn.val()||{};
+        Object.keys(v).forEach(function(k){myRatings[k]=v[k];});
+        try{localStorage.setItem("ha_my_ratings",JSON.stringify(myRatings));}catch(e){}
+        if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
+      });
+      db.ref("users/"+u.uid+"/profile/photo").on("value",function(sn){
+        var v=sn.val();
+        if(v&&v!==customPhoto){customPhoto=v;try{localStorage.setItem("ha_profile_photo",v);}catch(e){}refreshAuthUI();}
+      });
       db.ref("users/"+u.uid+"/watchlist").on("value",function(s){watchlist=s.val()||{};renderHome();renderWatchlist();});
       db.ref("users/"+u.uid+"/progress").on("value",function(s){progress=s.val()||{};renderContinue();});
       db.ref("users/"+u.uid+"/likes").on("value",function(s){likes=s.val()||{};});
@@ -3787,6 +4169,657 @@ function initFirebase(){
     if(!u){watchlist={};progress={};likes={};historyItems={};userListenersFor=null;renderHome();renderWatchlist();renderHistory();}
   });
 }
+
+
+/* ================= Ads: 24 ghante mein sirf 1 ad =================
+   Admin direct link se ad jodta hai (ek se zyada, bari-bari).
+   Admin ko kabhi ad nahi dikhta. User ko 24 ghante mein sirf ek
+   ad; bina ad dekhe episode/movie nahi chalega. Admin tay karta
+   hai user kitne second rukega — uske baad Skip aata hai.
+   Ad fail ho jaye to episode seedha chal jata hai. */
+var adTimer=null, adOnDone=null, adPreviewMode=false, adsFormDirty=false, appSettingsDirty=false;
+function adItemsArray(){
+  var items=(adsSettings&&adsSettings.items)||{};
+  var arr=Array.isArray(items)?items:Object.keys(items).map(function(id){
+    var it=items[id]||{};it._id=id;return it;
+  });
+  return arr.filter(function(it){return it&&(it.link||it.poster);});
+}
+function lastAdAt(){
+  try{return parseInt(localStorage.getItem("ha_last_ad_at")||"0",10)||0;}catch(e){return 0;}
+}
+function adNeeded(){
+  if(isAdmin)return false;
+  if(!adsSettings||!adsSettings.enabled)return false;
+  if(!adItemsArray().length)return false;
+  return Date.now()-lastAdAt()>=24*60*60*1000;
+}
+function maybeShowAdBeforePlay(titleId,epId,proceed){
+  if(isAdmin){proceed();return;}
+  var decide=function(){
+    if(adNeeded())showAd(false,null,proceed);
+    else proceed();
+  };
+  var waitSettings=function(){
+    if(!db||adsSettingsLoaded){decide();return;}
+    /* Settings aane ka thoda intezaar, taaki ad wala niyam na toote */
+    var waited=0;
+    var iv=setInterval(function(){
+      waited+=200;
+      if(adsSettingsLoaded||waited>=2500){clearInterval(iv);decide();}
+    },200);
+  };
+  if(user){
+    /* Admin hai ya nahi, pakka karke aage badho — admin ko ad kabhi nahi */
+    checkAdmin(user.email).then(function(ok){
+      if(ok){isAdmin=true;refreshAuthUI();proceed();}
+      else waitSettings();
+    }).catch(waitSettings);
+  }else waitSettings();
+}
+function pickAdItem(){
+  var items=adItemsArray();
+  if(!items.length)return null;
+  var idx=0;
+  try{
+    idx=parseInt(localStorage.getItem("ha_ad_index")||"0",10)||0;
+    localStorage.setItem("ha_ad_index",String(idx+1));
+  }catch(e){}
+  return items[idx%items.length];
+}
+function countAdView(item){
+  adsSettings.views=(adsSettings.views||0)+1;
+  renderAdminStats();
+  var info=$("adsViewsInfo");
+  if(info)info.textContent="📣 Ab tak ad "+Number(adsSettings.views).toLocaleString("en-IN")+" baar dikha hai.";
+  if(db){
+    try{db.ref("settings/ads/views").transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
+    if(item&&item._id)try{db.ref("settings/ads/items/"+item._id+"/views").transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
+  }
+}
+function adMediaHTML(item){
+  var link=(item.link||"").trim(), poster=(item.poster||"").trim(), click=(item.click||link||"").trim();
+  var ytId=youtubeId(link);
+  if(ytId)return '<iframe src="'+youtubeEmbedUrl(ytId,"&autoplay=1&mute=1")+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Ad"></iframe>';
+  if(/\.(mp4|webm|m4v)(\?|#|$)/i.test(link))
+    return '<video id="adVideo" src="'+esc(link)+'" autoplay muted playsinline '+(poster?'poster="'+esc(poster)+'"':"")+'></video>';
+  var img=poster||(/\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(link)?link:"");
+  if(img)return '<a href="'+esc(click||"#")+'" target="_blank" rel="noopener"><img id="adImg" src="'+esc(img)+'" alt="Ad"></a>';
+  /* Seedha link wala ad: bada clickable card — hamesha dikhta hai */
+  var host=link.replace(/^https?:\/\//i,"").split("/")[0];
+  return '<a class="ad-linkcard" href="'+esc(click||link)+'" target="_blank" rel="noopener"><b>📣 '+esc(host||"Ad")+'</b><span>Ad dekhne ke liye yahaan tap karo ↗</span></a>';
+}
+function showAd(preview,specificItem,onDone){
+  var item=specificItem||pickAdItem();
+  if(!item){if(onDone)onDone();return;}
+  adPreviewMode=!!preview;
+  adOnDone=onDone||null;
+  var seconds=Math.max(0,parseInt(adsSettings.seconds,10)||0);
+  $("adLabel").textContent=preview?"👁 AD PREVIEW — admin check":"AD • विज्ञापन";
+  $("adMedia").innerHTML=adMediaHTML(item);
+  var click=(item.click||item.link||"").trim();
+  var clickBtn=$("adClickLink");
+  if(click&&!/ad-linkcard/.test($("adMedia").innerHTML)){
+    clickBtn.href=click;clickBtn.classList.remove("hidden");
+  }else clickBtn.classList.add("hidden");
+  var skip=$("adSkipBtn");
+  skip.textContent=preview?"Preview Band Karo ✕":"Skip karke Episode Dekho ▶";
+  $("adOverlay").classList.add("on");
+  if(!preview)countAdView(item);
+  /* Ad fail ho to user atke nahi — episode seedha chal jayega */
+  var fail=function(){
+    if(preview){toast("⚠ Ye ad load nahi ho raha — link/photo check karo");return;}
+    toast("Ad load nahi hua, episode chala rahe hain ▶");
+    closeAd(false);
+  };
+  var v=$("adVideo");if(v)v.addEventListener("error",fail);
+  var im=$("adImg");if(im)im.addEventListener("error",fail);
+  clearInterval(adTimer);
+  if(preview||seconds<=0){
+    skip.disabled=false;
+    $("adCount").innerHTML=preview?"Ye ad user ko aisa dikhega.":"Ad dekh liya? Skip karke episode dekho ▶";
+    return;
+  }
+  skip.disabled=true;
+  var endAt=Date.now()+seconds*1000;
+  var tick=function(){
+    var left=Math.ceil((endAt-Date.now())/1000);
+    if(left<=0){
+      clearInterval(adTimer);
+      skip.disabled=false;
+      $("adCount").innerHTML="✅ Ad ho gaya — ab Skip karke episode dekho ▶";
+    }else{
+      $("adCount").innerHTML="Ad khatm hone mein <b>"+left+"</b> second… Skip uske baad aayega";
+    }
+  };
+  tick();
+  adTimer=setInterval(tick,250);
+}
+function closeAd(stamp){
+  clearInterval(adTimer);
+  $("adOverlay").classList.remove("on");
+  $("adMedia").innerHTML="";
+  if(stamp&&!adPreviewMode){
+    try{localStorage.setItem("ha_last_ad_at",String(Date.now()));}catch(e){}
+  }
+  var done=adOnDone;adOnDone=null;adPreviewMode=false;
+  if(done)done();
+}
+$("adSkipBtn").addEventListener("click",function(){
+  if($("adSkipBtn").disabled)return;
+  closeAd(true);
+});
+
+/* ---------- Admin: Ads panel ---------- */
+function adEntryHTML(item){
+  item=item||{};
+  return '<div class="ad-entry" data-ad-id="'+esc(item._id||"")+'">'+
+    '<div class="field"><label>Ad ka direct link *</label>'+
+    '<input type="url" class="ad-link" placeholder="MP4 / YouTube / photo / koi bhi link — https://…" value="'+esc(item.link||"")+'"></div>'+
+    '<div class="field"><label>Ad ki photo / poster URL (chaaho to)</label>'+
+    '<input type="url" class="ad-poster" placeholder="https://…/ad-photo.jpg" value="'+esc(item.poster||"")+'">'+
+    '<img class="ad-poster-preview" alt="Ad photo preview"></div>'+
+    '<div class="field"><label>Ad dabane par kahan jaye? (click link)</label>'+
+    '<input type="url" class="ad-click" placeholder="https://… (khaali = ad wala link hi khulega)" value="'+esc(item.click||"")+'"></div>'+
+    '<p class="hint ad-views-line">'+(item.views?("👁 Ye ad "+Number(item.views).toLocaleString("en-IN")+" baar dikha hai"):"")+'</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+
+    '<button type="button" class="mini-btn ad-preview-one">👁 Ye Ad Check Karo</button>'+
+    '<button type="button" class="mini-btn danger ad-remove">✕ Ye Ad Hatao</button></div></div>';
+}
+function wireAdEntry(div){
+  var posterInp=div.querySelector(".ad-poster"),img=div.querySelector(".ad-poster-preview");
+  var syncImg=function(){
+    var v=posterInp.value.trim();
+    if(v){img.src=v;img.style.display="block";}else img.style.display="none";
+  };
+  posterInp.addEventListener("input",syncImg);syncImg();
+  img.addEventListener("error",function(){img.style.display="none";});
+  div.querySelector(".ad-remove").addEventListener("click",function(){
+    div.remove();adsFormDirty=true;
+    if(!$("adsList").querySelector(".ad-entry"))$("adsList").innerHTML=adEntryHTML(null),wireAllAdEntries();
+  });
+  div.querySelector(".ad-preview-one").addEventListener("click",function(){
+    var item=collectAdEntry(div);
+    if(!item){toast("Pehle ad ka link ya photo daalo, phir check karo");return;}
+    showAd(true,item,null);
+  });
+}
+function wireAllAdEntries(){
+  $("adsList").querySelectorAll(".ad-entry").forEach(wireAdEntry);
+}
+function collectAdEntry(div){
+  var link=div.querySelector(".ad-link").value.trim();
+  var poster=div.querySelector(".ad-poster").value.trim();
+  var click=div.querySelector(".ad-click").value.trim();
+  if(!link&&!poster)return null;
+  return {_id:div.getAttribute("data-ad-id")||null,link:link||null,poster:poster||null,click:click||null};
+}
+function renderAdsAdmin(force){
+  var list=$("adsList");if(!list)return;
+  $("adsViewsInfo").textContent="📣 Ab tak ad "+Number((adsSettings&&adsSettings.views)||0).toLocaleString("en-IN")+" baar dikha hai. Admin ko ad kabhi nahi dikhta.";
+  if(adsFormDirty&&!force)return;
+  $("adsEnabled").checked=!!adsSettings.enabled;
+  $("adsSeconds").value=adsSettings.seconds==null?5:adsSettings.seconds;
+  var items=adItemsArray();
+  list.innerHTML=items.length?items.map(adEntryHTML).join(""):adEntryHTML(null);
+  wireAllAdEntries();
+  adsFormDirty=false;
+}
+$("adsPanel").addEventListener("input",function(){adsFormDirty=true;});
+$("adsAddBtn").addEventListener("click",function(){
+  var tmp=document.createElement("div");tmp.innerHTML=adEntryHTML(null);
+  var div=tmp.firstChild;$("adsList").appendChild(div);wireAdEntry(div);
+  adsFormDirty=true;
+  div.scrollIntoView({behavior:"smooth",block:"center"});
+  var inp=div.querySelector(".ad-link");if(inp)inp.focus();
+});
+$("adsSaveBtn").addEventListener("click",function(){
+  if(!isAdmin||!db){toast("Sirf admin ads badal sakta hai");return;}
+  var items={},bad=false,n=0;
+  $("adsList").querySelectorAll(".ad-entry").forEach(function(div){
+    var it=collectAdEntry(div);if(!it)return;
+    [it.link,it.poster,it.click].forEach(function(u){if(u&&!validUrl(u))bad=true;});
+    n++;
+    var id=it._id||("ad"+Date.now()+"_"+n);
+    var old=(adsSettings.items&&adsSettings.items[id])||{};
+    items[id]={link:it.link,poster:it.poster,click:it.click,views:old.views||0};
+  });
+  if(bad){toast("Koi ad link sahi nahi hai — https:// se shuru hona chahiye");return;}
+  var enabled=$("adsEnabled").checked;
+  if(enabled&&!n){toast("Ads ON karne ke liye kam se kam ek ad ka link daalo");return;}
+  var seconds=Math.max(0,Math.min(120,parseInt($("adsSeconds").value,10)||0));
+  var data={enabled:enabled,seconds:seconds,items:items,views:adsSettings.views||0};
+  db.ref("settings/ads").set(data).then(function(){
+    adsSettings=data;adsFormDirty=false;
+    try{localStorage.setItem("ha_ads_cache",JSON.stringify(data));}catch(e){}
+    renderAdsAdmin(true);
+    toast(enabled?"📣 Ads save ho gaye — ON hain, 24 ghante mein sirf 1 ad":"Ads save ho gaye — abhi OFF hain");
+  }).catch(function(err){
+    toast("Ads save nahi hue: "+errMsg(err)+" — Firebase rules mein settings write admin ko allow karo");
+  });
+});
+$("adsPreviewBtn").addEventListener("click",function(){
+  var first=null;
+  $("adsList").querySelectorAll(".ad-entry").forEach(function(div){
+    if(!first)first=collectAdEntry(div);
+  });
+  if(!first)first=pickAdItem();
+  if(!first){toast("Pehle ad ka link daalo, phir check karo");return;}
+  showAd(true,first,null);
+});
+
+/* ================= App update + Intro skip settings ================= */
+function versionParts(v){return String(v||"0").split(".").map(function(x){return parseInt(x,10)||0;});}
+function versionNewer(a,b){
+  var pa=versionParts(a),pb=versionParts(b);
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){
+    if((pa[i]||0)>(pb[i]||0))return true;
+    if((pa[i]||0)<(pb[i]||0))return false;
+  }
+  return false;
+}
+function applyAppUpdateBanner(){
+  var banner=$("appUpdateBanner");if(!banner)return;
+  var u=appUpdateSettings;
+  if(!u||!u.version||!versionNewer(u.version,APP_VERSION)){banner.classList.add("hidden");return;}
+  var dismissed="";
+  try{dismissed=localStorage.getItem("ha_update_dismissed")||"";}catch(e){}
+  if(dismissed===String(u.version)){banner.classList.add("hidden");return;}
+  $("appUpdateText").innerHTML="<strong>🚀 "+esc(u.message||"Naya version aa gaya hai!")+"</strong> (v"+esc(u.version)+")";
+  var link=$("appUpdateLink");
+  if(u.link){link.href=u.link;link.style.display="";}else link.style.display="none";
+  banner.classList.remove("hidden");
+}
+$("appUpdateDismiss").addEventListener("click",function(){
+  if(appUpdateSettings)try{localStorage.setItem("ha_update_dismissed",String(appUpdateSettings.version));}catch(e){}
+  $("appUpdateBanner").classList.add("hidden");
+});
+function renderAppSettingsAdmin(force){
+  if(appSettingsDirty&&!force)return;
+  $("appVersionLabel").textContent="v"+APP_VERSION;
+  var u=appUpdateSettings||{};
+  $("updVersion").value=u.version||"";
+  $("updLink").value=u.link||"";
+  $("updMessage").value=u.message||"";
+  $("introEnabled").checked=!!introSettings.enabled;
+  $("introStart").value=introSettings.start||"";
+  $("introEnd").value=introSettings.end||"";
+  appSettingsDirty=false;
+}
+$("appSettingsPanel").addEventListener("input",function(){appSettingsDirty=true;});
+$("appSettingsSaveBtn").addEventListener("click",function(){
+  if(!isAdmin||!db){toast("Sirf admin settings badal sakta hai");return;}
+  var upd={
+    version:$("updVersion").value.trim()||null,
+    link:$("updLink").value.trim()||null,
+    message:$("updMessage").value.trim()||null
+  };
+  if(upd.link&&!validUrl(upd.link)){toast("Update link sahi nahi hai");return;}
+  var intro={
+    enabled:$("introEnabled").checked,
+    start:parseInt($("introStart").value,10)||0,
+    end:parseInt($("introEnd").value,10)||0
+  };
+  if(intro.enabled&&intro.end<=intro.start){toast("Intro khatm wala second, shuru wale se bada hona chahiye");return;}
+  Promise.all([
+    db.ref("settings/appUpdate").set(upd.version?upd:null),
+    db.ref("settings/introSkip").set(intro)
+  ]).then(function(){
+    appUpdateSettings=upd.version?upd:null;
+    introSettings=intro;appSettingsDirty=false;
+    applyAppUpdateBanner();
+    toast("⚙ Settings save ho gayi ✅");
+  }).catch(function(err){
+    toast("Settings save nahi hui: "+errMsg(err)+" — Firebase rules mein settings write admin ko allow karo");
+  });
+});
+
+/* ================= Intro Skip button ================= */
+function introRange(){
+  var t=playState.title;if(!t)return null;
+  if(playState.epId&&playState.epId!=="movie"){
+    var ep=episodeById(t,playState.epId);
+    if(ep&&ep.introEnd&&ep.introEnd>(ep.introStart||0))
+      return {start:ep.introStart||0,end:ep.introEnd};
+  }
+  if(t.introEnd&&t.introEnd>(t.introStart||0))
+    return {start:t.introStart||0,end:t.introEnd};
+  if(introSettings.enabled&&introSettings.end>introSettings.start)
+    return {start:introSettings.start,end:introSettings.end};
+  return null;
+}
+function checkIntroSkip(){
+  var btn=$("introSkipBtn");if(!btn)return;
+  var show=false;
+  if($("player").classList.contains("on")&&
+     !$("player").classList.contains("locked")&&
+     !$("player").classList.contains("hide-ui")){
+    var r=introRange(),c=curTimeSec();
+    if(r&&c>=r.start&&c<r.end)show=true;
+  }
+  btn.classList.toggle("on",show);
+}
+$("introSkipBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  var r=introRange();if(!r)return;
+  if(playState.isYT)ytCall(function(pl){pl.seekTo(r.end,true);});
+  else video.currentTime=r.end;
+  $("introSkipBtn").classList.remove("on");
+  flash("⏩ Intro Skip",true);
+  pokeUI();
+});
+
+/* ================= Subtitles (CC) ================= */
+var ccOn=false, subtitleBlobUrl=null;
+try{ccOn=localStorage.getItem("ha_cc_on")==="1";}catch(e){}
+function updateCcButton(lang,ytId){
+  var btn=$("ccBtn");
+  var has=!!(lang&&lang.subtitle&&!ytId);
+  btn.style.display=has?"":"none";
+  btn.classList.toggle("on",has&&ccOn);
+}
+function removeSubtitleTrack(){
+  video.querySelectorAll("track").forEach(function(tr){tr.remove();});
+  if(subtitleBlobUrl){try{URL.revokeObjectURL(subtitleBlobUrl);}catch(e){}subtitleBlobUrl=null;}
+}
+function srtToVtt(text){
+  var body=String(text).replace(/\r+/g,"")
+    .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,"$1.$2")
+    .replace(/^\d+\s*$/gm,"");
+  return "WEBVTT\n\n"+body;
+}
+function applyCcMode(){
+  for(var i=0;i<video.textTracks.length;i++)
+    video.textTracks[i].mode=ccOn?"showing":"hidden";
+  var btn=$("ccBtn");if(btn)btn.classList.toggle("on",ccOn&&btn.style.display!=="none");
+}
+function attachSubtitle(lang){
+  removeSubtitleTrack();
+  if(!lang||!lang.subtitle)return;
+  var url=lang.subtitle;
+  var addTrack=function(src){
+    var tr=document.createElement("track");
+    tr.kind="subtitles";tr.label=lang.name||"Subtitle";tr.srclang="hi";tr.src=src;
+    tr.addEventListener("load",applyCcMode);
+    video.appendChild(tr);
+    setTimeout(applyCcMode,300);
+  };
+  fetch(url).then(function(r){
+    if(!r.ok)throw new Error("subtitle load fail");
+    return r.text();
+  }).then(function(text){
+    var vtt=/^\s*WEBVTT/.test(text)?text:srtToVtt(text);
+    subtitleBlobUrl=URL.createObjectURL(new Blob([vtt],{type:"text/vtt"}));
+    addTrack(subtitleBlobUrl);
+  }).catch(function(){
+    /* Fetch na ho paye (CORS) to seedha track laga kar try karo */
+    video.crossOrigin="anonymous";
+    addTrack(url);
+  });
+}
+function toggleCc(){
+  ccOn=!ccOn;
+  try{localStorage.setItem("ha_cc_on",ccOn?"1":"0");}catch(e){}
+  applyCcMode();
+  toast(ccOn?"CC Subtitle ON 💬":"CC Subtitle OFF");
+}
+$("ccBtn").addEventListener("click",function(e){e.stopPropagation();toggleCc();pokeUI(true);});
+
+/* ================= Star rating ================= */
+function starRatingHTML(t){
+  var agg=t.ratingAgg||{};
+  if(!agg.count){
+    try{var la=JSON.parse(localStorage.getItem("ha_rating_local_agg")||"{}");if(la[t.id])agg=la[t.id];}catch(e){}
+  }
+  var count=agg.count||0;
+  var avg=count?(agg.sum/count):0;
+  var mine=myRatings[t.id]||0;
+  var stars="";
+  for(var i=1;i<=5;i++)
+    stars+='<button type="button" class="star-btn'+(i<=mine?" on":"")+'" data-rate="'+esc(t.id)+"|"+i+'" aria-label="'+i+' star do">★</button>';
+  return '<div class="star-row"><span class="lbl">⭐ Rating do:</span>'+stars+
+    '<span class="star-avg">'+(count?("★ "+avg.toFixed(1)+" / 5 • "+Number(count).toLocaleString("en-IN")+" logo ne rating di"):"Abhi kisi ne rating nahi di — pehle tum do!")+
+    (mine?(" • Tumhari rating: "+mine+"★"):"")+"</span></div>";
+}
+function rateTitle(id,stars){
+  var t=findTitle(id);if(!t||!stars)return;
+  var prev=myRatings[id]||0;
+  if(prev===stars){toast("Tumne pehle se "+stars+"★ diye hain");return;}
+  myRatings[id]=stars;
+  try{localStorage.setItem("ha_my_ratings",JSON.stringify(myRatings));}catch(e){}
+  t.ratingAgg=t.ratingAgg||{sum:0,count:0};
+  t.ratingAgg.sum=(t.ratingAgg.sum||0)+(stars-prev);
+  if(!prev)t.ratingAgg.count=(t.ratingAgg.count||0)+1;
+  try{
+    var la2=JSON.parse(localStorage.getItem("ha_rating_local_agg")||"{}");
+    la2[id]={sum:t.ratingAgg.sum,count:t.ratingAgg.count};
+    localStorage.setItem("ha_rating_local_agg",JSON.stringify(la2));
+  }catch(e){}
+  toast("Rating de di ⭐ "+stars+" star — dhanyavaad!");
+  if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
+  if(db&&!t.demo){
+    try{
+      db.ref("titles/"+id+"/ratingAgg").transaction(function(cur){
+        cur=cur||{sum:0,count:0};
+        cur.sum=(cur.sum||0)+(stars-prev);
+        if(!prev)cur.count=(cur.count||0)+1;
+        return cur;
+      }).catch(function(){/* rules na dein to rating is phone par save rahegi */});
+    }catch(e){}
+  }
+  if(user&&db)db.ref("users/"+user.uid+"/ratings/"+id).set(stars).catch(function(){});
+  else if(!user)toast("Rating save karne ke liye Profile mein Email se login karo");
+}
+
+/* ================= Offline download ================= */
+var OFFLINE_CACHE="happy-anime-offline-v1";
+function offlineItems(){
+  try{return JSON.parse(localStorage.getItem("ha_offline")||"[]")||[];}catch(e){return [];}
+}
+function saveOfflineItems(list){
+  try{localStorage.setItem("ha_offline",JSON.stringify(list));}catch(e){}
+}
+function renderOfflineList(){
+  var box=$("offlineList");if(!box)return;
+  var list=offlineItems();
+  box.innerHTML=list.map(function(it){
+    var t=findTitle(it.titleId);
+    return '<div class="offline-item">'+(t?posterHTML(t):"")+
+      '<div style="flex:1;min-width:150px"><h4>'+esc(it.title)+'</h4><p>'+esc(it.label||"")+" • "+esc(it.lang||"")+" • "+esc(it.quality||"")+
+      (it.cached?" • 📥 Offline save hai":" • ⬇ Phone ki Downloads mein gaya")+'</p></div>'+
+      '<div class="acts"><button type="button" class="mini-btn play" data-offline-play="'+esc(it.key)+'">▶ Chalao</button>'+
+      '<button type="button" class="mini-btn danger" data-offline-del="'+esc(it.key)+'">🗑 Hatao</button></div></div>';
+  }).join("");
+  $("offlineEmpty").innerHTML=list.length?"":emptyBox("Abhi offline kuch nahi hai","Kisi episode ke Download button se quality chuno — video app ke andar save hoga aur bina internet chalega.");
+}
+function directDownloadFallback(url){
+  var a=document.createElement("a");
+  a.href=url;a.download="";a.target="_blank";a.rel="noopener";
+  document.body.appendChild(a);a.click();a.remove();
+}
+function offlineDownload(btn){
+  var url=btn.getAttribute("data-url");
+  var titleId=btn.getAttribute("data-title-id"),epId=btn.getAttribute("data-ep-id");
+  var t=findTitle(titleId);
+  var item={
+    key:titleId+"__"+epId+"__"+btn.getAttribute("data-q")+"__"+btn.getAttribute("data-lang"),
+    titleId:titleId,epId:epId,title:t?t.title:"Video",
+    label:btn.getAttribute("data-label"),lang:btn.getAttribute("data-lang"),
+    quality:btn.getAttribute("data-q"),url:url,at:Date.now(),cached:false
+  };
+  var finish=function(cached,msg){
+    item.cached=!!cached;
+    var list=offlineItems().filter(function(x){return x.key!==item.key;});
+    list.unshift(item);saveOfflineItems(list);renderOfflineList();
+    toast(msg);
+  };
+  if(!window.caches||!window.fetch){
+    directDownloadFallback(url);
+    finish(false,"⬇ Download shuru — video phone ki Downloads mein save hoga");
+    return;
+  }
+  btn.disabled=true;
+  var oldText=btn.innerHTML;
+  btn.innerHTML="<span>⬇ Download ho raha hai… 0%</span>";
+  fetch(url).then(function(res){
+    if(!res.ok)throw new Error("download fail");
+    var total=parseInt(res.headers.get("content-length")||"0",10);
+    if(!res.body||!res.body.getReader||!total){
+      return res.clone().blob().then(function(){return res;});
+    }
+    var reader=res.body.getReader(),chunks=[],got=0;
+    var pump=function(){
+      return reader.read().then(function(r){
+        if(r.done)return new Response(new Blob(chunks),{headers:res.headers});
+        chunks.push(r.value);got+=r.value.length;
+        btn.innerHTML="<span>⬇ Download ho raha hai… "+Math.min(99,Math.round(got/total*100))+"%</span>";
+        return pump();
+      });
+    };
+    return pump();
+  }).then(function(res){
+    return caches.open(OFFLINE_CACHE).then(function(cache){return cache.put(url,res);});
+  }).then(function(){
+    btn.disabled=false;btn.innerHTML=oldText;
+    finish(true,"📥 Offline save ho gaya! Downloads mein bina internet chalega");
+    closeModalEl($("downloadModal"));
+  }).catch(function(){
+    btn.disabled=false;btn.innerHTML=oldText;
+    directDownloadFallback(url);
+    finish(false,"⬇ App mein save nahi ho paya — video phone ki Downloads mein ja raha hai");
+  });
+}
+function playOffline(key){
+  var item=offlineItems().filter(function(x){return x.key===key;})[0];
+  if(!item)return;
+  var open=function(src){
+    var t=findTitle(item.titleId);
+    var alreadyOpen=$("player").classList.contains("on");
+    playState.title=t||{id:item.titleId,title:item.title,genres:[],views:0,likesCount:0};
+    playState.epId=item.epId;playState.lang=null;playState.isYT=false;playState.ytId=null;
+    playState.label=(item.label||"")+" • Offline 📥";
+    $("playerTitle").textContent=item.title;
+    $("playerSub").textContent=playState.label;
+    $("qualityLabel").textContent=(item.quality||"")+" • Offline";
+    $("playerDownload").style.display="none";
+    $("ccBtn").style.display="none";
+    pauseYt();stopYtPoll();
+    stage.classList.remove("yt-mode","yt-fallback");
+    $("ytWrap").classList.remove("on");
+    video.style.display="";
+    removeSubtitleTrack();
+    video.src=src;
+    video.playbackRate=playState.speed||1;
+    $("player").classList.add("on");
+    if(!alreadyOpen){$("player").classList.remove("fs","force-landscape");pushNav({view:"player"});}
+    $("player").classList.remove("locked","hide-ui","show-unlock");
+    closeGear();hideNext();
+    updateEpButtons();
+    if(t)renderWatchBelow();else $("watchBelow").innerHTML="";
+    video.play().catch(function(){});
+    pokeUI();
+    if(!isFs())$("player").scrollTop=0;
+  };
+  if(window.caches){
+    caches.open(OFFLINE_CACHE).then(function(cache){return cache.match(item.url);})
+      .then(function(res){
+        if(res)return res.blob().then(function(b){open(URL.createObjectURL(b));});
+        open(item.url);
+      }).catch(function(){open(item.url);});
+  }else open(item.url);
+}
+function deleteOffline(key){
+  var item=offlineItems().filter(function(x){return x.key===key;})[0];
+  saveOfflineItems(offlineItems().filter(function(x){return x.key!==key;}));
+  renderOfflineList();
+  if(item&&window.caches)caches.open(OFFLINE_CACHE).then(function(c){return c.delete(item.url);}).catch(function(){});
+  toast("Offline download hata diya 🗑");
+}
+
+/* ================= Profile photo ================= */
+var pendingPhoto=null;
+$("photoFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  var img=new Image();
+  var url=URL.createObjectURL(file);
+  img.onload=function(){
+    try{
+      var size=256,canvas=document.createElement("canvas");
+      canvas.width=size;canvas.height=size;
+      var ctx=canvas.getContext("2d");
+      var side=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+      pendingPhoto=canvas.toDataURL("image/jpeg",0.85);
+      $("photoPreview").innerHTML='<img src="'+pendingPhoto+'" alt="">';
+      toast("Photo taiyaar hai — ab 'Photo Lagao' dabao 📷");
+    }catch(err){toast("Photo padh nahi paya, doosri photo try karo");}
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=function(){toast("Ye photo nahi khul payi");URL.revokeObjectURL(url);};
+  img.src=url;
+});
+$("photoSaveBtn").addEventListener("click",function(){
+  var urlVal=$("photoUrl").value.trim();
+  var photo=pendingPhoto||urlVal;
+  if(!photo){toast("Pehle photo chuno ya photo ka link daalo");return;}
+  if(urlVal&&!pendingPhoto&&!validUrl(urlVal)){toast("Photo ka link sahi nahi hai — https:// se shuru hona chahiye");return;}
+  customPhoto=photo;pendingPhoto=null;
+  try{localStorage.setItem("ha_profile_photo",photo);}catch(e){toast("Photo is phone par save nahi ho payi (jagah kam hai)");}
+  refreshAuthUI();
+  if(user&&db)db.ref("users/"+user.uid+"/profile/photo").set(photo)
+    .then(function(){toast("📷 Profile photo lag gayi!");})
+    .catch(function(){toast("📷 Photo is phone par lag gayi (online save nahi hua)");});
+  else toast("📷 Profile photo lag gayi!");
+  if(user&&/^https?:\/\//.test(photo)&&user.updateProfile)
+    user.updateProfile({photoURL:photo}).catch(function(){});
+});
+$("photoRemoveBtn").addEventListener("click",function(){
+  customPhoto=null;pendingPhoto=null;$("photoUrl").value="";$("photoFile").value="";
+  try{localStorage.removeItem("ha_profile_photo");}catch(e){}
+  refreshAuthUI();
+  if(user&&db)db.ref("users/"+user.uid+"/profile/photo").remove().catch(function(){});
+  toast("Profile photo hata di");
+});
+
+/* ================= Notifications (browser) ================= */
+function browserNotify(title,body){
+  try{
+    if(window.Notification&&Notification.permission==="granted")
+      new Notification(title,{body:body});
+  }catch(e){}
+}
+$("notifPermBtn").addEventListener("click",function(){
+  if(!window.Notification){toast("Is phone/browser mein notification nahi chalta — khabar app ke andar yahin milegi 🔔");return;}
+  if(Notification.permission==="granted"){toast("🔔 Notification pehle se chalu hai");return;}
+  Notification.requestPermission().then(function(p){
+    toast(p==="granted"?"🔔 Notification chalu ho gaya — naya episode aate hi khabar milegi":"Notification band raha — khabar app ke andar milegi");
+  }).catch(function(){toast("Notification chalu nahi ho paya");});
+});
+
+/* ================= Admin phone nav + collapsible ================= */
+document.querySelectorAll("[data-admin-jump]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var el=$(b.getAttribute("data-admin-jump"));
+    if(!el){toast("Pehle title save karo, phir episodes khulenge");return;}
+    if(el.classList.contains("hidden")){toast("Pehle upar se anime chuno / save karo, phir ye khulega");return;}
+    el.classList.remove("closed");
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+document.querySelectorAll("#view-admin .admin-collapse > h3").forEach(function(h){
+  h.addEventListener("click",function(){
+    h.parentElement.classList.toggle("closed");
+  });
+});
+
+/* Naye features ki shuruaat */
+renderAdsAdmin(true);
+renderAppSettingsAdmin(true);
+applyAppUpdateBanner();
+renderOfflineList();
+updateNotifDot();
+
 
 /* ================= Go ================= */
 renderAll();
