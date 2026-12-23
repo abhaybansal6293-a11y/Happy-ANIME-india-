@@ -138,7 +138,7 @@ nav.bottom button.on{color:#fff;background:var(--grad)}
 form.panel,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:18px}
 .field{margin-bottom:15px}
 .field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;color:#e6e6ff}
-.field input[type=text],.field input[type=url],.field input[type=number],.field textarea,.field select{
+.field input[type=text],.field input[type=url],.field input[type=number],.field input[type=email],.field input[type=password],.field textarea,.field select{
   width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-height:48px;outline:none}
 .field textarea{min-height:86px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan)}
@@ -324,6 +324,30 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .welcome-tag{letter-spacing:.28em;font-size:11px;font-weight:700;color:var(--cyan);margin:6px 0 18px}
 .welcome-sheet h3{font-size:26px}
 .welcome-btn{width:100%;justify-content:center;margin-top:12px;padding:16px 20px;font-size:16.5px;min-height:58px}
+.welcome-sheet{max-height:92dvh}
+.btn:disabled{opacity:.55;cursor:wait}
+/* ---------- Email + Password login (har jagah chalta hai) ---------- */
+.auth-panel h3{margin:0 0 4px;font-size:22px}
+.auth-sub{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.auth-form{text-align:left;margin-top:14px}
+.auth-form .field{margin-bottom:11px}
+.auth-form .field input{font-size:16px}
+.pass-row{position:relative}
+.pass-row input{padding-right:92px}
+.pass-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.09);
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:#fff;min-height:36px}
+.auth-msg{display:none;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;font-weight:600;margin:4px 0 0;
+  background:rgba(255,46,136,.16);border:1px solid rgba(255,46,136,.55);color:#ffd7e8}
+.auth-msg.on{display:block}
+.auth-msg.ok{background:rgba(34,229,132,.14);border-color:rgba(34,229,132,.55);color:#c9ffe4}
+.auth-actions{display:grid;gap:10px;margin-top:14px}
+.auth-actions .btn{width:100%;justify-content:center}
+.auth-links{display:flex;justify-content:flex-end;margin-top:4px}
+.link-btn{background:none;border:0;color:var(--cyan);font-weight:700;padding:8px 4px;min-height:42px;font-size:14px}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:700;margin:14px 0 10px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-google{width:100%;justify-content:center}
+@media(max-width:560px){.welcome-sheet{padding:24px 18px 20px}}
 .hero-dots{display:flex;gap:7px;margin-top:16px}
 .hero-dots button{width:26px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.35);min-height:8px;padding:0}
 .hero-dots button.on{background:var(--yellow);width:38px}
@@ -512,9 +536,37 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
       <div class="avatar" id="profileAvatar">?</div>
       <div style="flex:1;min-width:200px">
         <h2 id="profileName">Guest User</h2>
-        <p id="profileEmail">Google se sign in karke watchlist aur progress save karo</p>
+        <p id="profileEmail">Email se login karke watchlist aur progress save karo</p>
       </div>
-      <button class="btn btn-fire" id="profileAuthBtn" type="button"><span class="g-badge"></span> Sign in with Google</button>
+      <button class="btn btn-fire hidden" id="profileAuthBtn" type="button">Sign Out</button>
+    </div>
+    <div class="panel auth-panel" id="profileAuthPanel">
+      <h3>🔐 Login Karo</h3>
+      <p class="auth-sub">Email aur password se login karo — ye phone, app aur file, har jagah chalega. Koi alag window nahi khulegi, login atkega nahi.</p>
+      <form class="auth-form" id="profileAuthForm" novalidate>
+        <div class="field">
+          <label for="profileEmailInput">Email (Gmail)</label>
+          <input type="email" id="profileEmailInput" name="email" placeholder="apna@gmail.com" autocomplete="email" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="profilePasswordInput">Password</label>
+          <div class="pass-row">
+            <input type="password" id="profilePasswordInput" name="password" placeholder="Password likho (kam se kam 6 akshar)" autocomplete="current-password">
+            <button class="pass-toggle" type="button" id="profilePassToggle" aria-label="Password dikhao ya chhupao">Dikhao</button>
+          </div>
+        </div>
+        <p class="auth-msg" id="profileAuthMsg" role="alert" aria-live="polite"></p>
+        <div class="auth-actions">
+          <button class="btn btn-fire" type="submit" id="profileLoginBtn">🔐 Login Karo</button>
+          <button class="btn btn-cyan" type="button" id="profileSignupBtn">✨ Naya Account Banao</button>
+        </div>
+        <div class="auth-links">
+          <button class="link-btn" type="button" id="profileResetBtn">Password bhool gaye?</button>
+        </div>
+      </form>
+      <div class="auth-divider hidden" id="profileGoogleDivider"><span>ya</span></div>
+      <button class="btn btn-ghost auth-google hidden" type="button" id="profileGoogleBtn"><span class="g-badge"></span> Sign in with Google</button>
+      <p class="hint" style="margin-top:12px">👑 Admin ke liye: pehli baar apne admin Gmail se <strong>Naya Account Banao</strong> dabakar password set karo, admin panel apne aap khul jayega. Agar &ldquo;account pehle se hai&rdquo; aaye to <strong>Password bhool gaye?</strong> dabakar email wale link se password set kar lo.</p>
     </div>
     <div class="menu-list">
       <button class="menu-item hidden" id="adminEntry" type="button"><span>🛠 Admin Panel<small>Anime, movie aur episodes add / edit / delete karo</small></span><span class="arr">›</span></button>
@@ -901,30 +953,38 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
   </div>
 </div>
 
-<!-- Login help modal (popup block/band hone par) -->
-<div class="modal" id="loginModal">
-  <div class="sheet" style="text-align:center">
-    <h3 id="loginHelpTitle">Login nahi ho paya</h3>
-    <p class="sub" id="loginHelpMsg" style="line-height:1.65"></p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="btn btn-fire" type="button" id="loginRetryBtn"><span class="g-badge"></span> Dobara Login Karo</button>
-      <button class="btn btn-ghost" type="button" id="loginRedirectBtn">Isi Screen Mein Login Karo</button>
-      <button class="btn btn-ghost" type="button" id="loginChromeBtn">Chrome Mein Kholkar Login Karo</button>
-      <button class="btn btn-ghost" type="button" data-close-modal>Band Karo</button>
-    </div>
-  </div>
-</div>
-
 <!-- Naye user ke liye bada welcome banner: Guest ya Sign up -->
 <div class="modal" id="welcomeModal" role="dialog" aria-label="HAPPY ANIME mein swagat hai">
   <div class="sheet welcome-sheet">
     <div class="welcome-logo">HAPPY ANIME</div>
     <div class="welcome-tag">HINDI DUB &bull; HD</div>
     <h3>Swagat hai! 🔥</h3>
-    <p class="sub">Anime dekhna shuru karne se pehle batao — Guest account se dekhoge, ya Sign up karke apni watchlist aur progress save karoge?</p>
-    <button class="btn btn-fire welcome-btn" type="button" id="welcomeSignup"><span class="g-badge"></span> Sign Up — Google Gmail se</button>
+    <p class="sub">Anime dekhna shuru karne se pehle batao — Guest account se dekhoge, ya Email se Sign up / Login karke apni watchlist aur progress save karoge?</p>
+    <form class="auth-form" id="welcomeAuthForm" novalidate>
+      <div class="field">
+        <label for="welcomeEmailInput">Email (Gmail)</label>
+        <input type="email" id="welcomeEmailInput" name="email" placeholder="apna@gmail.com" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="welcomePasswordInput">Password</label>
+        <div class="pass-row">
+          <input type="password" id="welcomePasswordInput" name="password" placeholder="Password likho (kam se kam 6 akshar)" autocomplete="current-password">
+          <button class="pass-toggle" type="button" id="welcomePassToggle" aria-label="Password dikhao ya chhupao">Dikhao</button>
+        </div>
+      </div>
+      <p class="auth-msg" id="welcomeAuthMsg" role="alert" aria-live="polite"></p>
+      <div class="auth-actions">
+        <button class="btn btn-fire" type="button" id="welcomeSignup">✨ Sign Up — Naya Account Banao</button>
+        <button class="btn btn-cyan" type="submit" id="welcomeLoginBtn">🔐 Pehle se account hai? Login Karo</button>
+      </div>
+      <div class="auth-links">
+        <button class="link-btn" type="button" id="welcomeResetBtn">Password bhool gaye?</button>
+      </div>
+    </form>
+    <div class="auth-divider hidden" id="welcomeGoogleDivider"><span>ya</span></div>
+    <button class="btn btn-ghost auth-google hidden" type="button" id="welcomeGoogleBtn"><span class="g-badge"></span> Sign in with Google</button>
     <button class="btn btn-ghost welcome-btn" type="button" id="welcomeGuest">👤 Guest Account se Dekho</button>
-    <p class="hint" style="margin-top:14px">Guest chuna to baad mein Profile tab se kabhi bhi sign in kar sakte ho.</p>
+    <p class="hint" style="margin-top:14px">Guest chuna to baad mein Profile tab se kabhi bhi Email se login kar sakte ho.</p>
   </div>
 </div>
 
@@ -1478,7 +1538,7 @@ function toggleLike(id){
   if(user&&db){
     db.ref("users/"+user.uid+"/likes/"+id).set(likes[id]?true:null).catch(function(){});
     if(t&&!t.demo&&db)db.ref("titles/"+id+"/likesCount").transaction(function(c){return Math.max(0,(c||0)+(likes[id]?1:-1));}).catch(function(){});
-  }else if(!user)toast("Like save karne ke liye Google se sign in karo");
+  }else if(!user)toast("Like save karne ke liye Profile mein Email se login karo");
   renderHome();
   if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
 }
@@ -1513,7 +1573,7 @@ function reportBroken(t){
       .then(function(){toast("Report bhej diya, dhanyavaad! 🙏");})
       .catch(function(){toast("Report nahi gaya, dobara try karo");});
   }else{
-    toast("Report ke liye pehle Google se sign in karo");
+    toast("Report ke liye pehle Profile mein Email se login karo");
     showView("profile");
   }
 }
@@ -2048,13 +2108,31 @@ document.addEventListener("keydown",function(e){
 });
 
 /* ================= Auth ================= */
-/* Sign in ka option har jagah nahi dikhta. Naya user pehli baar app
-   khole to bada welcome banner aata hai: Guest account ya Sign up.
-   Sign up chune tab Google Gmail login khulta hai. Guest chune to
-   sign-in ka option sirf Profile tab mein dikhta hai. Choice yaad
-   rehti hai, banner dobara nahi aata. Login ho chuke user ko banner
-   kabhi nahi dikhta. */
-var bootAt=Date.now(), authKnown=false, welcomeChoice=null;
+/* Login ka pakka tareeka: Email + Password.
+   Google popup phone/webview/APK/file mein block ho jata tha aur
+   redirect wala tareeka "missing initial state" error page par le
+   jata tha — isliye redirect POORI TARAH HATA diya hai. Ab app kabhi
+   firebaseapp.com wale error page par nahi jayegi.
+   1) Email + Password login/signup yahin isi screen mein hota hai —
+      koi popup nahi, koi redirect nahi. Phone, webview, APK aur
+      file, har jagah chalta hai.
+   2) "Naya Account Banao" se naya user account banata hai.
+      "Password bhool gaye?" se email par password set/reset ka link
+      jata hai (Google se bana purana account ho to bhi isse password
+      set karke Email se login ho jata hai).
+   3) "Sign in with Google" sirf extra option hai, aur sirf wahan
+      dikhta hai jahan popup chal sakta hai (https website, webview
+      nahi). Block ho jaye to Hindi mein bata kar Email login ki taraf
+      bhej dete hain — dead-end kabhi nahi.
+   4) Admin ki pehchan email se hi hai: admin apne email + password
+      se login kare to admin panel khul jata hai.
+   Sign in ka option har jagah nahi dikhta. Naya user pehli baar app
+   khole to bada welcome banner aata hai: Guest, ya Email se Sign up /
+   Login. Guest chune to login sirf Profile tab mein dikhta hai.
+   Ek hi email — admin wala bhi — teen ya zyada phone par ek saath
+   login reh sakta hai; koi single-session logic nahi hai, aur login
+   LOCAL persistence se yaad rehta hai. */
+var bootAt=Date.now(), authKnown=false, welcomeChoice=null, signingIn=false;
 try{welcomeChoice=localStorage.getItem("ha_welcome_choice");}catch(e){}
 function saveWelcomeChoice(v){
   welcomeChoice=v;
@@ -2070,261 +2148,242 @@ function maybeShowWelcome(){
 function chooseGuest(){
   saveWelcomeChoice("guest");
   $("welcomeModal").classList.remove("on");
-  toast("Guest account se dekh rahe ho 👤 Sign in Profile tab mein milega");
+  toast("Guest account se dekh rahe ho 👤 Login Profile tab mein milega");
 }
 $("welcomeGuest").addEventListener("click",chooseGuest);
-$("welcomeSignup").addEventListener("click",function(){
-  $("welcomeModal").classList.remove("on");
-  signIn(); /* login safal hote hi choice "signup" save ho jati hai */
-});
 function refreshAuthUI(){
-  var wasAdmin=isAdmin;
   checkAdmin(user&&user.email).then(function(ok){
     if(isAdmin!==ok){isAdmin=ok;refreshAuthUI();}
   });
   $("profileName").textContent=user?(user.displayName||"Anime Fan"):"Guest User";
-  $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Google se sign in karke watchlist aur progress save karo";
-  $("profileAvatar").innerHTML=user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc(user?(user.displayName||"A").charAt(0):"?");
-  $("profileAuthBtn").innerHTML=user?"Sign Out":'<span class="g-badge"></span> Sign in with Google';
+  $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Email se login karke watchlist aur progress save karo";
+  $("profileAvatar").innerHTML=user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
+  $("profileAuthBtn").textContent="Sign Out";
+  $("profileAuthBtn").classList.toggle("hidden",!user);
+  $("profileAuthPanel").classList.toggle("hidden",!!user);
   $("adminEntry").classList.toggle("hidden",!isAdmin);
   renderAdminGate();
   if(isAdmin){renderAdminList();if(!reportsLoaded)loadReports();}
 }
-/* Login ka tareeka aisa hai ki "window block ho gayi" par baat atke
-   hi nahi:
-   1) Aam mobile/desktop browser mein pehle popup (click ke turant
-      baad khulta hai, isliye block nahi hota).
-   2) Popup block/band/unsupported ho, ya app webview/APK ke andar
-      chal rahi ho (wahan popup khulta hi nahi), to apne aap isi
-      screen mein Google login (redirect) khul jata hai — alag
-      window par depend hi nahi.
-   3) Redirect se wapas aane par getRedirectResult se login poora
-      hota hai. Purani atki hui redirect jaankari pehle saaf kar
-      dete hain aur persistence pehle set karte hain, taaki
-      "missing initial state" wali gadbad kam se kam ho. Phir bhi
-      ho jaye to Hindi mein wajah + Chrome mein kholne ka button
-      milta hai — dead-end kabhi nahi.
-   4) File (file://) se Google login hota hi nahi, wahan saaf Hindi
-      mein bata kar link se Chrome mein kholne ko kehte hain.
-   Ek hi Gmail — admin wala bhi — teen ya zyada phone par ek saath
-   login reh sakta hai; koi single-session logic nahi hai. */
-var signingIn=false, redirectStarted=false;
-function isFileContext(){return location.protocol==="file:";}
 function isWebViewContext(){
   var ua=navigator.userAgent||"";
   return /; wv\)/.test(ua)||/FBAN|FBAV|Instagram|MicroMessenger/.test(ua)||
     !!window.ReactNativeWebView||!!window.AndroidInterface;
 }
-function isHttpContext(){return /^https?:$/.test(location.protocol);}
-function loginProvider(){
-  var provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
-  return provider;
+/* Google popup sirf https website par (aur localhost par test ke
+   liye) chal sakta hai. File/webview/APK mein button dikhate hi
+   nahi, taaki user atke hi na — wahan Email login hi raasta hai. */
+function canUseGooglePopup(){
+  var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname||"");
+  return (location.protocol==="https:"||local)&&!isWebViewContext();
 }
-/* Purani atki redirect jaankari saaf karo (login wali jaankari nahi
-   chhedte — sirf pendingRedirect wale keys hat-te hain) */
-function clearStaleRedirectState(){
+function setAuthMsg(prefix,msg,ok){
+  var el=$(prefix+"AuthMsg");
+  if(!el)return;
+  el.textContent=msg||"";
+  el.classList.toggle("on",!!msg);
+  el.classList.toggle("ok",!!ok);
+}
+function authErrorText(err,action){
+  var code=(err&&err.code)||"";
+  if(code==="auth/invalid-email"||code==="auth/missing-email")
+    return "Email sahi nahi lag raha 📧 Apna poora Gmail sahi se likho, jaise apna@gmail.com";
+  if(code==="auth/missing-password")
+    return "Password likho 🔑 Password khaali nahi reh sakta.";
+  if(code==="auth/user-not-found")
+    return "Is email ka account nahi mila 😅 Pehli baar ho to \u201CNaya Account Banao\u201D dabao.";
+  if(code==="auth/wrong-password"||code==="auth/invalid-credential"||code==="auth/invalid-login-credentials")
+    return "Email ya password galat hai ❌ Dobara check karke Login Karo. Pehli baar ho to \u201CNaya Account Banao\u201D dabao, aur password bhool gaye ho to \u201CPassword bhool gaye?\u201D dabao.";
+  if(code==="auth/email-already-in-use")
+    return "Is email ka account pehle se bana hai (Google se bana ho sakta hai) ✅ Login Karo dabao. Password set nahi hai ya yaad nahi hai to \u201CPassword bhool gaye?\u201D dabao — email par link aayega, wahan naya password set karke phir Login Karo.";
+  if(code==="auth/weak-password")
+    return "Password bahut chhota hai 🔑 Kam se kam 6 akshar ka password rakho.";
+  if(code==="auth/operation-not-allowed")
+    return "Email/Password login abhi Firebase mein ON nahi hai ⚠ Admin: Firebase Console mein Authentication > Sign-in method kholo, wahan Email/Password ko Enable karo. Phir yahin dobara try karo, login ho jayega.";
+  if(code==="auth/network-request-failed")
+    return "Internet nahi mil raha 📶 Wi-Fi ya mobile data on karke dobara try karo.";
+  if(code==="auth/too-many-requests")
+    return "Bahut baar galat try ho gaya ⏳ Thodi der ruk kar phir try karo, ya \u201CPassword bhool gaye?\u201D se naya password set kar lo.";
+  if(code==="auth/user-disabled")
+    return "Ye account band kiya gaya hai ⚠ Doosre email se try karo.";
+  if(code==="auth/unauthorized-domain")
+    return "Is domain se login Firebase ne rok diya hai ⚠ Email + Password se login karo, wo chalega. (Admin: Firebase Console > Authentication > Settings > Authorized domains mein ye domain add karo.)";
+  return "Login nahi ho paya 😅 Internet check karke dobara try karo."+(code?" ("+code+")":"");
+}
+function setAuthBusy(prefix,busy,btn,busyLabel){
+  var ids=[prefix+"LoginBtn",prefix+"Signup",prefix+"SignupBtn",prefix+"ResetBtn",prefix+"GoogleBtn"];
+  ids.forEach(function(id){
+    var el=$(id); if(el)el.disabled=busy;
+  });
+  if(prefix==="welcome")$("welcomeGuest").disabled=busy;
+  if(btn){
+    if(busy){btn.dataset.label=btn.innerHTML;btn.textContent=busyLabel||"Ruko, ho raha hai…";}
+    else if(btn.dataset.label){btn.innerHTML=btn.dataset.label;delete btn.dataset.label;}
+  }
+}
+/* Login yaad rahe (LOCAL). Jahan storage band ho wahan session-only
+   par gir jao taaki login phir bhi ho jaye. Zyada wait bhi nahi. */
+function ensurePersistence(){
+  if(!auth)return Promise.resolve();
+  var attempt;
   try{
-    [window.localStorage,window.sessionStorage].forEach(function(store){
-      if(!store)return;
-      var keys=[];
-      for(var i=0;i<store.length;i++){
-        var k=store.key(i);
-        if(k&&/pendingRedirect/i.test(k))keys.push(k);
-      }
-      keys.forEach(function(k){store.removeItem(k);});
-    });
-  }catch(e){/* storage band ho to bhi aage badho */}
+    attempt=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+      .catch(function(){return auth.setPersistence(firebase.auth.Auth.Persistence.NONE);})
+      .catch(function(){});
+  }catch(e){return Promise.resolve();}
+  return Promise.race([attempt,new Promise(function(r){setTimeout(r,2500);})]);
 }
-function setRedirectFlag(on){
-  try{
-    if(on)localStorage.setItem("ha_login_redirect",String(Date.now()));
-    else localStorage.removeItem("ha_login_redirect");
-  }catch(e){}
-}
-function redirectFlag(){
-  try{return !!localStorage.getItem("ha_login_redirect");}catch(e){return false;}
-}
-function showLoginHelp(title,msg){
-  $("loginHelpTitle").textContent=title;
-  $("loginHelpMsg").textContent=msg;
-  toast(title);
-  openModal("loginModal");
-}
-function handleSignedIn(u){
+function handleSignedIn(u,action){
+  saveWelcomeChoice("signup");
+  $("welcomeModal").classList.remove("on");
+  ["profilePasswordInput","welcomePasswordInput"].forEach(function(id){
+    var el=$(id); if(el)el.value="";
+  });
+  setAuthMsg("profile",""); setAuthMsg("welcome","");
   return checkAdmin(u&&u.email).then(function(ok){
     if(ok){
       isAdmin=true;refreshAuthUI();
       toast("Admin login ho gaya 👑 Welcome, Admin!");
       showView("admin");pushNav({view:"admin"});renderAdminList();loadReports();
+    }else if(action==="signup"){
+      toast("Account ban gaya 🎉 Welcome to HAPPY ANIME!");
     }else{
       toast("Welcome to HAPPY ANIME! 🎉");
     }
   });
 }
-/* Isi screen mein login (redirect) — popup ki zaroorat hi nahi */
-function startRedirectLogin(){
-  if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
-  if(isFileContext()){
-    showLoginHelp("File se login nahi hota 🔐",
-      "Google login file (file://) se nahi chalta — ye Google ka niyam hai. HAPPY ANIME ko uske online link se Chrome browser mein kholo, wahan Sign in with Google dabao, login turant ho jayega. APK ke andar login atke to bhi ek baar Chrome mein link kholkar login kar lo.");
+/* Email + Password: login / naya account / password reset.
+   Teeno yahin hote hain, bina popup aur bina redirect ke. */
+function emailAuth(prefix,action,btn){
+  if(signingIn)return;
+  var email=($(prefix+"EmailInput").value||"").trim();
+  var pass=$(prefix+"PasswordInput").value||"";
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    setAuthMsg(prefix,"Email sahi se likho 📧 Jaise apna@gmail.com");
+    $(prefix+"EmailInput").focus(); return;
+  }
+  if(action!=="reset"&&!pass){
+    setAuthMsg(prefix,"Password likho 🔑 Password khaali nahi reh sakta.");
+    $(prefix+"PasswordInput").focus(); return;
+  }
+  if(action==="signup"&&pass.length<6){
+    setAuthMsg(prefix,"Password kam se kam 6 akshar ka rakho 🔑");
+    $(prefix+"PasswordInput").focus(); return;
+  }
+  if(!fbReady||!auth){
+    setAuthMsg(prefix,"Login abhi available nahi hai 📶 Internet check karke dobara try karo.");
+    toast("Login abhi available nahi hai — internet check karo");
     return;
   }
-  redirectStarted=true;
   signingIn=true;
-  $("profileAuthBtn").disabled=true;
-  if($("loginModal").classList.contains("on"))closeModalEl($("loginModal"));
-  clearStaleRedirectState();
-  setRedirectFlag(true);
-  toast("Google login ke liye isi screen mein le ja rahe hain…");
-  var persist;
-  try{persist=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}
-  catch(e){persist=null;}
-  Promise.resolve(persist).catch(function(){}).then(function(){
-    return auth.signInWithRedirect(loginProvider());
+  setAuthMsg(prefix,"");
+  setAuthBusy(prefix,true,btn,action==="reset"?"Link bhej rahe hain…":action==="signup"?"Account ban raha hai…":"Login ho raha hai…");
+  ensurePersistence().then(function(){
+    if(action==="signup")return auth.createUserWithEmailAndPassword(email,pass);
+    if(action==="reset")return auth.sendPasswordResetEmail(email);
+    return auth.signInWithEmailAndPassword(email,pass);
+  }).then(function(result){
+    if(action==="reset"){
+      setAuthMsg(prefix,"Agar is email ka account hai to password set/reset karne ka link bhej diya hai 📧 Apna email kholo (Spam folder bhi check karo), link se naya password set karo, phir yahin wapas aakar Login Karo.",true);
+      toast("Password wala link email par bhej diya 📧");
+      return null;
+    }
+    return handleSignedIn(result&&result.user,action);
   }).catch(function(err){
-    redirectStarted=false;signingIn=false;
-    $("profileAuthBtn").disabled=false;
-    setRedirectFlag(false);
-    loginErrorHelp(err,false);
+    setAuthMsg(prefix,authErrorText(err,action));
+    toast(action==="reset"?"Link nahi gaya — wajah neeche padho ⚠":"Login nahi hua — wajah neeche padho ⚠");
+  }).then(function(){
+    signingIn=false;
+    setAuthBusy(prefix,false,btn);
   });
 }
-function loginErrorHelp(err,allowAutoRedirect){
-  var code=(err&&err.code)||"";
-  var msg=(err&&err.message)||"";
-  var popupGadbad=code==="auth/popup-blocked"||
-    code==="auth/operation-not-supported-in-this-environment"||
-    code==="auth/web-storage-unsupported";
-  if(popupGadbad&&allowAutoRedirect&&isHttpContext()){
-    /* Window block hui to wahin atko mat — isi screen mein login kholo */
-    toast("Login wali window block ho gayi — isi screen mein Google login khol rahe hain…");
-    startRedirectLogin();
-    return;
-  }
-  if(/missing initial state/i.test(msg)||code==="auth/missing-or-invalid-nonce"){
-    clearStaleRedirectState();
-    showLoginHelp("Browser ne login ki jaankari rok di ⚠",
-      "Google se wapas aate time browser ne login ki jaankari rok di (cookies/storage band ya partitioned hai). Neeche Chrome Mein Kholkar Login Karo dabao — Chrome mein login sabse aaram se hota hai. Ya browser settings mein is site ke liye Cookies Allow karke Dobara Login Karo dabao.");
-  }else if(code==="auth/popup-blocked"||code==="auth/operation-not-supported-in-this-environment"||code==="auth/web-storage-unsupported"){
-    showLoginHelp("Login wali window block ho gayi 🚫",
-      isFileContext()
-        ? "File se Google login nahi chalta. HAPPY ANIME ko uske online link se Chrome browser mein kholo aur wahan Sign in with Google dabao."
-        : "Is app/browser ne Google login ki chhoti window rok di hai. Neeche Isi Screen Mein Login Karo dabao — bina window ke, yahin login ho jayega. Ya Chrome Mein Kholkar Login Karo dabakar Chrome se login kar lo.");
-  }else if(code==="auth/popup-closed-by-user"||code==="auth/cancelled-popup-request"){
-    showLoginHelp("Login wali window band ho gayi",
-      "Google login ki window account chune bina band ho gayi. Dobara Login Karo dabao aur apna Gmail account chun kar Allow/Continue dabao — ya Isi Screen Mein Login Karo dabao, wahan window band hone ki dikkat hi nahi hai.");
-  }else if(code==="auth/unauthorized-domain"){
-    var host=location.hostname||"";
-    showLoginHelp("Ye domain Firebase mein allowed nahi hai ⚠",
-      host
-        ? "Is domain ("+host+") se login Firebase ne rok diya hai. Firebase Console mein Authentication > Settings > Authorized domains kholo, wahan ye domain add karo, phir Dobara Login Karo dabao."
-        : "File se khuli hui app se Google login nahi hota. HAPPY ANIME ko Chrome browser mein uske link se kholo, ya Firebase Console mein Authentication > Settings > Authorized domains mein app ka domain add karo, phir dobara try karo.");
-  }else if(code==="auth/network-request-failed"){
-    showLoginHelp("Internet nahi mil raha 📶",
-      "Login ke liye internet chahiye, abhi network nahi mil raha. Wi-Fi ya mobile data on karke Dobara Login Karo dabao.");
-  }else if(code==="auth/too-many-requests"){
-    showLoginHelp("Bahut baar try ho gaya ⏳",
-      "Thodi der ruk kar phir Dobara Login Karo dabao. Baar-baar jaldi-jaldi try karne par Google kuch der ke liye login rok deta hai.");
-  }else if(code==="auth/user-disabled"){
-    showLoginHelp("Ye account band hai ⚠",
-      "Is Google account se login band kiya gaya hai. Doosre Gmail account se Dobara Login Karo dabakar try karo.");
-  }else if(code==="auth/operation-not-allowed"){
-    showLoginHelp("Google login abhi on nahi hai ⚠",
-      "Firebase mein Google sign-in band hai. Firebase Console mein Authentication > Sign-in method mein Google ko Enable karo, phir Dobara Login Karo dabao.");
-  }else{
-    showLoginHelp("Login nahi ho paya 😅",
-      "Kuch gadbad ho gayi"+(code?" ("+code+")":"")+". Internet check karke Dobara Login Karo dabao, ya Isi Screen Mein Login Karo / Chrome Mein Kholkar Login Karo try karo.");
-  }
-}
-function signIn(forcePopup){
+/* Google sirf extra option hai. Popup block/band ho jaye to wahin
+   Hindi mein bata kar Email login ki taraf bhej dete hain.
+   Redirect kabhi nahi — error page par jaana hi band hai. */
+function googleSignIn(prefix,btn){
   if(signingIn)return;
-  if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
-  if(isFileContext()&&!forcePopup){
-    showLoginHelp("File / app ke andar se login nahi khul raha 🔐",
-      "Google login file (file://) se nahi chalta — ye Google ka niyam hai, app ki galti nahi. HAPPY ANIME ko uske online link se Chrome browser mein kholo, wahan Profile mein Sign in with Google dabao, login turant ho jayega. Phir bhi yahin try karna hai to Dobara Login Karo dabao.");
+  if(!fbReady||!auth){
+    setAuthMsg(prefix,"Login abhi available nahi hai 📶 Internet check karo, ya Email + Password se login karo.");
+    toast("Login abhi available nahi hai — internet check karo");
     return;
   }
-  /* Webview/APK ke andar popup khulta hi nahi — seedha isi screen
-     wala login chalao, block wali dikkat aayegi hi nahi */
-  if(isWebViewContext()&&!forcePopup&&isHttpContext()){
-    startRedirectLogin();
+  if(!canUseGooglePopup()){
+    setAuthMsg(prefix,"Google login is jagah nahi chalega 🚫 Koi baat nahi — upar Email + Password se login karo, wo har jagah chalega.");
+    toast("Google login yahan nahi chalega — Email se login karo 🔐");
     return;
   }
   signingIn=true;
-  redirectStarted=false;
-  $("profileAuthBtn").disabled=true;
-  /* Popup click ke turant baad, bina kisi wait ke khulta hai taaki
-     browser use block na kare. Block ho jaye to apne aap isi
-     screen wala login (redirect) chal jata hai. */
-  auth.signInWithPopup(loginProvider())
-    .then(function(result){return handleSignedIn(result&&result.user);})
-    .catch(function(err){loginErrorHelp(err,true);})
-    .then(function(){
-      if(!redirectStarted){
-        signingIn=false;
-        $("profileAuthBtn").disabled=false;
+  setAuthMsg(prefix,"");
+  setAuthBusy(prefix,true,btn,"Google login khul raha hai…");
+  var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  /* Popup click ke turant baad khulta hai taaki browser block na kare */
+  auth.signInWithPopup(provider)
+    .then(function(result){return handleSignedIn(result&&result.user,"login");})
+    .catch(function(err){
+      var code=(err&&err.code)||"";
+      if(code==="auth/popup-blocked"||code==="auth/popup-closed-by-user"||
+         code==="auth/cancelled-popup-request"||
+         code==="auth/operation-not-supported-in-this-environment"||
+         code==="auth/web-storage-unsupported"){
+        setAuthMsg(prefix,"Google wali window block/band ho gayi 🚫 Koi baat nahi — upar Email + Password se login karo, wo bina window ke yahin ho jayega.");
+        toast("Google window block ho gayi — Email se login karo 🔐");
+      }else if(code==="auth/operation-not-allowed"){
+        setAuthMsg(prefix,"Google login Firebase mein ON nahi hai ⚠ Upar Email + Password se login karo, wo chalega.");
+        toast("Google login ON nahi hai — Email se login karo 🔐");
+      }else{
+        setAuthMsg(prefix,authErrorText(err,"login"));
+        toast("Google login nahi hua — Email se login karo 🔐");
       }
+    })
+    .then(function(){
+      signingIn=false;
+      setAuthBusy(prefix,false,btn);
     });
 }
-/* Redirect login se wapas aane par yahin login poora hota hai */
-function handleRedirectResult(){
-  if(!auth||!auth.getRedirectResult)return;
-  var hadFlag=redirectFlag();
-  auth.getRedirectResult().then(function(result){
-    setRedirectFlag(false);
-    if(result&&result.user){
-      handleSignedIn(result.user);
-    }else if(hadFlag&&!auth.currentUser){
-      setTimeout(function(){
-        if(!user)showLoginHelp("Login poora nahi hua 😅",
-          "Google se wapas aane par login save nahi ho paya. Dobara Login Karo dabao, ya Chrome Mein Kholkar Login Karo — Chrome mein login sabse aaram se hota hai.");
-      },700);
-    }
-  }).catch(function(err){
-    setRedirectFlag(false);
-    clearStaleRedirectState();
-    if(hadFlag)loginErrorHelp(err,false);
+function setupAuthForm(prefix,loginId,signupId){
+  $(prefix+"AuthForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    emailAuth(prefix,"login",$(loginId));
   });
+  $(loginId).addEventListener("click",function(e){
+    /* Form submit wala button hai — submit handler hi login karega */
+    if($(loginId).type!=="submit")emailAuth(prefix,"login",$(loginId));
+  });
+  $(signupId).addEventListener("click",function(){
+    emailAuth(prefix,"signup",$(signupId));
+  });
+  $(prefix+"ResetBtn").addEventListener("click",function(){
+    emailAuth(prefix,"reset",$(prefix+"ResetBtn"));
+  });
+  $(prefix+"GoogleBtn").addEventListener("click",function(){
+    googleSignIn(prefix,$(prefix+"GoogleBtn"));
+  });
+  $(prefix+"PassToggle").addEventListener("click",function(){
+    var input=$(prefix+"PasswordInput");
+    var show=input.type==="password";
+    input.type=show?"text":"password";
+    $(prefix+"PassToggle").textContent=show?"Chhupao":"Dikhao";
+    input.focus();
+  });
+  /* Google button sirf wahan dikhao jahan popup chal sakta hai */
+  var googleOk=canUseGooglePopup();
+  $(prefix+"GoogleBtn").classList.toggle("hidden",!googleOk);
+  $(prefix+"GoogleDivider").classList.toggle("hidden",!googleOk);
 }
-$("loginRetryBtn").addEventListener("click",function(){
-  closeModalEl($("loginModal"));
-  signIn(true);
-});
-$("loginRedirectBtn").addEventListener("click",function(){
-  closeModalEl($("loginModal"));
-  startRedirectLogin();
-});
-$("loginChromeBtn").addEventListener("click",function(){
-  if(!isHttpContext()){
-    toast("App ka online link Chrome mein kholo, wahan login ho jayega 🔐");
-    return;
-  }
-  var url=location.protocol+"//"+location.host+location.pathname+location.search;
-  if(/Android/i.test(navigator.userAgent||"")&&isWebViewContext()){
-    /* Webview ke andar se seedha Chrome app kholo */
-    try{
-      location.assign("intent://"+location.host+location.pathname+location.search+
-        "#Intent;scheme="+location.protocol.replace(":","")+";package=com.android.chrome;end");
-      setTimeout(function(){
-        toast("Chrome na khule to app ka link copy karke Chrome mein kholo 🔐");
-      },1600);
-      return;
-    }catch(e){/* neeche wala tareeka try karo */}
-  }
-  var w=null;
-  try{w=window.open(url,"_blank");}catch(e){w=null;}
-  if(!w)toast("Chrome na khule to app ka link copy karke Chrome mein kholo 🔐");
-});
+setupAuthForm("profile","profileLoginBtn","profileSignupBtn");
+setupAuthForm("welcome","welcomeLoginBtn","welcomeSignup");
 $("profileAuthBtn").addEventListener("click",function(){
-  if(user&&auth){auth.signOut().then(function(){toast("Sign out ho gaya");}).catch(function(){toast("Sign out nahi hua, dobara try karo");});}
-  else if(user){toast("Login abhi available nahi hai — internet check karo");}
-  else signIn();
+  if(user&&auth){
+    auth.signOut().then(function(){toast("Sign out ho gaya");})
+      .catch(function(){toast("Sign out nahi hua, dobara try karo");});
+  }
 });
 
 /* ================= Admin ================= */
 function errMsg(err){
   var m=(err&&err.message)||String(err||"");
-  if(/PERMISSION_DENIED|permission/i.test(m))return "Firebase rules ne mana kar diya — rules mein sirf admin ko write allow hai, apna admin Google account check karo";
+  if(/PERMISSION_DENIED|permission/i.test(m))return "Firebase rules ne mana kar diya — rules mein sirf admin ko write allow hai, apna admin email check karo";
   return m||"kuch gadbad ho gayi";
 }
 function adminWrite(promise,okMsg){
@@ -2363,7 +2422,7 @@ window.addEventListener("beforeunload",function(e){
 });
 function renderAdminGate(){
   $("adminGate").innerHTML=isAdmin?"":emptyBox("Admin Panel band hai 🔒",
-    user?"Ye panel sirf admin ke Google account se khulta hai.":"Admin panel ke liye admin wale Google account se sign in karo.");
+    user?"Ye panel sirf admin ke email se khulta hai.":"Admin panel ke liye Profile tab mein admin wale email se login karo.");
   $("adminBody").classList.toggle("hidden",!isAdmin);
 }
 function buildGenreChecks(){
@@ -3377,7 +3436,7 @@ function initFirebase(){
     if(typeof firebase==="undefined")throw new Error("Firebase load nahi hua");
     firebase.initializeApp(firebaseConfig);
     auth=firebase.auth(); db=firebase.database(); fbReady=true;
-    /* Login yaad rahe (browserLocalPersistence). Ek hi Gmail — admin
+    /* Login yaad rahe (browserLocalPersistence). Ek hi email — admin
        wala bhi — teen ya zyada phone par ek saath login reh sakta hai:
        app mein koi single-session wala logic nahi hai, ek phone par
        login karne se doosra phone kabhi logout nahi hota. Jahan
@@ -3391,9 +3450,6 @@ function initFirebase(){
         })
         .catch(function(){/* storage bilkul na mile to bhi login chalega */});
     }catch(e){/* purane browser mein bhi app rukni nahi chahiye */}
-    /* Isi-screen (redirect) login se wapas aaye hon to login yahin
-       poora karo — popup block wali dikkat ka ilaaj yahi hai */
-    handleRedirectResult();
   }catch(e){
     fbReady=false;
     authKnown=true; maybeShowWelcome();
