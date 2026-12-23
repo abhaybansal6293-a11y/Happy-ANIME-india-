@@ -183,22 +183,25 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
 .menu-item .arr{margin-left:auto;color:var(--muted)}
 /* ---------- Player ---------- */
 /* Player do mode mein hai:
-   1) Watch mode (default): YouTube/Crunchyroll jaisi chhoti 16:9 screen
-      upar, neeche sirf agla episode. Page scroll hota hai.
+   1) Watch mode (default): Crunchyroll jaisi screen — video poori
+      chaudaai mein kinare se kinare tak (koi side margin/padding
+      nahi), 16:9, neeche sirf agla episode. Page scroll hota hai.
    2) Full screen mode (.fs): immersive — status/nav bar chhupe, video
-      kinare se kinare tak (object-fit:cover, kaali patti nahi), landscape. */
+      poori screen par kinare se kinare tak bhari hui (object-fit:cover,
+      kaali patti nahi), landscape. Sirf tab contain hota hai jab cover
+      se video ka bahut zyada hissa kat jata (fitVideo JS). */
 #player{position:fixed;inset:0;z-index:120;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
   background:radial-gradient(800px 460px at 110% -10%,rgba(255,46,136,.25),transparent 60%),
   radial-gradient(700px 460px at -20% 30%,rgba(0,229,255,.16),transparent 60%),var(--bg)}
 #player.on{display:block}
 #player.fs{overflow:hidden;background:#000}
-.player-stage{position:sticky;top:0;z-index:10;width:min(100%,1100px);margin:0 auto;aspect-ratio:16/9;
+.player-stage{position:sticky;top:0;z-index:10;width:100%;margin:0;aspect-ratio:16/9;
   background:#000;overflow:hidden;touch-action:none}
 #player.fs .player-stage{position:fixed;inset:0;width:100dvw;height:100dvh;max-width:none;margin:0;aspect-ratio:auto}
 #player:fullscreen{overflow:hidden;background:#000}
 #player:fullscreen .player-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
-.player-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-#player.fs .player-stage video{object-fit:cover}
+.player-stage video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.player-stage.fit-contain video{object-fit:contain}
 #watchBelow{max-width:1100px;margin:0 auto;padding:18px 16px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #player.fs #watchBelow,#player:fullscreen #watchBelow{display:none}
 .watch-in h2{margin:0 0 4px;font-size:clamp(22px,5vw,32px);line-height:1.15}
@@ -251,27 +254,31 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
 #nextOverlay h4{margin:0 0 4px}#nextOverlay p{margin:0 0 12px;color:var(--muted);font-size:13px}
 #player.locked .p-top,#player.locked .p-center,#player.locked .p-bottom{opacity:0;pointer-events:none}
 #player.hide-ui .p-top,#player.hide-ui .p-center,#player.hide-ui .p-bottom{opacity:0;pointer-events:none}
-#unlockBtn{position:absolute;left:16px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none}
-#player.locked #unlockBtn{display:inline-flex}
-/* gear sheet */
-/* Gear sheet stage ke andar hi rehti hai; options zyada hon to sheet ke
-   andar scroll hota hai aur Quality/Bhasha/Speed tabs upar chipke
-   (sticky) rehte hain — kabhi gayab nahi hote. */
-#gearSheet{position:absolute;right:10px;bottom:64px;z-index:9;width:min(340px,calc(100% - 20px));
-  max-height:calc(100% - 76px);overflow-y:auto;background:rgba(15,15,42,.97);
-  border:1px solid var(--line);border-radius:20px;padding:10px 14px 14px;display:none;box-shadow:0 22px 50px rgba(0,0,0,.6)}
-#player.fs #gearSheet{bottom:88px;max-height:calc(100% - 104px)}
-#gearSheet.on{display:block}
-.gear-tabs{display:flex;gap:6px;background:#23234d;border-radius:13px;padding:5px;margin-bottom:12px;
-  position:sticky;top:0;z-index:2}
-.gear-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font-weight:700;font-size:13px;color:var(--muted);min-height:42px}
+/* Lock mein unlock ka option hamesha nahi dikhta — screen par tap
+   karne par thodi der ke liye aata hai, phir apne aap chhup jata hai */
+#unlockBtn{position:absolute;left:16px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;
+  display:inline-flex;background:rgba(10,10,30,.78);color:#fff;border:1px solid rgba(255,255,255,.45);
+  padding:12px 20px;font-size:14.5px;font-weight:700;backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+#player.locked.show-unlock #unlockBtn{opacity:1;visibility:visible;pointer-events:auto}
+/* gear sheet — chhota sa compact dabba, neeche-daayein controls ke
+   upar chipka hua; video peeche dikhti rehti hai. Options zyada hon
+   to sirf options wali list sheet ke andar scroll hoti hai aur
+   Quality/Bhasha/Speed teeno tabs hamesha upar dikhte rehte hain. */
+#gearSheet{position:absolute;right:8px;bottom:56px;z-index:9;width:min(248px,calc(100% - 16px));
+  max-height:min(172px,calc(100% - 64px));background:rgba(15,15,42,.97);
+  border:1px solid var(--line);border-radius:16px;padding:8px;display:none;box-shadow:0 18px 42px rgba(0,0,0,.6)}
+#player.fs #gearSheet{bottom:82px;max-height:min(236px,calc(100% - 94px))}
+#gearSheet.on{display:flex;flex-direction:column}
+.gear-tabs{display:flex;gap:4px;background:#23234d;border-radius:11px;padding:3px;margin-bottom:6px;flex:none}
+.gear-tabs button{flex:1;border:0;background:none;border-radius:8px;padding:6px 2px;font-weight:700;font-size:12px;color:var(--muted);min-height:32px}
 .gear-tabs button.on{background:var(--grad);color:#2a0a12}
-.gear-pane{display:none}.gear-pane.on{display:block}
-.opt-row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:12px;padding:12px 13px;text-align:left;font-weight:600;min-height:48px}
+.gear-pane{display:none}.gear-pane.on{display:block;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.opt-row{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:10px;padding:7px 9px;text-align:left;font-weight:600;font-size:13.5px;min-height:36px}
 .opt-row:hover{background:rgba(255,255,255,.07)}
 .opt-row .tick{margin-left:auto;color:var(--green);font-weight:800;visibility:hidden}
 .opt-row.sel{background:rgba(255,138,0,.16)} .opt-row.sel .tick{visibility:visible}
-.opt-row small{color:var(--muted);font-weight:400}
+.opt-row small{color:var(--muted);font-weight:400;font-size:11.5px}
 /* ---------- Modal / toast ---------- */
 .modal{position:fixed;inset:0;z-index:150;background:rgba(3,3,14,.72);display:none;align-items:flex-end;justify-content:center;padding:14px}
 .modal.on{display:flex}
@@ -901,6 +908,8 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
     <p class="sub" id="loginHelpMsg" style="line-height:1.65"></p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
       <button class="btn btn-fire" type="button" id="loginRetryBtn"><span class="g-badge"></span> Dobara Login Karo</button>
+      <button class="btn btn-ghost" type="button" id="loginRedirectBtn">Isi Screen Mein Login Karo</button>
+      <button class="btn btn-ghost" type="button" id="loginChromeBtn">Chrome Mein Kholkar Login Karo</button>
       <button class="btn btn-ghost" type="button" data-close-modal>Band Karo</button>
     </div>
   </div>
@@ -1546,6 +1555,22 @@ function openDownload(titleId,epId){
 var video=$("video"), stage=$("playerStage");
 var playState={title:null,epId:null,lang:null,quality:"Auto",actualQuality:null,speed:1,brightness:1};
 var nextTimer=null, hideTimer=null, lastSave=0;
+/* Video jitni badi ho sakti hai utni badi: aam taur par cover se
+   poori screen bharti hai (kaali patti nahi, Crunchyroll/Manga99
+   jaisi). Sirf jab cover se video ka 30% se zyada hissa kat jata
+   (jaise seedhi/portrait video), tab contain kar dete hain taaki
+   poori video dikhe. */
+function fitVideo(){
+  try{
+    var vw=video.videoWidth, vh=video.videoHeight;
+    if(!vw||!vh){stage.classList.remove("fit-contain");return;}
+    var sw=stage.clientWidth, sh=stage.clientHeight;
+    if(!sw||!sh)return;
+    var va=vw/vh, sa=sw/sh;
+    var crop=1-Math.min(va,sa)/Math.max(va,sa);
+    stage.classList.toggle("fit-contain",crop>0.30);
+  }catch(e){/* fit na ho to cover hi chalega */}
+}
 
 function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   return (h?h+":":"")+(h&&m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
@@ -1609,7 +1634,7 @@ function enterFs(){
   var el=$("player");
   watchScrollTop=el.scrollTop||0;
   el.classList.add("fs");
-  syncForceLandscape(); pokeUI();
+  syncForceLandscape(); pokeUI(); setTimeout(fitVideo,80);
   var req=null;
   try{
     if(el.requestFullscreen){
@@ -1669,10 +1694,10 @@ function exitFs(){
   }catch(e){fsExiting=false;}
   /* Chhoti watch screen wapas, wahi scroll jagah par */
   if(window.requestAnimationFrame)requestAnimationFrame(function(){el.scrollTop=watchScrollTop||0;});
-  pokeUI();
+  pokeUI(); setTimeout(fitVideo,80);
 }
-window.addEventListener("resize",scheduleFsSync);
-window.addEventListener("orientationchange",scheduleFsSync);
+window.addEventListener("resize",function(){scheduleFsSync();fitVideo();});
+window.addEventListener("orientationchange",function(){scheduleFsSync();setTimeout(fitVideo,150);});
 document.addEventListener("fullscreenchange",function(){
   if(fsExiting){scheduleFsSync();return;}
   /* User ne system back/gesture se native fullscreen band kiya to
@@ -1709,7 +1734,8 @@ function startPlayback(titleId,epId){
      Pehle se full screen mein agla episode chalaya to full screen
      waisa hi rehta hai. */
   if(!alreadyOpen)$("player").classList.remove("fs","force-landscape");
-  $("player").classList.remove("locked","hide-ui");
+  $("player").classList.remove("locked","hide-ui","show-unlock");
+  clearTimeout(unlockTimer);
   $("gearSheet").classList.remove("on");
   hideNext();
   if(!alreadyOpen)pushNav({view:"player"});
@@ -1771,7 +1797,8 @@ function closePlayer(fromPop){
   }
   saveProgress(true);
   video.pause(); video.removeAttribute("src"); video.load();
-  $("player").classList.remove("on","locked","force-landscape","fs");
+  $("player").classList.remove("on","locked","force-landscape","fs","show-unlock");
+  clearTimeout(unlockTimer);
   nativeFs=false; fsExiting=false; fsGen++;
   hideNext();
   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
@@ -1793,7 +1820,7 @@ video.addEventListener("timeupdate",function(){
   $("curTime").textContent=fmtTime(video.currentTime);
   if(Date.now()-lastSave>5000){lastSave=Date.now();saveProgress(false);}
 });
-video.addEventListener("loadedmetadata",function(){$("durTime").textContent=fmtTime(video.duration);});
+video.addEventListener("loadedmetadata",function(){$("durTime").textContent=fmtTime(video.duration);fitVideo();});
 $("seekBar").addEventListener("input",function(e){
   if(video.duration)video.currentTime=e.target.value/1000*video.duration;
   pokeUI();
@@ -1923,8 +1950,31 @@ $("fsBtn").addEventListener("click",function(e){
   if(isFs())exitFs();
   else enterFs();
 });
-$("lockBtn").addEventListener("click",function(e){e.stopPropagation();$("player").classList.add("locked");toast("Screen lock ho gayi 🔒");});
-$("unlockBtn").addEventListener("click",function(){$("player").classList.remove("locked");pokeUI();});
+/* Screen lock: lock dabane par saare control chhup jate hain.
+   Unlock ka option hamesha nahi dikhta — screen par tap karne par
+   sirf unlock aata hai, 2.6 second mein apne aap chhup jata hai.
+   Lock mein double-tap seek / play-pause / swipe kuch nahi chalta. */
+var unlockTimer=null;
+function showUnlockBriefly(){
+  $("player").classList.add("show-unlock");
+  clearTimeout(unlockTimer);
+  unlockTimer=setTimeout(function(){$("player").classList.remove("show-unlock");},2600);
+}
+$("lockBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  $("gearSheet").classList.remove("on");
+  $("player").classList.add("locked");
+  $("player").classList.remove("hide-ui");
+  showUnlockBriefly();
+  toast("Screen lock ho gayi 🔒 Unlock ke liye screen par tap karo");
+});
+$("unlockBtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  clearTimeout(unlockTimer);
+  $("player").classList.remove("locked","show-unlock");
+  pokeUI();
+  toast("Screen unlock ho gayi 🔓");
+});
 $("playerDownload").addEventListener("click",function(e){e.stopPropagation();if(!playState.title)return;
   if(isFs()){exitFs();setTimeout(function(){openDownload(playState.title.id,playState.epId);},250);}
   else openDownload(playState.title.id,playState.epId);});
@@ -1939,6 +1989,12 @@ function pokeUI(stay){
   },3200);
 }
 stage.addEventListener("click",function(e){
+  /* Lock mein tap karne par sirf unlock ka option thodi der ke liye
+     aata hai — seek/play kuch nahi hota, double-tap bhi band hai */
+  if($("player").classList.contains("locked")){
+    if(!e.target.closest("#unlockBtn"))showUnlockBriefly();
+    lastTap=0;return;
+  }
   if(e.target.closest("button")||e.target.closest("#gearSheet")||e.target.closest("#nextOverlay")||e.target.closest("input"))return;
   var now=Date.now(),rect=stage.getBoundingClientRect(),x=e.clientX-rect.left;
   if(now-lastTap<320){
@@ -1984,6 +2040,7 @@ stage.addEventListener("touchmove",function(e){
 stage.addEventListener("touchend",function(){touchStart=null;},{passive:true});
 document.addEventListener("keydown",function(e){
   if(!$("player").classList.contains("on"))return;
+  if($("player").classList.contains("locked")&&e.key!=="Escape")return;
   if(e.key===" "){e.preventDefault();togglePlay();}
   if(e.key==="ArrowRight")seekBy(10,"+10s");
   if(e.key==="ArrowLeft")seekBy(-10,"-10s");
@@ -2033,26 +2090,129 @@ function refreshAuthUI(){
   renderAdminGate();
   if(isAdmin){renderAdminList();if(!reportsLoaded)loadReports();}
 }
-/* Login sirf popup se hota hai. Redirect wala tareeka mobile browser/app ke
-   andar sessionStorage band hone par "missing initial state" error dekar
-   user ko firebaseapp.com wale error page par atka deta tha, isliye wo
-   poori tarah hata diya gaya hai — popup fail ho to yahin Hindi mein
-   wajah aur Dobara Login button dikhta hai, page kahin nahi jaata. */
-var signingIn=false;
+/* Login ka tareeka aisa hai ki "window block ho gayi" par baat atke
+   hi nahi:
+   1) Aam mobile/desktop browser mein pehle popup (click ke turant
+      baad khulta hai, isliye block nahi hota).
+   2) Popup block/band/unsupported ho, ya app webview/APK ke andar
+      chal rahi ho (wahan popup khulta hi nahi), to apne aap isi
+      screen mein Google login (redirect) khul jata hai — alag
+      window par depend hi nahi.
+   3) Redirect se wapas aane par getRedirectResult se login poora
+      hota hai. Purani atki hui redirect jaankari pehle saaf kar
+      dete hain aur persistence pehle set karte hain, taaki
+      "missing initial state" wali gadbad kam se kam ho. Phir bhi
+      ho jaye to Hindi mein wajah + Chrome mein kholne ka button
+      milta hai — dead-end kabhi nahi.
+   4) File (file://) se Google login hota hi nahi, wahan saaf Hindi
+      mein bata kar link se Chrome mein kholne ko kehte hain.
+   Ek hi Gmail — admin wala bhi — teen ya zyada phone par ek saath
+   login reh sakta hai; koi single-session logic nahi hai. */
+var signingIn=false, redirectStarted=false;
+function isFileContext(){return location.protocol==="file:";}
+function isWebViewContext(){
+  var ua=navigator.userAgent||"";
+  return /; wv\)/.test(ua)||/FBAN|FBAV|Instagram|MicroMessenger/.test(ua)||
+    !!window.ReactNativeWebView||!!window.AndroidInterface;
+}
+function isHttpContext(){return /^https?:$/.test(location.protocol);}
+function loginProvider(){
+  var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  return provider;
+}
+/* Purani atki redirect jaankari saaf karo (login wali jaankari nahi
+   chhedte — sirf pendingRedirect wale keys hat-te hain) */
+function clearStaleRedirectState(){
+  try{
+    [window.localStorage,window.sessionStorage].forEach(function(store){
+      if(!store)return;
+      var keys=[];
+      for(var i=0;i<store.length;i++){
+        var k=store.key(i);
+        if(k&&/pendingRedirect/i.test(k))keys.push(k);
+      }
+      keys.forEach(function(k){store.removeItem(k);});
+    });
+  }catch(e){/* storage band ho to bhi aage badho */}
+}
+function setRedirectFlag(on){
+  try{
+    if(on)localStorage.setItem("ha_login_redirect",String(Date.now()));
+    else localStorage.removeItem("ha_login_redirect");
+  }catch(e){}
+}
+function redirectFlag(){
+  try{return !!localStorage.getItem("ha_login_redirect");}catch(e){return false;}
+}
 function showLoginHelp(title,msg){
   $("loginHelpTitle").textContent=title;
   $("loginHelpMsg").textContent=msg;
   toast(title);
   openModal("loginModal");
 }
-function loginErrorHelp(err){
+function handleSignedIn(u){
+  return checkAdmin(u&&u.email).then(function(ok){
+    if(ok){
+      isAdmin=true;refreshAuthUI();
+      toast("Admin login ho gaya 👑 Welcome, Admin!");
+      showView("admin");pushNav({view:"admin"});renderAdminList();loadReports();
+    }else{
+      toast("Welcome to HAPPY ANIME! 🎉");
+    }
+  });
+}
+/* Isi screen mein login (redirect) — popup ki zaroorat hi nahi */
+function startRedirectLogin(){
+  if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
+  if(isFileContext()){
+    showLoginHelp("File se login nahi hota 🔐",
+      "Google login file (file://) se nahi chalta — ye Google ka niyam hai. HAPPY ANIME ko uske online link se Chrome browser mein kholo, wahan Sign in with Google dabao, login turant ho jayega. APK ke andar login atke to bhi ek baar Chrome mein link kholkar login kar lo.");
+    return;
+  }
+  redirectStarted=true;
+  signingIn=true;
+  $("profileAuthBtn").disabled=true;
+  if($("loginModal").classList.contains("on"))closeModalEl($("loginModal"));
+  clearStaleRedirectState();
+  setRedirectFlag(true);
+  toast("Google login ke liye isi screen mein le ja rahe hain…");
+  var persist;
+  try{persist=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}
+  catch(e){persist=null;}
+  Promise.resolve(persist).catch(function(){}).then(function(){
+    return auth.signInWithRedirect(loginProvider());
+  }).catch(function(err){
+    redirectStarted=false;signingIn=false;
+    $("profileAuthBtn").disabled=false;
+    setRedirectFlag(false);
+    loginErrorHelp(err,false);
+  });
+}
+function loginErrorHelp(err,allowAutoRedirect){
   var code=(err&&err.code)||"";
-  if(code==="auth/popup-blocked"){
+  var msg=(err&&err.message)||"";
+  var popupGadbad=code==="auth/popup-blocked"||
+    code==="auth/operation-not-supported-in-this-environment"||
+    code==="auth/web-storage-unsupported";
+  if(popupGadbad&&allowAutoRedirect&&isHttpContext()){
+    /* Window block hui to wahin atko mat — isi screen mein login kholo */
+    toast("Login wali window block ho gayi — isi screen mein Google login khol rahe hain…");
+    startRedirectLogin();
+    return;
+  }
+  if(/missing initial state/i.test(msg)||code==="auth/missing-or-invalid-nonce"){
+    clearStaleRedirectState();
+    showLoginHelp("Browser ne login ki jaankari rok di ⚠",
+      "Google se wapas aate time browser ne login ki jaankari rok di (cookies/storage band ya partitioned hai). Neeche Chrome Mein Kholkar Login Karo dabao — Chrome mein login sabse aaram se hota hai. Ya browser settings mein is site ke liye Cookies Allow karke Dobara Login Karo dabao.");
+  }else if(code==="auth/popup-blocked"||code==="auth/operation-not-supported-in-this-environment"||code==="auth/web-storage-unsupported"){
     showLoginHelp("Login wali window block ho gayi 🚫",
-      "Browser ne Google login ki chhoti window (popup) rok di hai. Browser ki settings mein is site ke liye Popups ko Allow karo, phir Dobara Login Karo dabao. Agar app ke andar login na khule, to HAPPY ANIME ko Chrome browser mein kholkar login karo.");
+      isFileContext()
+        ? "File se Google login nahi chalta. HAPPY ANIME ko uske online link se Chrome browser mein kholo aur wahan Sign in with Google dabao."
+        : "Is app/browser ne Google login ki chhoti window rok di hai. Neeche Isi Screen Mein Login Karo dabao — bina window ke, yahin login ho jayega. Ya Chrome Mein Kholkar Login Karo dabakar Chrome se login kar lo.");
   }else if(code==="auth/popup-closed-by-user"||code==="auth/cancelled-popup-request"){
     showLoginHelp("Login wali window band ho gayi",
-      "Google login ki window account chune bina band ho gayi. Dobara Login Karo dabao aur apna Gmail account chun kar Allow/Continue dabao — window ko beech mein band mat karo.");
+      "Google login ki window account chune bina band ho gayi. Dobara Login Karo dabao aur apna Gmail account chun kar Allow/Continue dabao — ya Isi Screen Mein Login Karo dabao, wahan window band hone ki dikkat hi nahi hai.");
   }else if(code==="auth/unauthorized-domain"){
     var host=location.hostname||"";
     showLoginHelp("Ye domain Firebase mein allowed nahi hai ⚠",
@@ -2073,40 +2233,87 @@ function loginErrorHelp(err){
       "Firebase mein Google sign-in band hai. Firebase Console mein Authentication > Sign-in method mein Google ko Enable karo, phir Dobara Login Karo dabao.");
   }else{
     showLoginHelp("Login nahi ho paya 😅",
-      "Kuch gadbad ho gayi"+(code?" ("+code+")":"")+". Internet check karke Dobara Login Karo dabao. Agar baar-baar ho, to HAPPY ANIME ko Chrome browser mein kholkar login karo.");
+      "Kuch gadbad ho gayi"+(code?" ("+code+")":"")+". Internet check karke Dobara Login Karo dabao, ya Isi Screen Mein Login Karo / Chrome Mein Kholkar Login Karo try karo.");
   }
 }
-function signIn(){
+function signIn(forcePopup){
   if(signingIn)return;
   if(!fbReady||!auth){toast("Login abhi available nahi hai — internet check karo");return;}
+  if(isFileContext()&&!forcePopup){
+    showLoginHelp("File / app ke andar se login nahi khul raha 🔐",
+      "Google login file (file://) se nahi chalta — ye Google ka niyam hai, app ki galti nahi. HAPPY ANIME ko uske online link se Chrome browser mein kholo, wahan Profile mein Sign in with Google dabao, login turant ho jayega. Phir bhi yahin try karna hai to Dobara Login Karo dabao.");
+    return;
+  }
+  /* Webview/APK ke andar popup khulta hi nahi — seedha isi screen
+     wala login chalao, block wali dikkat aayegi hi nahi */
+  if(isWebViewContext()&&!forcePopup&&isHttpContext()){
+    startRedirectLogin();
+    return;
+  }
   signingIn=true;
+  redirectStarted=false;
   $("profileAuthBtn").disabled=true;
-  var provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
   /* Popup click ke turant baad, bina kisi wait ke khulta hai taaki
-     browser use block na kare. */
-  auth.signInWithPopup(provider)
-    .then(function(result){
-      var u=result&&result.user;
-      return checkAdmin(u&&u.email).then(function(ok){
-        if(ok){
-          isAdmin=true;refreshAuthUI();
-          toast("Admin login ho gaya 👑 Welcome, Admin!");
-          showView("admin");pushNav({view:"admin"});renderAdminList();loadReports();
-        }else{
-          toast("Welcome to HAPPY ANIME! 🎉");
-        }
-      });
-    })
-    .catch(function(err){loginErrorHelp(err);})
+     browser use block na kare. Block ho jaye to apne aap isi
+     screen wala login (redirect) chal jata hai. */
+  auth.signInWithPopup(loginProvider())
+    .then(function(result){return handleSignedIn(result&&result.user);})
+    .catch(function(err){loginErrorHelp(err,true);})
     .then(function(){
-      signingIn=false;
-      $("profileAuthBtn").disabled=false;
+      if(!redirectStarted){
+        signingIn=false;
+        $("profileAuthBtn").disabled=false;
+      }
     });
+}
+/* Redirect login se wapas aane par yahin login poora hota hai */
+function handleRedirectResult(){
+  if(!auth||!auth.getRedirectResult)return;
+  var hadFlag=redirectFlag();
+  auth.getRedirectResult().then(function(result){
+    setRedirectFlag(false);
+    if(result&&result.user){
+      handleSignedIn(result.user);
+    }else if(hadFlag&&!auth.currentUser){
+      setTimeout(function(){
+        if(!user)showLoginHelp("Login poora nahi hua 😅",
+          "Google se wapas aane par login save nahi ho paya. Dobara Login Karo dabao, ya Chrome Mein Kholkar Login Karo — Chrome mein login sabse aaram se hota hai.");
+      },700);
+    }
+  }).catch(function(err){
+    setRedirectFlag(false);
+    clearStaleRedirectState();
+    if(hadFlag)loginErrorHelp(err,false);
+  });
 }
 $("loginRetryBtn").addEventListener("click",function(){
   closeModalEl($("loginModal"));
-  signIn();
+  signIn(true);
+});
+$("loginRedirectBtn").addEventListener("click",function(){
+  closeModalEl($("loginModal"));
+  startRedirectLogin();
+});
+$("loginChromeBtn").addEventListener("click",function(){
+  if(!isHttpContext()){
+    toast("App ka online link Chrome mein kholo, wahan login ho jayega 🔐");
+    return;
+  }
+  var url=location.protocol+"//"+location.host+location.pathname+location.search;
+  if(/Android/i.test(navigator.userAgent||"")&&isWebViewContext()){
+    /* Webview ke andar se seedha Chrome app kholo */
+    try{
+      location.assign("intent://"+location.host+location.pathname+location.search+
+        "#Intent;scheme="+location.protocol.replace(":","")+";package=com.android.chrome;end");
+      setTimeout(function(){
+        toast("Chrome na khule to app ka link copy karke Chrome mein kholo 🔐");
+      },1600);
+      return;
+    }catch(e){/* neeche wala tareeka try karo */}
+  }
+  var w=null;
+  try{w=window.open(url,"_blank");}catch(e){w=null;}
+  if(!w)toast("Chrome na khule to app ka link copy karke Chrome mein kholo 🔐");
 });
 $("profileAuthBtn").addEventListener("click",function(){
   if(user&&auth){auth.signOut().then(function(){toast("Sign out ho gaya");}).catch(function(){toast("Sign out nahi hua, dobara try karo");});}
@@ -3184,6 +3391,9 @@ function initFirebase(){
         })
         .catch(function(){/* storage bilkul na mile to bhi login chalega */});
     }catch(e){/* purane browser mein bhi app rukni nahi chahiye */}
+    /* Isi-screen (redirect) login se wapas aaye hon to login yahin
+       poora karo — popup block wali dikkat ka ilaaj yahi hai */
+    handleRedirectResult();
   }catch(e){
     fbReady=false;
     authKnown=true; maybeShowWelcome();
