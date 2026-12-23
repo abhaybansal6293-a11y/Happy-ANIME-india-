@@ -186,10 +186,12 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
    1) Watch mode (default): Crunchyroll jaisi screen — video poori
       chaudaai mein kinare se kinare tak (koi side margin/padding
       nahi), 16:9, neeche sirf agla episode. Page scroll hota hai.
-   2) Full screen mode (.fs): immersive — status/nav bar chhupe, video
-      poori screen par kinare se kinare tak bhari hui (object-fit:cover,
-      kaali patti nahi), landscape. Sirf tab contain hota hai jab cover
-      se video ka bahut zyada hissa kat jata (fitVideo JS). */
+   2) Full screen mode (.fs): immersive — status/nav bar chhupe,
+      landscape, video jitni badi ho sakti hai utni badi.
+   Video KABHI kat-ti nahi: hamesha object-fit:contain, poori video
+   dikhti hai — upar-neeche, daayein-baayein, kuch bhi kata nahi.
+   Zoom/cover wala tareeka hata diya gaya hai. Screen aur video ka
+   size alag ho to sirf khaali jagah par kaala background aata hai. */
 #player{position:fixed;inset:0;z-index:120;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
   background:radial-gradient(800px 460px at 110% -10%,rgba(255,46,136,.25),transparent 60%),
   radial-gradient(700px 460px at -20% 30%,rgba(0,229,255,.16),transparent 60%),var(--bg)}
@@ -200,8 +202,20 @@ form.panel,.panel{background:var(--card);border:1px solid var(--line);border-rad
 #player.fs .player-stage{position:fixed;inset:0;width:100dvw;height:100dvh;max-width:none;margin:0;aspect-ratio:auto}
 #player:fullscreen{overflow:hidden;background:#000}
 #player:fullscreen .player-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
-.player-stage video{width:100%;height:100%;object-fit:cover;background:#000;display:block}
-.player-stage.fit-contain video{object-fit:contain}
+.player-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+/* YouTube episode/movie: iframe poori stage bharta hai, YouTube khud
+   video ko bina kaate andar fit karta hai (poori video dikhti hai) */
+#ytWrap{position:absolute;inset:0;background:#000;display:none}
+#ytWrap.on{display:block}
+#ytWrap iframe{width:100%;height:100%;border:0;display:block;background:#000}
+/* Shield: YouTube iframe par tap hamare player ko mile (UI dikhana/
+   chhupana, lock mein unlock) — controls ke neeche, video ke upar */
+#ytShield{position:absolute;inset:0;z-index:3;display:none}
+.player-stage.yt-mode #ytShield{display:block}
+/* API na chale to YouTube ke apne controls wala fallback: hamare
+   beech/neeche wale controls hat jate hain taaki dono na takrayen */
+.player-stage.yt-fallback #ytShield{display:none}
+.player-stage.yt-fallback .p-center,.player-stage.yt-fallback .p-bottom{display:none}
 #watchBelow{max-width:1100px;margin:0 auto;padding:18px 16px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #player.fs #watchBelow,#player:fullscreen #watchBelow{display:none}
 .watch-in h2{margin:0 0 4px;font-size:clamp(22px,5vw,32px);line-height:1.15}
@@ -313,7 +327,7 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .switch{margin-left:auto;width:56px;height:32px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.12);position:relative;flex:none;min-height:32px}
 .switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .switch.on{background:var(--grad)}.switch.on::after{left:26px}
-#trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block}
+#trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block;object-fit:contain}
 .btn-trailer{padding:16px 34px;font-size:17.5px;min-height:60px;box-shadow:0 10px 28px rgba(139,92,246,.45)}
 #trailerModal{align-items:center;padding:10px;z-index:160}
 #trailerModal .sheet{width:min(980px,100%);max-height:94dvh;padding:18px}
@@ -383,7 +397,8 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .report-item.resolved{opacity:.55}
 details.admin-guide summary{cursor:pointer;font-weight:700;font-size:16px;min-height:32px}
 details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
-#testVideo{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}
+#testVideo{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;object-fit:contain}
+#testYtBox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block}
 .lang-quick{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
 .lang-quick button{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;min-height:38px}
 /* Top 10 row: sirf haath se swipe karne par scroll hoti hai */
@@ -612,7 +627,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 
         <div class="panel">
           <h3 style="margin-top:0">⚡ Quick Add Episode</h3>
-          <p class="hint" style="margin-bottom:12px">Anime chuno, season chuno — seedha episode add karne wale form par le jayega. Har bhasha ke liye 1080p HD, 720p aur 480p ke teen MP4 box milenge.</p>
+          <p class="hint" style="margin-bottom:12px">Anime chuno, season chuno — seedha episode add karne wale form par le jayega. Har bhasha ke liye 1080p HD, 720p aur 480p ke teen box milenge — har box mein MP4 URL ya YouTube link, dono chalenge.</p>
           <div class="frow">
             <div class="field"><label for="quickTitle">Anime chuno</label><select id="quickTitle"></select></div>
             <div class="field"><label for="quickSeason">Season chuno</label><select id="quickSeason"></select></div>
@@ -628,11 +643,11 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
           <summary>❓ Admin Guide — Delete, Edit, Bhasha, Quality sab kaise karein</summary>
           <ul>
             <li><strong>Anime/Movie Delete:</strong> neeche "Sab Titles" list mein har title ke saamne laal <strong>🗑 Delete</strong> button hai. Dabane par confirm puchega, phir poora title (seasons + episodes samet) delete ho jayega.</li>
-            <li><strong>Anime/Movie Edit:</strong> <strong>✏️ Edit / Episodes</strong> dabao — form mein sab bhar ke aayega: naam, poster, genres, rating, year, status, schedule, trailer, description. Movie ki bhashayein aur MP4 URL bhi wahin badloge.</li>
+            <li><strong>Anime/Movie Edit:</strong> <strong>✏️ Edit / Episodes</strong> dabao — form mein sab bhar ke aayega: naam, poster, genres, rating, year, status, schedule, trailer, description. Movie ki bhashayein aur video link (MP4 URL ya YouTube link) bhi wahin badloge.</li>
             <li><strong>Episode Delete / Edit alag se:</strong> title edit kholo, season chuno — har episode ke saamne apna <strong>✏️ Edit</strong> aur <strong>🗑 Delete</strong> button hai. Sirf wahi episode hatega, baaki sab rahega.</li>
             <li><strong>Season Delete / Edit:</strong> har season ke saamne bhi Edit aur Delete hai.</li>
             <li><strong>Alag-alag bhasha:</strong> "+ Ek aur Bhasha Add Karo" se jitni bhasha chaaho add karo — Hindi Dub, Japanese, English, Tamil… Player ke gear ⚙ &gt; Bhasha tab mein sirf wahi bhashayein dikhengi jo tumne daali hain.</li>
-            <li><strong>Har bhasha ke teen MP4 box:</strong> <strong>1080p HD MP4 URL</strong>, <strong>720p MP4 URL</strong>, <strong>480p MP4 URL</strong>. Jo quality nahi hai, uska box khaali chhod do. <strong>▶ Test</strong> dabakar URL chal raha hai ya nahi, wahin check kar lo.</li>
+            <li><strong>Har bhasha ke teen box — MP4 ya YouTube, dono:</strong> <strong>1080p HD</strong>, <strong>720p</strong>, <strong>480p</strong>. Har box mein <strong>MP4 URL ya YouTube link</strong> (youtube.com/watch, youtu.be, Shorts — jo bhi ho) daal sakte ho, app khud pehchan legi. Episode, movie aur trailer — teeno jagah dono option hain. Jo quality nahi hai, uska box khaali chhod do. <strong>▶ Test</strong> dabakar link chal raha hai ya nahi, wahin check kar lo. Dhyaan do: YouTube wali video download nahi hogi, sirf MP4 wali download hogi.</li>
             <li><strong>Duplicate, upar-neeche, quick toggle:</strong> title/episode ki copy banao, episode/season ka order ↑ ↓ se badlo, list se hi Trending / Hindi Dub / Ongoing-Completed on-off karo.</li>
             <li><strong>Demo hatao:</strong> upar "🧹 Demo Titles Hatao" panel se saare demo ek saath ya ek-ek karke hata sakte ho. Uske baad sirf real titles dikhenge.</li>
             <li><strong>Views/Likes zero se:</strong> har title ki ginti 0 se shuru hoti hai aur sirf asal users ke dekhne/like karne se badhti hai. Purani ginti saaf karni ho to usi panel mein "Views/Likes Zero Karo" hai.</li>
@@ -673,15 +688,15 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
               <input type="text" id="fSchedule" placeholder="Jaise: Har Shukravaar / Friday 8 PM"></div>
           </div>
           <div class="field"><label for="fTrailer">Trailer URL (MP4 ya YouTube link)</label>
-            <input type="url" id="fTrailer" placeholder="https://…/trailer.mp4 ya https://youtube.com/watch?v=…"></div>
+            <input type="url" id="fTrailer" placeholder="MP4 URL ya YouTube link — https://…/trailer.mp4 ya https://youtube.com/watch?v=…"></div>
           <div class="field"><label>Options</label>
             <div class="toggle-row checks">
               <label><input type="checkbox" id="fHindi"> Hindi Dub hai</label>
               <label><input type="checkbox" id="fTrending"> Trending mein dikhao</label>
             </div></div>
           <div id="movieUrlsBox" class="hidden">
-            <h4>Movie ki Bhashayein — har bhasha ke 3 MP4 box (1080p / 720p / 480p)</h4>
-            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye teen MP4 box hain — 1080p HD, 720p aur 480p. Jo quality nahi hai, wo box khaali chhod do.</p>
+            <h4>Movie ki Bhashayein — har bhasha ke 3 box (1080p / 720p / 480p)</h4>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi. Har bhasha ke liye teen box hain — 1080p HD, 720p aur 480p. Har box mein <strong>MP4 URL ya YouTube link</strong> daalo, dono chalenge. Jo quality nahi hai, wo box khaali chhod do.</p>
             <div class="lang-quick" data-lang-quick="movieLangList"></div>
             <div id="movieLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addMovieLang">+ Ek aur Bhasha Add Karo</button>
@@ -697,7 +712,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 
         <div class="panel hidden" id="episodePanel">
           <h3 style="margin-top:0">Seasons &amp; Episodes — <span id="epPanelTitle"></span></h3>
-          <p class="hint">Episode <strong>✏️ Edit</strong> karne par bhi har bhasha ke teen alag MP4 box milenge — <strong>1080p</strong>, <strong>720p</strong> aur <strong>480p</strong> — bilkul naya episode dalne wale form ki tarah. Bhasha add/remove bhi edit mein hi ho jayega.</p>
+          <p class="hint">Episode <strong>✏️ Edit</strong> karne par bhi har bhasha ke teen alag box milenge — <strong>1080p</strong>, <strong>720p</strong> aur <strong>480p</strong>, har box mein MP4 URL ya YouTube link — bilkul naya episode dalne wale form ki tarah. Bhasha add/remove bhi edit mein hi ho jayega.</p>
           <h4>Seasons</h4>
           <div id="adminSeasonList"></div>
           <form id="seasonForm" style="margin-bottom:18px">
@@ -722,8 +737,8 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
               <div class="field"><label for="eNumber">Episode Number *</label><input type="number" id="eNumber" min="0" step="0.5" placeholder="1" required></div>
               <div class="field"><label for="eTitle">Episode Title</label><input type="text" id="eTitle" placeholder="Jaise: Shuruaat"></div>
             </div>
-            <h4 style="margin-bottom:4px">Episode ki Bhashayein — har bhasha ke 3 MP4 box (1080p / 720p / 480p)</h4>
-            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho. Har bhasha ke liye teen MP4 box hain — 1080p HD, 720p aur 480p.</p>
+            <h4 style="margin-bottom:4px">Episode ki Bhashayein — har bhasha ke 3 box (1080p / 720p / 480p)</h4>
+            <p class="hint">Jitni bhasha daaloge, player ke gear ⚙ &gt; Bhasha tab mein sirf wahi sab dikhengi — Hindi, Japanese, English, Tamil, jo chaaho. Har bhasha ke liye teen box hain — 1080p HD, 720p aur 480p. Har box mein <strong>MP4 URL ya YouTube link</strong> daalo, dono chalenge.</p>
             <div class="lang-quick" data-lang-quick="epLangList"></div>
             <div id="epLangList"></div>
             <button class="btn btn-ghost btn-sm" type="button" id="addEpLang" style="margin-bottom:14px">+ Ek aur Bhasha Add Karo</button>
@@ -796,7 +811,7 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 
         <div class="panel">
           <h3 style="margin-top:0">💾 Backup — Export / Import</h3>
-          <p class="hint">Poori catalogue (sab anime, seasons, episodes, bhashayein, MP4 URL) ek JSON file mein download karo. Kuch gadbad ho jaye to wahi file import karke sab wapas la sakte ho.</p>
+          <p class="hint">Poori catalogue (sab anime, seasons, episodes, bhashayein, video link) ek JSON file mein download karo. Kuch gadbad ho jaye to wahi file import karke sab wapas la sakte ho.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
             <button class="btn btn-cyan btn-sm" type="button" id="exportBtn">⬇ Backup JSON Download Karo</button>
           </div>
@@ -831,6 +846,8 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
 <div id="player" role="dialog" aria-label="Video player">
   <div class="player-stage" id="playerStage">
     <video id="video" playsinline preload="metadata"></video>
+    <div id="ytWrap"><div id="ytPlayer"></div></div>
+    <div id="ytShield"></div>
     <div id="buffering"><div class="spinner"></div></div>
     <div id="tapFlash"></div>
     <div class="p-top">
@@ -939,12 +956,13 @@ details.admin-guide li{margin-bottom:7px;line-height:1.55;color:#e6e6ff}
   </div>
 </div>
 
-<!-- MP4 URL test modal (admin) -->
+<!-- Video link test modal (admin): MP4 URL ya YouTube link -->
 <div class="modal" id="testModal">
   <div class="sheet" style="width:min(720px,100%)">
-    <h3 id="testTitle">MP4 URL Test</h3>
+    <h3 id="testTitle">Video Link Test</h3>
     <p class="sub" id="testSub">Video load ho raha hai…</p>
     <video id="testVideo" controls playsinline preload="metadata"></video>
+    <div id="testYtBox"></div>
     <p class="hint" id="testUrl" style="word-break:break-all"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <a class="btn btn-ghost btn-sm" id="testOpenLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">↗ Link Naye Tab Mein Kholo</a>
@@ -1057,6 +1075,35 @@ var currentTitle = null;
 var auth = null, db = null, fbReady = false, userListenersFor = null;
 
 function $(id){return document.getElementById(id);}
+/* Video link do tarah ke ho sakte hain — MP4 URL ya YouTube link.
+   Episode, movie aur trailer, teeno jagah dono chalte hain. Admin jo
+   link daalta hai waisa hi save hota hai; app khud pehchan leti hai.
+   YouTube ke sab aam roop chalte hain: youtube.com/watch?v=…,
+   youtu.be/…, youtube.com/shorts/…, /embed/…, /live/… (m. aur
+   youtube-nocookie bhi). */
+function youtubeId(url){
+  if(!url)return null;
+  var u=String(url).trim();
+  /* Sirf asal YouTube domain par hi YouTube maano — kisi MP4 link ke
+     path mein "youtube.com" likha ho to wo MP4 hi rahega */
+  if(!/^https?:\/\/(?:[a-z0-9-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\//i.test(u))return null;
+  var m=u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/i);
+  return m?m[1]:null;
+}
+function isYouTubeUrl(url){return !!youtubeId(url);}
+function looksYouTube(url){return /^https?:\/\/(?:[a-z0-9-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)(?:\/|$)/i.test(String(url||"").trim());}
+/* Sahi video link? Khaali chalega (box khaali chhod sakte hain).
+   YouTube jaisa dikhe par video ID na mile to galat maano, taaki
+   admin ko wahin pata chal jaye. */
+function validVideoUrl(u){
+  if(!u)return true;
+  if(!/^https?:\/\/\S+$/i.test(u))return false;
+  if(looksYouTube(u)&&!youtubeId(u))return false;
+  return true;
+}
+function youtubeEmbedUrl(id,extra){
+  return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1"+(extra||"");
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},3200);}
@@ -1545,13 +1592,14 @@ function toggleLike(id){
 function openTrailer(id){
   var t=findTitle(id);if(!t||!t.trailer)return;
   $("trailerTitle").textContent=t.title+" — Trailer";
-  var url=t.trailer, yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
-  $("trailerBox").innerHTML=yt
-    ? '<iframe src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>'
+  var url=t.trailer, ytId=youtubeId(url);
+  $("trailerBox").innerHTML=ytId
+    ? '<iframe src="'+youtubeEmbedUrl(ytId,"&autoplay=1")+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>'
     : '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
   openModal("trailerModal");
 }
 function stopTrailer(){var b=$("trailerBox");if(b)b.innerHTML="";
+  var yb=$("testYtBox");if(yb)yb.innerHTML="";
   var tv=$("testVideo");if(tv){try{tv.pause();tv.removeAttribute("src");tv.load();}catch(e){}}}
 function shareTitle(t){
   var text="HAPPY ANIME par dekho: "+t.title+(t.hindiDub?" (Hindi Dub)":"")+" 🔥";
@@ -1595,41 +1643,198 @@ function sourcesFor(t,epId){
 }
 function openDownload(titleId,epId){
   var t=findTitle(titleId); if(!t)return;
-  var src=sourcesFor(t,epId), html="";
+  var src=sourcesFor(t,epId), html="", ytCount=0;
   var epLabel="Movie";
   if(epId!=="movie"){var ep=episodeById(t,epId);epLabel="S"+(ep?ep._seasonNumber:1)+" Episode "+(ep?ep.number:"");}
   src.forEach(function(lang){
     QUALITIES.forEach(function(q){
       var url=lang.urls[q]; if(!url)return;
+      /* YouTube wali video download nahi hoti — sirf MP4 wali hogi */
+      if(isYouTubeUrl(url)){ytCount++;return;}
       html+='<a class="dl-opt" href="'+esc(url)+'" download target="_blank" rel="noopener" style="text-decoration:none;color:#fff">'+
         "<span>⬇ "+esc(t.title)+"<small>"+esc(lang.name)+" • "+esc(epLabel)+"</small></span>"+
         '<span class="q">'+q+"</span></a>";
     });
   });
-  $("downloadSub").textContent=html?"Jis quality par tap karoge, video usi mein download hogi.":"Is video ka download link abhi nahi hai.";
-  $("downloadOptions").innerHTML=html||emptyBox("Download link nahi hai","Admin jald hi link add karega.");
+  if(html&&ytCount)html+='<p class="hint" style="margin-top:4px">▶ Kuch quality YouTube par hain — YouTube wali video download nahi hogi, wo app mein hi chalegi. Upar sirf MP4 wali quality download ke liye hain.</p>';
+  $("downloadSub").textContent=html
+    ? "Jis quality par tap karoge, video usi mein download hogi."
+    : (ytCount?"Ye video YouTube par hai — YouTube wali video download nahi hoti, app mein hi dekho ▶":"Is video ka download link abhi nahi hai.");
+  $("downloadOptions").innerHTML=html||(ytCount
+    ? emptyBox("YouTube video hai ▶","Download nahi hoga, lekin episode app ke andar hi chalega — Play dabao aur dekho!")
+    : emptyBox("Download link nahi hai","Admin jald hi link add karega."));
   openModal("downloadModal");
 }
 
 /* ================= Player ================= */
 var video=$("video"), stage=$("playerStage");
-var playState={title:null,epId:null,lang:null,quality:"Auto",actualQuality:null,speed:1,brightness:1};
+var playState={title:null,epId:null,lang:null,quality:"Auto",actualQuality:null,speed:1,brightness:1,volume:1,
+  isYT:false,ytId:null,sourceUrl:null,label:""};
 var nextTimer=null, hideTimer=null, lastSave=0;
-/* Video jitni badi ho sakti hai utni badi: aam taur par cover se
-   poori screen bharti hai (kaali patti nahi, Crunchyroll/Manga99
-   jaisi). Sirf jab cover se video ka 30% se zyada hissa kat jata
-   (jaise seedhi/portrait video), tab contain kar dete hain taaki
-   poori video dikhe. */
-function fitVideo(){
+/* Video kabhi kat-ti nahi — CSS mein hamesha object-fit:contain hai,
+   isliye zoom/fit wala koi JS nahi chahiye. Poori video hamesha
+   dikhti hai, chhoti watch screen par bhi aur full screen mein bhi. */
+
+/* ---------- YouTube player (episode/movie ke liye) ----------
+   Source YouTube link ho to video isi watch screen mein YouTube
+   embed se chalti hai. Hamare apne controls (play/pause, -10s/+10s/
+   +90s, seek bar, gear Quality/Bhasha/Speed, lock, full screen,
+   agla/pichhla episode) YouTube par bhi waise hi chalte hain —
+   YouTube IFrame API se. Download sirf MP4 par hota hai, isliye
+   YouTube source par download button chhup jata hai.
+   Agar API load hi na ho paye (net/bandish), to YouTube ke apne
+   controls wala seedha embed aa jata hai taaki video phir bhi chale. */
+var ytPlayer=null, ytReady=false, ytPlaying=false, ytPending=null,
+    ytPollTimer=null, ytApiState="idle", ytFallback=false, ytApiTimer=null;
+function setPlayIcon(playing){
+  $("playIcon").innerHTML=playing
+    ? '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>'
+    : '<path d="M7 4.5v15l13-7.5-13-7.5Z"/>';
+}
+function curTimeSec(){
+  if(playState.isYT){
+    try{return (ytReady&&ytPlayer&&ytPlayer.getCurrentTime)?(ytPlayer.getCurrentTime()||0):0;}catch(e){return 0;}
+  }
+  return video.currentTime||0;
+}
+function durSec(){
+  if(playState.isYT){
+    try{return (ytReady&&ytPlayer&&ytPlayer.getDuration)?(ytPlayer.getDuration()||0):0;}catch(e){return 0;}
+  }
+  return video.duration||0;
+}
+function isPlayingNow(){
+  if(playState.isYT)return ytPlaying;
+  return !video.paused;
+}
+function ytCall(fn){
+  if(!ytReady||!ytPlayer)return false;
+  try{fn(ytPlayer);return true;}catch(e){return false;}
+}
+function loadYouTubeApi(){
+  if(ytApiState==="ready"||ytApiState==="loading"||ytApiState==="failed")return;
+  ytApiState="loading";
+  var prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){
+    ytApiState="ready";clearTimeout(ytApiTimer);
+    if(prev)try{prev();}catch(e){}
+    if(ytPending&&playState.isYT)createYtPlayer();
+  };
+  var tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  tag.onerror=function(){ytApiFailed();};
+  document.head.appendChild(tag);
+  /* 9 second mein API na aaye to seedha embed fallback */
+  ytApiTimer=setTimeout(function(){
+    if(ytApiState!=="ready")ytApiFailed();
+  },9000);
+}
+function ytApiFailed(){
+  if(ytApiState==="ready")return;
+  ytApiState="failed";ytFallback=true;clearTimeout(ytApiTimer);
+  if(playState.isYT&&$("player").classList.contains("on")&&ytPending){
+    showYtFallback(ytPending.id,ytPending.resumeAt,ytPending.autoplay);
+  }
+}
+function showYtFallback(id,resumeAt,autoplay){
+  /* YouTube ke apne controls ke saath seedha embed */
+  stage.classList.add("yt-fallback");
+  $("player").classList.remove("locked","hide-ui","show-unlock");
+  clearTimeout(unlockTimer);
+  $("buffering").classList.remove("on");
+  var start=(resumeAt>5)?"&start="+Math.floor(resumeAt):"";
+  $("ytWrap").innerHTML='<iframe src="'+youtubeEmbedUrl(id,(autoplay?"&autoplay=1":"")+start)+
+    '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
+  ytPending=null;
+}
+function createYtPlayer(){
+  if(ytPlayer||!ytPending)return;
+  if(!(window.YT&&window.YT.Player)){loadYouTubeApi();return;}
+  var startAt=(ytPending.resumeAt>5)?Math.floor(ytPending.resumeAt):0;
   try{
-    var vw=video.videoWidth, vh=video.videoHeight;
-    if(!vw||!vh){stage.classList.remove("fit-contain");return;}
-    var sw=stage.clientWidth, sh=stage.clientHeight;
-    if(!sw||!sh)return;
-    var va=vw/vh, sa=sw/sh;
-    var crop=1-Math.min(va,sa)/Math.max(va,sa);
-    stage.classList.toggle("fit-contain",crop>0.30);
-  }catch(e){/* fit na ho to cover hi chalega */}
+    ytPlayer=new window.YT.Player("ytPlayer",{
+      videoId:ytPending.id,
+      playerVars:{autoplay:0,controls:0,rel:0,playsinline:1,modestbranding:1,enablejsapi:1,start:startAt},
+      events:{
+        onReady:function(){
+          ytReady=true;
+          ytCall(function(pl){pl.setPlaybackRate(playState.speed);pl.setVolume(Math.round(playState.volume*100));});
+          var pend=ytPending;ytPending=null;
+          if(!pend||!playState.isYT||!$("player").classList.contains("on")){
+            ytCall(function(pl){pl.pauseVideo();});return;
+          }
+          ytLoad(pend.id,pend.resumeAt,pend.autoplay);
+        },
+        onStateChange:function(e){onYtState(e.data);},
+        onError:function(){
+          $("buffering").classList.remove("on");
+          if(playState.isYT&&$("player").classList.contains("on"))
+            toast("YouTube video load nahi hua — link check karo, video private ho sakta hai ya embed band ho sakta hai ⚠");
+        }
+      }
+    });
+  }catch(e){ytApiFailed();}
+}
+function ytLoad(id,resumeAt,shouldPlay){
+  if(ytFallback){showYtFallback(id,resumeAt,shouldPlay);return;}
+  if(!ytReady){
+    ytPending={id:id,resumeAt:resumeAt||0,autoplay:!!shouldPlay};
+    if(window.YT&&window.YT.Player)createYtPlayer();else loadYouTubeApi();
+    return;
+  }
+  var startAt=(resumeAt>5)?Math.floor(resumeAt):0;
+  ytCall(function(pl){
+    if(shouldPlay)pl.loadVideoById({videoId:id,startSeconds:startAt});
+    else pl.cueVideoById({videoId:id,startSeconds:startAt});
+    pl.setPlaybackRate(playState.speed);
+    pl.setVolume(Math.round(playState.volume*100));
+  });
+}
+function onYtState(state){
+  if(!playState.isYT)return;
+  /* -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued */
+  if(state===1){
+    ytPlaying=true;setPlayIcon(true);
+    $("buffering").classList.remove("on");
+    ytCall(function(pl){pl.setPlaybackRate(playState.speed);});
+    pokeUI();
+  }else if(state===2){
+    ytPlaying=false;setPlayIcon(false);
+    $("buffering").classList.remove("on");pokeUI(true);
+  }else if(state===3){
+    $("buffering").classList.add("on");
+  }else if(state===5){
+    ytPlaying=false;setPlayIcon(false);
+    $("buffering").classList.remove("on");pokeUI(true);
+  }else if(state===0){
+    ytPlaying=false;setPlayIcon(false);
+    $("buffering").classList.remove("on");
+    handleEnded();
+  }
+  updateYtTimes();
+}
+function updateYtTimes(){
+  if(!playState.isYT||ytFallback)return;
+  var d=durSec(),c=curTimeSec();
+  if(d)$("seekBar").value=Math.round(c/d*1000);
+  $("curTime").textContent=fmtTime(c);
+  if(d)$("durTime").textContent=fmtTime(d);
+}
+function startYtPoll(){
+  stopYtPoll();
+  ytPollTimer=setInterval(function(){
+    if(!playState.isYT||!$("player").classList.contains("on")){stopYtPoll();return;}
+    updateYtTimes();
+    if(ytPlaying&&Date.now()-lastSave>5000){lastSave=Date.now();saveProgress(false);}
+  },500);
+}
+function stopYtPoll(){if(ytPollTimer){clearInterval(ytPollTimer);ytPollTimer=null;}}
+function pauseYt(){
+  ytPending=null;ytPlaying=false;
+  ytCall(function(pl){pl.pauseVideo();});
+  /* Fallback embed chhupa dene se awaaz band nahi hoti — iframe hi
+     hata do, warna player band karne par bhi peeche bajta rahega */
+  if(ytFallback)$("ytWrap").innerHTML="";
 }
 
 function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
@@ -1652,9 +1857,9 @@ function pickAutoQuality(quals){
 /* Full screen sirf full-screen button dabane par hota hai — episode
    dabane par pehle chhoti watch screen aati hai.
    Full screen = immersive: status bar aur navigation bar chhupe
-   (requestFullscreen navigationUI:"hide"), video kinare se kinare
-   tak (CSS .fs mein object-fit:cover — kaali patti nahi), aur screen
-   tedhi (landscape) lock. Native lock na mile (auto-rotate band,
+   (requestFullscreen navigationUI:"hide"), video jitni badi ho
+   sakti hai utni badi lekin poori ki poori dikhti hai (contain —
+   kuch kata nahi, zoom bilkul nahi), aur screen tedhi (landscape) lock. Native lock na mile (auto-rotate band,
    webview/APK wrapper mana kare) to CSS se player ko 90deg ghuma dete
    hain taaki video phir bhi tedhi full screen hi dikhe. */
 /* Full screen kabhi atakta nahi: handler turant wapas aa jata hai,
@@ -1694,7 +1899,7 @@ function enterFs(){
   var el=$("player");
   watchScrollTop=el.scrollTop||0;
   el.classList.add("fs");
-  syncForceLandscape(); pokeUI(); setTimeout(fitVideo,80);
+  syncForceLandscape(); pokeUI();
   var req=null;
   try{
     if(el.requestFullscreen){
@@ -1754,10 +1959,10 @@ function exitFs(){
   }catch(e){fsExiting=false;}
   /* Chhoti watch screen wapas, wahi scroll jagah par */
   if(window.requestAnimationFrame)requestAnimationFrame(function(){el.scrollTop=watchScrollTop||0;});
-  pokeUI(); setTimeout(fitVideo,80);
+  pokeUI();
 }
-window.addEventListener("resize",function(){scheduleFsSync();fitVideo();});
-window.addEventListener("orientationchange",function(){scheduleFsSync();setTimeout(fitVideo,150);});
+window.addEventListener("resize",function(){scheduleFsSync();});
+window.addEventListener("orientationchange",function(){scheduleFsSync();});
 document.addEventListener("fullscreenchange",function(){
   if(fsExiting){scheduleFsSync();return;}
   /* User ne system back/gesture se native fullscreen band kiya to
@@ -1839,15 +2044,45 @@ function loadSource(resumeAt,autoplay){
   if(!quals.length){toast("Is bhasha mein video nahi hai");return;}
   var q = playState.quality==="Auto" ? pickAutoQuality(quals) : (lang.urls[playState.quality]?playState.quality:pickAutoQuality(quals));
   playState.actualQuality=q;
-  $("qualityLabel").textContent = playState.quality==="Auto" ? (dataSaver?"Data Saver • "+q:"Auto • "+q) : q;
-  var wasPlaying=!video.paused;
-  video.src=lang.urls[q];
-  video.playbackRate=playState.speed;
-  video.addEventListener("loadedmetadata",function once(){
-    video.removeEventListener("loadedmetadata",once);
-    if(resumeAt>5&&resumeAt<video.duration-10)video.currentTime=resumeAt;
-    if(autoplay||wasPlaying)video.play().catch(function(){});
-  });
+  var url=lang.urls[q], ytId=youtubeId(url);
+  var wasPlaying=isPlayingNow();
+  var shouldPlay=!!(autoplay||wasPlaying);
+  playState.sourceUrl=url;
+  playState.isYT=!!ytId;
+  playState.ytId=ytId;
+  $("qualityLabel").textContent = (playState.quality==="Auto" ? (dataSaver?"Data Saver • "+q:"Auto • "+q) : q) + (ytId?" • YouTube":"");
+  /* YouTube wali video download nahi hoti — button chhupa do */
+  $("playerDownload").style.display=ytId?"none":"";
+  $("seekBar").value=0;
+  $("curTime").textContent=fmtTime(resumeAt>5?resumeAt:0);
+  $("durTime").textContent="0:00";
+  if(ytId){
+    /* MP4 band karo, YouTube isi screen mein chalao */
+    try{video.pause();video.removeAttribute("src");video.load();}catch(e){}
+    video.style.display="none";
+    stage.classList.add("yt-mode");
+    if(!ytFallback)stage.classList.remove("yt-fallback");
+    $("ytWrap").classList.add("on");
+    $("buffering").classList.add("on");
+    setPlayIcon(shouldPlay);
+    ytLoad(ytId,resumeAt||0,shouldPlay);
+    startYtPoll();
+  }else{
+    pauseYt();stopYtPoll();
+    stage.classList.remove("yt-mode","yt-fallback");
+    $("ytWrap").classList.remove("on");
+    video.style.display="";
+    video.src=url;
+    video.playbackRate=playState.speed;
+    video.volume=playState.volume;
+    video.style.filter="brightness("+playState.brightness+")";
+    video.addEventListener("loadedmetadata",function once(){
+      video.removeEventListener("loadedmetadata",once);
+      if(playState.isYT)return;
+      if(resumeAt>5&&resumeAt<video.duration-10)video.currentTime=resumeAt;
+      if(shouldPlay)video.play().catch(function(){});
+    });
+  }
   renderGear();
 }
 function closePlayer(fromPop){
@@ -1856,7 +2091,13 @@ function closePlayer(fromPop){
     if(top&&top.view==="player"){history.back();return;}
   }
   saveProgress(true);
+  pauseYt();stopYtPoll();
+  playState.isYT=false;playState.ytId=null;playState.sourceUrl=null;
+  stage.classList.remove("yt-mode","yt-fallback");
+  $("ytWrap").classList.remove("on");
+  $("buffering").classList.remove("on");
   video.pause(); video.removeAttribute("src"); video.load();
+  video.style.display="";
   $("player").classList.remove("on","locked","force-landscape","fs","show-unlock");
   clearTimeout(unlockTimer);
   nativeFs=false; fsExiting=false; fsGen++;
@@ -1867,27 +2108,52 @@ function closePlayer(fromPop){
   if(currentTitle&&currentView==="detail")openDetail(currentTitle.id,true);
 }
 $("playerClose").addEventListener("click",closePlayer);
-function togglePlay(){ if(video.paused)video.play().catch(function(){}); else video.pause(); pokeUI(); }
+function togglePlay(){
+  if(playState.isYT){
+    if(ytFallback){pokeUI();return;} /* fallback mein YouTube ke apne controls hain */
+    if(!ytReady){
+      /* API abhi load ho raha hai — play/pause ki ichha yaad rakho */
+      if(ytPending){ytPending.autoplay=!ytPending.autoplay;setPlayIcon(ytPending.autoplay);
+        toast(ytPending.autoplay?"Video load ho raha hai, abhi chalega ▶":"Video load ho raha hai…");}
+      pokeUI();return;
+    }
+    if(ytPlaying)ytCall(function(pl){pl.pauseVideo();});
+    else ytCall(function(pl){pl.playVideo();});
+    pokeUI();return;
+  }
+  if(video.paused)video.play().catch(function(){}); else video.pause();
+  pokeUI();
+}
 $("playPauseBtn").addEventListener("click",function(e){e.stopPropagation();togglePlay();});
-video.addEventListener("play",function(){$("playIcon").innerHTML='<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>';pokeUI();});
-video.addEventListener("pause",function(){$("playIcon").innerHTML='<path d="M7 4.5v15l13-7.5-13-7.5Z"/>';pokeUI(true);});
-video.addEventListener("waiting",function(){$("buffering").classList.add("on");});
-video.addEventListener("playing",function(){$("buffering").classList.remove("on");});
-video.addEventListener("canplay",function(){$("buffering").classList.remove("on");});
-video.addEventListener("error",function(){if($("player").classList.contains("on"))toast("Video load nahi hua — link kharab ho sakta hai, report karo ⚠");});
+video.addEventListener("play",function(){if(playState.isYT)return;setPlayIcon(true);pokeUI();});
+video.addEventListener("pause",function(){if(playState.isYT)return;setPlayIcon(false);pokeUI(true);});
+video.addEventListener("waiting",function(){if(!playState.isYT)$("buffering").classList.add("on");});
+video.addEventListener("playing",function(){if(!playState.isYT)$("buffering").classList.remove("on");});
+video.addEventListener("canplay",function(){if(!playState.isYT)$("buffering").classList.remove("on");});
+video.addEventListener("error",function(){if(!playState.isYT&&$("player").classList.contains("on")&&video.getAttribute("src"))toast("Video load nahi hua — link kharab ho sakta hai, report karo ⚠");});
 video.addEventListener("timeupdate",function(){
+  if(playState.isYT)return;
   if(video.duration)$("seekBar").value=Math.round(video.currentTime/video.duration*1000);
   $("curTime").textContent=fmtTime(video.currentTime);
   if(Date.now()-lastSave>5000){lastSave=Date.now();saveProgress(false);}
 });
-video.addEventListener("loadedmetadata",function(){$("durTime").textContent=fmtTime(video.duration);fitVideo();});
+video.addEventListener("loadedmetadata",function(){if(!playState.isYT)$("durTime").textContent=fmtTime(video.duration);});
 $("seekBar").addEventListener("input",function(e){
-  if(video.duration)video.currentTime=e.target.value/1000*video.duration;
+  var d=durSec();
+  if(d){
+    var t=e.target.value/1000*d;
+    if(playState.isYT)ytCall(function(pl){pl.seekTo(t,true);});
+    else video.currentTime=t;
+    $("curTime").textContent=fmtTime(t);
+  }
   pokeUI();
 });
 function seekBy(sec,label){
-  if(!video.duration)return;
-  video.currentTime=Math.min(video.duration,Math.max(0,video.currentTime+sec));
+  var d=durSec();
+  if(!d)return;
+  var t=Math.min(d,Math.max(0,curTimeSec()+sec));
+  if(playState.isYT)ytCall(function(pl){pl.seekTo(t,true);});
+  else video.currentTime=t;
   flash(label||((sec>0?"+":"")+sec+"s"),sec>=0);
   pokeUI();
 }
@@ -1912,7 +2178,8 @@ function updateEpButtons(){
 }
 $("prevEpBtn").addEventListener("click",function(e){e.stopPropagation();var n=epNeighbours();if(n.prev)startPlayback(playState.title.id,n.prev._id);else toast("Ye pehla episode hai");});
 $("nextEpBtn").addEventListener("click",function(e){e.stopPropagation();var n=epNeighbours();if(n.next)startPlayback(playState.title.id,n.next._id);else toast("Ye aakhri episode hai");});
-video.addEventListener("ended",function(){
+video.addEventListener("ended",function(){if(!playState.isYT)handleEnded();});
+function handleEnded(){
   saveProgress(true);
   var n=epNeighbours();
   if(!n.next)return;
@@ -1924,15 +2191,16 @@ video.addEventListener("ended",function(){
     c--;$("nextCount").textContent=Math.max(0,c);
     if(c<=0){hideNext();startPlayback(playState.title.id,n.next._id);}
   },1000);
-});
+}
 function hideNext(){$("nextOverlay").classList.remove("on");clearInterval(nextTimer);}
 $("nextCancelBtn").addEventListener("click",hideNext);
 $("nextNowBtn").addEventListener("click",function(){var n=epNeighbours();hideNext();if(n.next)startPlayback(playState.title.id,n.next._id);});
 function saveProgress(force){
-  if(!playState.title||!video.currentTime)return;
+  if(!playState.title||!curTimeSec())return;
   var key=playState.title.id+"__"+playState.epId;
-  var sec=Math.floor(video.currentTime);
-  if(video.duration&&sec>video.duration-15)sec=0;
+  var sec=Math.floor(curTimeSec());
+  var d=durSec();
+  if(d&&sec>d-15)sec=0;
   progress[key]=sec;
   if(user&&db&&(force||true))db.ref("users/"+user.uid+"/progress/"+key).set(sec||null).catch(function(){});
 }
@@ -1970,13 +2238,16 @@ function renderGear(){
   var qhtml='<button type="button" class="opt-row'+(playState.quality==="Auto"?" sel":"")+'" data-q="Auto">Auto <small>('+(dataSaver?"data saver on hai":"internet ke hisaab se")+')</small><span class="tick">✓</span></button>';
   QUALITIES.forEach(function(q){
     if(!langSrc[q])return;
-    qhtml+='<button type="button" class="opt-row'+(playState.quality===q?" sel":"")+'" data-q="'+q+'">'+q+(q==="1080p"?' <small>Full HD</small>':q==="720p"?' <small>HD</small>':' <small>Data saver</small>')+'<span class="tick">✓</span></button>';
+    var yt=isYouTubeUrl(langSrc[q]);
+    qhtml+='<button type="button" class="opt-row'+(playState.quality===q?" sel":"")+'" data-q="'+q+'">'+q+
+      ' <small>'+(q==="1080p"?"Full HD":q==="720p"?"HD":"Data saver")+(yt?" • ▶ YouTube":"")+'</small><span class="tick">✓</span></button>';
   });
+  if(playState.isYT)qhtml+='<p class="hint" style="padding:6px 9px 2px;margin:0">▶ Ye YouTube video hai — download nahi hoga, app mein hi dekho.</p>';
   $("gear-quality").innerHTML=qhtml;
   $("gear-quality").querySelectorAll("[data-q]").forEach(function(b){
     b.addEventListener("click",function(){
       playState.quality=b.getAttribute("data-q");
-      loadSource(video.currentTime,false);
+      loadSource(curTimeSec(),false);
       toast("Quality: "+playState.quality);
     });
   });
@@ -1989,7 +2260,7 @@ function renderGear(){
     b.addEventListener("click",function(){
       playState.lang=b.getAttribute("data-lang");
       var l=currentLang();
-      loadSource(video.currentTime,false);
+      loadSource(curTimeSec(),false);
       toast("Bhasha: "+(l?l.name:playState.lang));
     });
   });
@@ -1999,7 +2270,9 @@ function renderGear(){
   $("gear-speed").querySelectorAll("[data-speed]").forEach(function(b){
     b.addEventListener("click",function(){
       playState.speed=parseFloat(b.getAttribute("data-speed"));
-      video.playbackRate=playState.speed;renderGear();
+      if(playState.isYT)ytCall(function(pl){pl.setPlaybackRate(playState.speed);});
+      else video.playbackRate=playState.speed;
+      renderGear();
       toast("Speed: "+playState.speed+"x");
     });
   });
@@ -2044,7 +2317,7 @@ var lastTap=0,lastTapX=0,touchStart=null;
 function pokeUI(stay){
   $("player").classList.remove("hide-ui");
   clearTimeout(hideTimer);
-  if(!stay&&!video.paused)hideTimer=setTimeout(function(){
+  if(!stay&&isPlayingNow())hideTimer=setTimeout(function(){
     if(!$("gearSheet").classList.contains("on"))$("player").classList.add("hide-ui");
   },3200);
 }
@@ -2074,7 +2347,7 @@ stage.addEventListener("click",function(e){
   },330);
 });
 stage.addEventListener("touchstart",function(e){
-  if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,vol:video.volume,bri:playState.brightness};
+  if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,vol:playState.volume,bri:playState.brightness};
 },{passive:true});
 stage.addEventListener("touchmove",function(e){
   if(!touchStart||e.touches.length!==1||$("player").classList.contains("locked"))return;
@@ -2091,10 +2364,16 @@ stage.addEventListener("touchmove",function(e){
   if(leftHalf){
     playState.brightness=Math.min(1.6,Math.max(.35,touchStart.bri+ratio*1.4));
     video.style.filter="brightness("+playState.brightness+")";
+    $("ytWrap").style.filter="brightness("+playState.brightness+")";
     flash("☀ "+Math.round(playState.brightness*100)+"%",false);
   }else{
-    video.volume=Math.min(1,Math.max(0,touchStart.vol+ratio*1.4));
-    flash("🔊 "+Math.round(video.volume*100)+"%",true);
+    playState.volume=Math.min(1,Math.max(0,touchStart.vol+ratio*1.4));
+    video.volume=playState.volume;
+    if(playState.isYT)ytCall(function(pl){
+      pl.setVolume(Math.round(playState.volume*100));
+      if(playState.volume>0&&pl.unMute)pl.unMute();
+    });
+    flash("🔊 "+Math.round(playState.volume*100)+"%",true);
   }
 },{passive:true});
 stage.addEventListener("touchend",function(){touchStart=null;},{passive:true});
@@ -2446,18 +2725,29 @@ $("posterPreview").addEventListener("error",function(){
   if($("fPoster").value.trim()){$("posterOk").classList.remove("on");$("posterWarn").classList.add("on");$("posterPreview").style.display="none";}
 });
 function validUrl(u){return !u||/^https?:\/\/\S+$/i.test(u);}
-var QUALITY_LABEL={"1080p":"1080p HD MP4 URL","720p":"720p MP4 URL","480p":"480p MP4 URL"};
-function testMp4Url(url,label){
-  if(!url){toast("Pehle is box mein MP4 URL daalo, phir Test dabao");return;}
-  if(!validUrl(url)){toast("Ye URL sahi nahi lag raha — https:// se shuru hona chahiye");return;}
+var QUALITY_LABEL={"1080p":"1080p HD — MP4 URL ya YouTube link","720p":"720p — MP4 URL ya YouTube link","480p":"480p — MP4 URL ya YouTube link"};
+function testVideoUrl(url,label){
+  if(!url){toast("Pehle is box mein MP4 URL ya YouTube link daalo, phir Test dabao");return;}
+  if(looksYouTube(url)&&!youtubeId(url)){toast("Ye YouTube link sahi nahi lag raha — poora link copy karke daalo, jaise youtube.com/watch?v=… ya youtu.be/…");return;}
+  if(!validUrl(url)){toast("Ye link sahi nahi lag raha — https:// se shuru hona chahiye");return;}
   $("testTitle").textContent="▶ Test: "+label;
-  $("testSub").textContent="Video load ho raha hai… chal jaye to URL theek hai ✔";
   $("testUrl").textContent=url;
   $("testOpenLink").href=url;
-  var tv=$("testVideo");
-  tv.oncanplay=function(){$("testSub").textContent="✔ Video chal raha hai — ye MP4 URL theek hai! Duration: "+fmtTime(tv.duration);};
-  tv.onerror=function(){$("testSub").textContent="⚠ Video load nahi hua — URL galat, band, ya MP4 nahi ho sakta hai. Link naye tab mein khol ke bhi check karo.";};
-  tv.src=url;tv.load();
+  var tv=$("testVideo"), yb=$("testYtBox"), ytId=youtubeId(url);
+  if(ytId){
+    /* YouTube link: yahin embed chala kar dikhao */
+    try{tv.pause();tv.removeAttribute("src");tv.load();}catch(e){}
+    tv.style.display="none";
+    $("testSub").textContent="▶ Ye YouTube link hai — video yahin chal raha hai. Chal jaye to link theek hai ✔ Agar 'Video unavailable' aaye to video private hai ya uska embed band hai, doosra link daalo.";
+    yb.innerHTML='<iframe src="'+youtubeEmbedUrl(ytId,"&autoplay=1")+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="YouTube test"></iframe>';
+  }else{
+    yb.innerHTML="";
+    tv.style.display="";
+    $("testSub").textContent="Video load ho raha hai… chal jaye to link theek hai ✔";
+    tv.oncanplay=function(){$("testSub").textContent="✔ Video chal raha hai — ye MP4 URL theek hai! Duration: "+fmtTime(tv.duration);};
+    tv.onerror=function(){$("testSub").textContent="⚠ Video load nahi hua — URL galat, band, ya MP4 nahi ho sakta hai. Link naye tab mein khol ke bhi check karo.";};
+    tv.src=url;tv.load();
+  }
   openModal("testModal");
 }
 function addLangEntry(containerId,name,urls){
@@ -2469,14 +2759,14 @@ function addLangEntry(containerId,name,urls){
     '<button type="button" class="mini-btn danger lang-remove">✕ Bhasha Hatao</button></div>'+
     QUALITIES.map(function(q){
       return '<div class="field"><label>'+QUALITY_LABEL[q]+'</label><div class="url-row">'+
-        '<input type="url" class="lang-url" data-q="'+q+'" placeholder="https://…/'+q+'.mp4" value="'+esc((urls&&urls[q])||"")+'">'+
+        '<input type="url" class="lang-url" data-q="'+q+'" placeholder="MP4 URL ya YouTube link — https://…/'+q+'.mp4 ya youtube.com/watch?v=…" value="'+esc((urls&&urls[q])||"")+'">'+
         '<button type="button" class="mini-btn lang-test" data-q="'+q+'">▶ Test</button></div></div>';
     }).join("");
   div.querySelector(".lang-remove").addEventListener("click",function(){
     var filled=false;
     div.querySelectorAll(".lang-url").forEach(function(i){if(i.value.trim())filled=true;});
     var nm=div.querySelector(".lang-name").value.trim()||"ye bhasha";
-    if(filled)confirmAction("Bhasha hatayein?","\""+nm+"\" aur uske MP4 URL form se hat jayenge. Save karne par hi asal mein delete hoga.","✕ Haan, Hatao",function(){div.remove();setDirty(containerId==="epLangList"?"ep":"title",true);});
+    if(filled)confirmAction("Bhasha hatayein?","\""+nm+"\" aur uske video link form se hat jayenge. Save karne par hi asal mein delete hoga.","✕ Haan, Hatao",function(){div.remove();setDirty(containerId==="epLangList"?"ep":"title",true);});
     else div.remove();
   });
   div.querySelector(".lang-duplicate").addEventListener("click",function(){
@@ -2490,7 +2780,7 @@ function addLangEntry(containerId,name,urls){
       var q=b.getAttribute("data-q");
       var inp=div.querySelector('.lang-url[data-q="'+q+'"]');
       var nm=div.querySelector(".lang-name").value.trim()||"Bhasha";
-      testMp4Url(inp.value.trim(),nm+" • "+q);
+      testVideoUrl(inp.value.trim(),nm+" • "+q);
     });
   });
   box.appendChild(div);
@@ -2525,7 +2815,8 @@ function collectLangEditor(containerId){
     var urls={};
     entry.querySelectorAll(".lang-url").forEach(function(inp){
       var v=inp.value.trim();if(!v)return;
-      if(!validUrl(v)){bad=true;return;}
+      /* MP4 URL ya sahi YouTube link — dono chalenge, jaisa dala waisa save hoga */
+      if(!validVideoUrl(v)){bad=true;return;}
       urls[inp.getAttribute("data-q")]=v;
     });
     if(!Object.keys(urls).length)return;
@@ -2576,7 +2867,7 @@ $("titleForm").addEventListener("submit",function(e){
   var genres=[];document.querySelectorAll(".f-genre:checked").forEach(function(c){genres.push(c.value);});
   var type=$("fType").value;
   var trailer=$("fTrailer").value.trim();
-  if(!validUrl(trailer)){toast("Trailer URL sahi nahi hai");return;}
+  if(!validVideoUrl(trailer)){toast("Trailer link sahi nahi hai — MP4 URL ya sahi YouTube link daalo");return;}
   var data={
     title:title,poster:poster||null,type:type,genres:genres,
     hindiDub:$("fHindi").checked,trending:$("fTrending").checked,
@@ -2589,7 +2880,7 @@ $("titleForm").addEventListener("submit",function(e){
   };
   if(type==="movie"){
     var urls=collectLangEditor("movieLangList");
-    if(urls===null){toast("Movie ka koi URL galat hai, check karo");return;}
+    if(urls===null){toast("Movie ka koi link galat hai — MP4 URL ya sahi YouTube link daalo, check karo");return;}
     data.movieUrls=urls;
     if(Object.keys(urls).some(function(k){return /hindi/i.test(urls[k].name);}))data.hindiDub=true;
   }
@@ -2816,7 +3107,7 @@ function renderAdminEps(){
   $("adminEpList").innerHTML=!sn?'<p class="hint">Pehle upar se ek season add karo / chuno, phir episode daalo.</p>'
     :eps.length?eps.map(function(ep,idx){
     var qs=[];normalizeLangs(ep.languages).forEach(function(l){Object.keys(l.urls).forEach(function(q){qs.push(l.name+" "+q);});});
-    return '<div class="admin-item"><div class="ep-num">'+esc(ep.number)+'</div><div style="flex:1;min-width:150px"><h4>'+esc(ep.title||("Episode "+ep.number))+"</h4><p>"+esc(qs.join(" • ")||"⚠ Koi MP4 link nahi hai")+"</p></div>"+
+    return '<div class="admin-item"><div class="ep-num">'+esc(ep.number)+'</div><div style="flex:1;min-width:150px"><h4>'+esc(ep.title||("Episode "+ep.number))+"</h4><p>"+esc(qs.join(" • ")||"⚠ Koi video link nahi hai")+"</p></div>"+
       '<div class="acts">'+
       '<button type="button" class="mini-btn" data-ep-up="'+esc(ep._id)+'" '+(idx===0?"disabled":"")+' aria-label="Episode upar karo">↑</button>'+
       '<button type="button" class="mini-btn" data-ep-down="'+esc(ep._id)+'" '+(idx===eps.length-1?"disabled":"")+' aria-label="Episode neeche karo">↓</button>'+
@@ -2894,7 +3185,7 @@ function editEpisode(epId){
   adminSeasonId=ep._seasonId;
   $("eId").value=epId;$("eNumber").value=ep.number||"";$("eTitle").value=ep.title||"";
   renderLangEditor("epLangList",ep.languages||null);
-  $("epFormHeading").textContent="✏️ Episode "+ep.number+" Edit Karo — har bhasha ke 3 MP4 box (1080p / 720p / 480p)";
+  $("epFormHeading").textContent="✏️ Episode "+ep.number+" Edit Karo — har bhasha ke 3 box, MP4 URL ya YouTube link (1080p / 720p / 480p)";
   $("epSaveBtn").textContent="Episode Update Karo";
   $("epCancelEdit").classList.remove("hidden");
   $("epDeleteBtn").classList.remove("hidden");
@@ -2936,8 +3227,8 @@ $("episodeForm").addEventListener("submit",function(e){
   var num=parseFloat($("eNumber").value);
   if(isNaN(num)){toast("Episode number likho");return;}
   var urls=collectLangEditor("epLangList");
-  if(urls===null){toast("Koi MP4 URL galat hai, check karo");return;}
-  if(!Object.keys(urls).length){toast("Kam se kam ek bhasha ka MP4 URL daalo");return;}
+  if(urls===null){toast("Koi link galat hai — MP4 URL ya sahi YouTube link daalo, check karo");return;}
+  if(!Object.keys(urls).length){toast("Kam se kam ek bhasha ka MP4 URL ya YouTube link daalo");return;}
   var data={number:num,title:$("eTitle").value.trim()||("Episode "+num),languages:urls};
   var epId=$("eId").value;
   function saveEp(){
@@ -3111,7 +3402,7 @@ $("quickAddEp").addEventListener("click",function(){
   setTimeout(function(){
     $("episodeForm").scrollIntoView({behavior:"smooth",block:"start"});
     $("eTitle").focus();
-    toast("Episode "+$("eNumber").value+" daalo — bhasha aur teen MP4 box neeche hain");
+    toast("Episode "+$("eNumber").value+" daalo — bhasha aur teen box (MP4 URL ya YouTube link) neeche hain");
   },350);
 });
 $("quickAddSeason").addEventListener("click",function(){
@@ -3172,7 +3463,7 @@ function renderAdminList(){
     var langs=t.type==="movie"?normalizeLangs(t.movieUrls).map(function(l){return l.name;}).join(" • "):"";
     return '<div class="admin-item"><input type="checkbox" class="admin-check" data-admin-check="'+esc(t.id)+'" '+(adminSelected[t.id]?"checked":"")+' aria-label="'+esc(t.title)+' select karo">'+
       posterHTML(t)+'<div style="flex:1;min-width:170px"><h4>'+esc(t.title)+"</h4><p>"+
-      (t.type==="movie"?"🎬 Movie"+(langs?" • "+esc(langs):" • ⚠ koi MP4 link nahi"):"📺 Series • "+seasonsArray(t).length+" season • "+epArray(t).length+" episodes • "+(t.status==="completed"?"✔ Completed":"▶ Ongoing"))+
+      (t.type==="movie"?"🎬 Movie"+(langs?" • "+esc(langs):" • ⚠ koi video link nahi"):"📺 Series • "+seasonsArray(t).length+" season • "+epArray(t).length+" episodes • "+(t.status==="completed"?"✔ Completed":"▶ Ongoing"))+
       " • 👁 "+Number(t.views||0).toLocaleString("en-IN")+" views • ❤️ "+Number(t.likesCount||0).toLocaleString("en-IN")+
       (t.rating?" • ★ "+esc(t.rating):"")+(t.year?" • "+esc(t.year):"")+
       (t.schedule?" • 🗓 "+esc(t.schedule):"")+"<br>"+esc((t.genres||[]).join(", ")||"Koi genre nahi")+"</p></div>"+
@@ -3390,7 +3681,7 @@ function applySettingsUI(){
 $("dataSaverSwitch").addEventListener("click",function(){
   dataSaver=!dataSaver;applySettingsUI();saveSettings();
   toast(dataSaver?"Data Saver ON 📉 — video kam quality mein chalegi":"Data Saver OFF");
-  if(playState.title&&$("player").classList.contains("on"))loadSource(video.currentTime,false);
+  if(playState.title&&$("player").classList.contains("on"))loadSource(curTimeSec(),false);
 });
 var I18N=[
  ["🏆 Top 10 Aaj Ke","🏆 Top 10 Today"],["haath se swipe karke dekho","swipe sideways to browse"],
