@@ -330,9 +330,6 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:12.5px;lin
 .switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .switch.on{background:var(--grad)}.switch.on::after{left:26px}
 #trailerBox iframe,#trailerBox video{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;display:block;object-fit:contain}
-.btn-trailer{padding:16px 34px;font-size:17.5px;min-height:60px;box-shadow:0 10px 28px rgba(139,92,246,.45)}
-#trailerModal{align-items:center;padding:10px;z-index:160}
-#trailerModal .sheet{width:min(980px,100%);max-height:94dvh;padding:18px}
 #welcomeModal{align-items:center;z-index:180}
 .welcome-sheet{text-align:center;width:min(480px,100%);padding:32px 24px 26px}
 .welcome-logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(32px,9vw,44px);line-height:1;
@@ -487,6 +484,49 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   #view-admin .bulk-bar .mini-btn{flex:1 1 42%}
   .detail-acts .btn{flex:1 1 42%;justify-content:center}
 }
+
+/* ---------- v2.1 (24 Dec): trailer upar, side rows, search history,
+   offline, profile pencil — design/colours wahi purane fire wale ---------- */
+/* Home ki har row daayein-baayein swipe wali, Top 10 jaisi */
+.side-row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.side-row::-webkit-scrollbar{display:none}
+.side-row .card{flex:0 0 146px;scroll-snap-align:start}
+@media(min-width:760px){.side-row .card{flex-basis:172px}}
+.side-row:active{cursor:grabbing}
+/* Netflix jaisa trailer: anime khulte hi sabse upar badi screen mein */
+.trailer-hero{margin-top:16px;border-radius:22px;overflow:hidden;position:relative;background:#000;border:1px solid var(--line);aspect-ratio:16/9}
+.trailer-hero video,.trailer-hero iframe{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
+.trailer-poster{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.trailer-poster .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}
+.trailer-poster .fg{position:relative;height:100%;max-width:100%;object-fit:contain}
+.trailer-poster .big{position:relative;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:88px;color:rgba(255,255,255,.92);text-shadow:0 8px 26px rgba(0,0,0,.5)}
+.trailer-tag{position:absolute;top:12px;left:12px;z-index:3;background:rgba(0,0,0,.62);color:#fff;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.trailer-sound{position:absolute;right:12px;bottom:12px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,10,30,.72);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.trailer-replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
+/* Search history chips */
+.search-history{margin-top:14px}
+.search-history .sh-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.search-history .sh-head b{font-size:14px}
+.search-history .sh-clear{margin-left:auto;background:none;border:0;color:var(--cyan);font-weight:700;font-size:13px;min-height:40px;padding:6px 4px}
+.sh-chips{display:flex;flex-wrap:wrap;gap:9px}
+.sh-chip{display:inline-flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sh-chip .sh-go{background:none;border:0;color:#fff;font-weight:600;font-size:13.5px;padding:10px 6px 10px 16px;min-height:44px}
+.sh-chip .sh-del{background:none;border:0;color:var(--muted);font-size:15px;padding:10px 13px 10px 6px;min-height:44px}
+/* Bina data / offline panel */
+.offline-panel{margin-top:18px;border-radius:24px;padding:24px 20px;text-align:center;border:1px solid var(--line);
+  background:linear-gradient(115deg,rgba(139,92,246,.35),rgba(255,46,136,.3))}
+.offline-panel h2{margin:0 0 6px;font-size:clamp(24px,6vw,34px)}
+.offline-panel p{margin:0 auto 16px;color:#e9e9ff;max-width:520px;line-height:1.6;font-size:14.5px}
+.offline-panel .btn{font-size:17px;padding:16px 34px;min-height:60px}
+/* Profile photo par pencil */
+.avatar-wrap{position:relative;flex:none;background:none;border:0;padding:0;border-radius:50%}
+.pencil-badge{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--bg2);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.pencil-badge svg{width:15px;height:15px;fill:none;stroke:#2a0a12;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom .nav-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.65)}
+#profileEditModal{align-items:center;z-index:170}
+.profile-edit-avatar{display:flex;justify-content:center;margin:6px 0 14px}
+.profile-edit-avatar .avatar{width:92px;height:92px;font-size:38px}
 </style>
 </head>
 <body>
@@ -516,12 +556,17 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
     <button type="button" id="appUpdateDismiss">Baad Mein</button>
   </div>
   <div class="update-banner" id="updateBanner">
-    <span><strong>Naya update!</strong> HAPPY ANIME ka fresh fire design aa gaya hai — genres, HD quality aur download ke saath.</span>
+    <span><strong>Naya update v2.1 (24 Dec)!</strong> Trailer ab anime khulte hi upar chalega, bina data ke Download Videos chalenge, aur saari rows daayein-baayein swipe hongi 🔥</span>
     <button type="button" id="updateDismiss">Theek hai</button>
   </div>
 
   <!-- HOME -->
   <div class="view on" id="view-home">
+    <div class="offline-panel hidden" id="offlinePanel">
+      <h2>📥 Download Videos</h2>
+      <p id="offlinePanelText">Internet band hai — koi baat nahi! Jo videos tumne download kiye hain, wo bina data ke yahin app ke andar chalenge.</p>
+      <button class="btn btn-fire" type="button" id="offlinePanelBtn">📥 Download Videos Dekho</button>
+    </div>
     <div id="heroSlot"></div>
     <section id="continueSection" class="hidden">
       <div class="sec-head"><span class="bar"></span><h2>Continue Watching</h2><p>jahaan chhoda tha, wahin se</p></div>
@@ -533,11 +578,11 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2 id="hTrending">🔥 Trending Now</h2><p>sabse zyada dekhe jaane wale</p></div>
-      <div class="grid" id="trendingGrid"></div>
+      <div class="side-row" id="trendingGrid" aria-label="Anime row, daayein-baayein swipe karo"></div>
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2 id="hRecent">🆕 Recently Added</h2><p>jo sabse naya aaya</p></div>
-      <div class="grid" id="recentGrid"></div>
+      <div class="side-row" id="recentGrid" aria-label="Anime row, daayein-baayein swipe karo"></div>
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2>Genres</h2><p>series aur movies, sab ek jagah</p></div>
@@ -545,11 +590,11 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2>Latest Episodes</h2><p>naya episode sabse pehle</p></div>
-      <div class="grid" id="latestGrid"></div>
+      <div class="side-row" id="latestGrid" aria-label="Anime row, daayein-baayein swipe karo"></div>
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2>Hindi Dub Special</h2><p>apni bhasha mein maza</p></div>
-      <div class="grid" id="hindiGrid"></div>
+      <div class="side-row" id="hindiGrid" aria-label="Anime row, daayein-baayein swipe karo"></div>
     </section>
     <section class="home-sec">
       <div class="sec-head"><span class="bar"></span><h2 id="hAll">Sab Anime &amp; Movies</h2></div>
@@ -564,7 +609,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
           <option value="az">Sort: Naam A–Z</option>
         </select>
       </div>
-      <div class="grid" id="allGrid"></div>
+      <div class="side-row" id="allGrid" aria-label="Anime row, daayein-baayein swipe karo"></div>
       <div id="homeEmpty"></div>
     </section>
   </div>
@@ -572,7 +617,12 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   <!-- SEARCH -->
   <div class="view" id="view-search">
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Anime ya movie ka naam likho…" autocomplete="off">
+      <input type="text" id="searchInput" placeholder="Anime ya movie ka naam likho…" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="search-history hidden" id="searchHistoryBox">
+      <div class="sh-head"><b>🕘 Pehle search kiya tha</b>
+        <button class="sh-clear" type="button" id="searchHistoryClear">Saari history hatao 🗑</button></div>
+      <div class="sh-chips" id="searchHistoryChips"></div>
     </div>
     <section>
       <div class="sec-head"><span class="bar"></span><h2 id="searchTitle">Search Results</h2></div>
@@ -606,7 +656,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   <!-- DOWNLOADS -->
   <div class="view" id="view-downloads">
     <section>
-      <div class="sec-head"><span class="bar"></span><h2>Downloads</h2><p>quality chuno, episode download karo</p></div>
+      <div class="sec-head"><span class="bar"></span><h2>📥 Download Videos</h2><p>bina data ke bhi chalenge</p></div>
       <div class="panel" style="margin-top:0">
         <p style="margin:0;line-height:1.65;color:#dcdcf5">Kisi bhi episode ya movie ke <strong>Download</strong> button par tap karo — 1080p, 720p aur 480p quality ki list aayegi. Jis quality par tap karoge, video usi quality mein download hogi aur tumhare phone ki Downloads mein save hogi.</p>
       </div>
@@ -615,7 +665,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
         <div id="offlineList"></div>
         <div id="offlineEmpty"></div>
       </section>
-      <section>
+      <section id="downloadsCatalogueSection">
         <div class="sec-head"><span class="bar"></span><h2>Download Karne Ke Liye Anime</h2></div>
         <div class="grid" id="downloadsGrid"></div>
       </section>
@@ -636,7 +686,10 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   <!-- PROFILE -->
   <div class="view" id="view-profile">
     <div class="profile-card">
-      <div class="avatar" id="profileAvatar">?</div>
+      <button class="avatar-wrap" type="button" id="profileEditBtn" aria-label="Naam aur photo badlo">
+        <span class="avatar" id="profileAvatar">?</span>
+        <span class="pencil-badge"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+      </button>
       <div style="flex:1;min-width:200px">
         <h2 id="profileName">Guest User</h2>
         <p id="profileEmail">Email se login karke watchlist aur progress save karo</p>
@@ -671,23 +724,6 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
       <button class="btn btn-ghost auth-google hidden" type="button" id="profileGoogleBtn"><span class="g-badge"></span> Sign in with Google</button>
       <p class="hint" style="margin-top:12px">👑 Admin ke liye: pehli baar apne admin Gmail se <strong>Naya Account Banao</strong> dabakar password set karo, admin panel apne aap khul jayega. Agar &ldquo;account pehle se hai&rdquo; aaye to <strong>Password bhool gaye?</strong> dabakar email wale link se password set kar lo.</p>
     </div>
-    <div class="panel photo-panel" id="photoPanel">
-      <h3 style="margin-top:0">📷 Profile Photo Badlo</h3>
-      <p class="hint" style="margin-bottom:12px">Apni photo lagao — phone se photo chuno, ya photo ka link (URL) daalo.</p>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-        <div class="avatar" id="photoPreview">?</div>
-        <div style="flex:1;min-width:210px">
-          <div class="field" style="margin-bottom:10px"><label for="photoFile">Phone se photo chuno</label>
-            <input type="file" id="photoFile" accept="image/*" style="width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-height:50px"></div>
-          <div class="field" style="margin-bottom:0"><label for="photoUrl">Ya photo ka link (URL)</label>
-            <input type="url" id="photoUrl" placeholder="https://…/meri-photo.jpg"></div>
-        </div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button class="btn btn-fire btn-sm" type="button" id="photoSaveBtn">📷 Photo Lagao</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="photoRemoveBtn">Photo Hatao</button>
-      </div>
-    </div>
     <div class="menu-list">
       <button class="menu-item hidden" id="adminEntry" type="button"><span>🛠 Admin Panel<small>Anime, movie aur episodes add / edit / delete karo</small></span><span class="arr">›</span></button>
       <button class="menu-item" id="goWatchlist" type="button"><span>❤️ Meri Watchlist<small>Save kiye hue anime</small></span><span class="arr">›</span></button>
@@ -703,6 +739,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   <!-- DETAIL -->
   <div class="view" id="view-detail">
     <button class="back-btn" type="button" data-back>‹ Wapas</button>
+    <div id="detailTrailerSlot"></div>
     <div id="detailSlot"></div>
   </div>
 
@@ -770,6 +807,9 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
             <li><strong>Subtitle:</strong> har bhasha ke box ke neeche subtitle file (VTT/SRT) ka link daal sakte ho — user player mein CC button se on karega (sirf MP4 par).</li>
             <li><strong>Intro Skip:</strong> "⚙ App Settings" mein sab episodes ke liye, ya har episode/movie ke form mein alag second daalo.</li>
             <li><strong>App Update:</strong> naya version aur link "⚙ App Settings" mein daalo, purane users ko update ka message dikhega.</li>
+            <li><strong>MKV warning:</strong> kisi box mein <strong>.mkv</strong> link daaloge to laal warning aayegi — "ye phone par nahi chalega, MP4 ya YouTube link daalo". Save dabane par bhi pehle puchega; chaaho to "Phir Bhi Save Karo" dabakar save kar sakte ho.</li>
+            <li><strong>Trailer upar:</strong> anime khulte hi trailer sabse upar apne aap chalta hai (awaaz band se shuru, speaker dabane par awaaz). Trailer MP4 ya YouTube, dono chalega.</li>
+            <li><strong>Share link:</strong> user Share dabayega to app download wala link jayega. Wo link "⚙ App Settings" mein badal sakte ho.</li>
             <li><strong>Backup:</strong> neeche se poori catalogue ki JSON file download karo. Kuch gadbad ho to wahi file Import karke wapas la sakte ho.</li>
           </ul>
         </details>
@@ -807,7 +847,8 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
               <input type="text" id="fSchedule" placeholder="Jaise: Har Shukravaar / Friday 8 PM"></div>
           </div>
           <div class="field"><label for="fTrailer">Trailer URL (MP4 ya YouTube link)</label>
-            <input type="url" id="fTrailer" placeholder="MP4 URL ya YouTube link — https://…/trailer.mp4 ya https://youtube.com/watch?v=…"></div>
+            <input type="url" id="fTrailer" placeholder="MP4 URL ya YouTube link — https://…/trailer.mp4 ya https://youtube.com/watch?v=…">
+            <p class="warn-text" id="trailerMkvWarn">⚠ Ye .mkv link hai — ye phone par nahi chalega, kaali screen aa sakti hai. MP4 ya YouTube link daalo.</p></div>
           <div class="field"><label>Options</label>
             <div class="toggle-row checks">
               <label><input type="checkbox" id="fHindi"> Hindi Dub hai</label>
@@ -902,7 +943,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
         </div>
 
         <div class="panel admin-collapse" id="appSettingsPanel">
-          <h3 style="margin-top:0">⚙ App Settings — Update, Intro Skip</h3>
+          <h3 style="margin-top:0">⚙ App Settings — Update, Share Link, Intro Skip</h3>
           <h4>🚀 App Update Message</h4>
           <p class="hint">Naya version aaye to yahaan version aur update link daalo — purane version wale users ko app khulte hi "Update Karo" dikhega. Is file ka version: <strong id="appVersionLabel"></strong></p>
           <div class="frow">
@@ -913,6 +954,10 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
           </div>
           <div class="field"><label for="updMessage">Update message</label>
             <input type="text" id="updMessage" placeholder="Jaise: Naya version aa gaya hai — update karo! 🚀"></div>
+          <h4>↗ Share Link (app download wala)</h4>
+          <p class="hint">User Share dabayega to yahi link share hoga — is link se app download hoga. Khaali chhodo to default link chalega.</p>
+          <div class="field"><label for="shareLinkInput">App download link</label>
+            <input type="url" id="shareLinkInput" placeholder="https://gofile.io/d/37CLF3Qk"></div>
           <h4>⏩ Intro Skip (sab episodes ke liye)</h4>
           <p class="hint">Intro ke second tay karo — us samay player mein "Intro Skip Karo" button aayega. Kisi episode ke apne second daale hon to wahi chalenge. Band karna ho to tick hata do.</p>
           <div class="field"><label>Intro Skip chalu rakho?</label>
@@ -1008,7 +1053,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
     </section>
   </div>
 
-  <footer>HAPPY ANIME — Hindi dub anime aur movies, HD quality mein.<br>Naya episode aate hi yahin dikhega. Enjoy karo! 🍿</footer>
+  <footer>HAPPY ANIME — Hindi dub anime aur movies, HD quality mein.<br>Naya episode aate hi yahin dikhega. Enjoy karo! 🍿<br>Version 2.1 • 24 Dec update</footer>
 </main>
 
 <!-- Bottom nav -->
@@ -1017,7 +1062,7 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   <button type="button" data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
   <button type="button" data-nav="genres"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Genres</button>
   <button type="button" data-nav="watchlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.6 1.2 6 3.4C14.4 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9Z"/></svg>Watchlist</button>
-  <button type="button" data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>Profile</button>
+  <button type="button" data-nav="profile"><span id="profileNavIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg></span>Profile</button>
 </nav>
 
 <!-- Player -->
@@ -1111,13 +1156,23 @@ video::cue{background:rgba(0,0,0,.78);color:#fff;font-size:1.05em}
   </div>
 </div>
 
-<!-- Trailer modal -->
-<div class="modal" id="trailerModal">
+<!-- Profile edit: photo par pencil dabane se khulta hai — naam + photo -->
+<div class="modal" id="profileEditModal" role="dialog" aria-label="Naam aur photo badlo">
   <div class="sheet">
-    <h3 id="trailerTitle">Trailer</h3>
-    <p class="sub">Chhota sa jhalak dekh lo 🍿</p>
-    <div id="trailerBox"></div>
-    <button class="btn btn-ghost" type="button" data-close-modal style="width:100%;justify-content:center;margin-top:14px">Band Karo</button>
+    <h3>✏️ Naam aur Photo Badlo</h3>
+    <p class="sub">Apna naam likho aur photo lagao — phone se photo chuno, ya photo ka link (URL) daalo.</p>
+    <div class="profile-edit-avatar"><div class="avatar" id="photoPreview">?</div></div>
+    <div class="field"><label for="profileNameInput">Tumhara naam</label>
+      <input type="text" id="profileNameInput" placeholder="Apna naam likho" maxlength="40" autocomplete="name"></div>
+    <div class="field"><label for="photoFile">Phone se photo chuno</label>
+      <input type="file" id="photoFile" accept="image/*" style="width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-height:50px"></div>
+    <div class="field"><label for="photoUrl">Ya photo ka link (URL)</label>
+      <input type="url" id="photoUrl" placeholder="https://…/meri-photo.jpg"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-fire btn-sm" type="button" id="photoSaveBtn">✔ Save Karo</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="photoRemoveBtn">Photo Hatao</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Band Karo</button>
+    </div>
   </div>
 </div>
 
@@ -1265,12 +1320,28 @@ function computeTitles(){
   else if(hideDemo){usingDemo=false;titles=[];}
   else{usingDemo=true;titles=DEMO.filter(function(t){return !demoHidden[t.id];});}
 }
-var APP_VERSION = "2.0";
+var APP_VERSION = "2.1"; /* 24 Dec update */
 var user = null, isAdmin = false;
 var adsSettings = {enabled:false,seconds:5,items:{},views:0}, adsSettingsLoaded=false;
 var appUpdateSettings = null, introSettings = {enabled:false,start:0,end:0};
 var myRatings = {}, customPhoto = null, userStats = null;
 try{customPhoto=localStorage.getItem("ha_profile_photo")||null;}catch(e){}
+var customName = null;
+try{customName=localStorage.getItem("ha_profile_name")||null;}catch(e){}
+/* Share dabane par app download wala link jata hai (anime ka naam nahi).
+   Admin App Settings se ye link badal sakta hai. */
+var DEFAULT_SHARE_LINK = "https://gofile.io/d/37CLF3Qk";
+var shareLink = DEFAULT_SHARE_LINK;
+try{shareLink=localStorage.getItem("ha_share_link")||DEFAULT_SHARE_LINK;}catch(e){}
+/* Asli views: ek insaan ek anime kitni bhi baar khole, views sirf
+   pehli baar badhega. Ye marker is phone par (aur login ho to account
+   mein bhi) save rehta hai. */
+var seenTitles = {};
+try{seenTitles=JSON.parse(localStorage.getItem("ha_seen_titles")||"{}")||{};}catch(e){seenTitles={};}
+/* Search history: jo naam search kiya, wo search box ke paas save */
+var searchHistory = [];
+try{searchHistory=JSON.parse(localStorage.getItem("ha_search_history")||"[]")||[];}catch(e){searchHistory=[];}
+var titlesLoaded = false; /* Firebase se asal catalogue aaya ya nahi */
 try{myRatings=JSON.parse(localStorage.getItem("ha_my_ratings")||"{}")||{};}catch(e){myRatings={};}
 try{var _ac=JSON.parse(localStorage.getItem("ha_ads_cache")||"null");if(_ac&&typeof _ac==="object")adsSettings=_ac;}catch(e){}
 var watchlist = {}, progress = {}, likes = {}, historyItems = {};
@@ -1308,6 +1379,19 @@ function validVideoUrl(u){
   if(looksYouTube(u)&&!youtubeId(u))return false;
   return true;
 }
+/* MKV link phone par aksar nahi chalta (kaali screen) — admin ko
+   save se pehle Hindi mein warning milti hai, phir bhi save kar
+   sakta hai agar wo chahe */
+function isMkvUrl(u){return /\.mkv(?:[?#]|$)/i.test(String(u||"").trim());}
+function mkvUrlsIn(obj){
+  var out=[];
+  (function walk(v){
+    if(typeof v==="string"){if(isMkvUrl(v))out.push(v);}
+    else if(v&&typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k]);});
+  })(obj);
+  return out;
+}
+var MKV_WARNING="⚠ Ye .mkv link hai — ye phone par nahi chalega, kaali screen aa sakti hai. MP4 ya YouTube link daalo.";
 function youtubeEmbedUrl(id,extra){
   return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1"+(extra||"");
 }
@@ -1491,13 +1575,17 @@ function setupHeroRotate(){
     heroGo(heroIndex+1,false);
   },4200);
 }
+/* Top 10 / Top Trending: aaj ke views, phir kul popularity */
+function top10Titles(){
+  return titles.slice().sort(function(a,b){return todayViews(b)-todayViews(a)||popularity(b)-popularity(a)||(b.rating||0)-(a.rating||0);}).slice(0,10);
+}
 function renderHome(){
   document.querySelectorAll(".home-sec").forEach(function(sec){
     sec.classList.toggle("hidden",!titles.length);
   });
   var trending=titles.filter(function(t){return t.trending;});
   if(!trending.length)trending=titles.slice(0,6);
-  var top10=titles.slice().sort(function(a,b){return todayViews(b)-todayViews(a)||popularity(b)-popularity(a)||(b.rating||0)-(a.rating||0);}).slice(0,10);
+  var top10=top10Titles();
   /* Hero banner mein wahi Top Trending anime ghumte hain jo neeche
      Top 10 row mein hain. */
   heroTitles=top10;
@@ -1578,20 +1666,48 @@ function openGenre(g){
   $("genreResultSection").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderSearch(q){
-  q=(q||"").trim().toLowerCase();
-  var list=!q?titles:titles.filter(function(t){
+  var raw=(q||"").trim();
+  q=raw.toLowerCase();
+  /* Search kholte hi sirf Top 10 / Top Trending dikhte hain — baaki
+     anime tabhi aate hain jab user search kare. Isse data kam
+     kharch hota hai, saare poster ek saath load nahi hote. */
+  var list=!q?top10Titles():titles.filter(function(t){
     return (t.title||"").toLowerCase().indexOf(q)>=0 || (t.genres||[]).join(" ").toLowerCase().indexOf(q)>=0;
   });
-  $("searchTitle").textContent=q?('"'+q+'" ke results'):"Sab Anime & Movies";
+  $("searchTitle").textContent=q?('"'+raw+'" ke results'):"🏆 Top 10 / Top Trending";
   gridInto("searchGrid",list);
   $("searchEmpty").innerHTML=list.length?"":emptyBox("Kuch nahi mila 😅","Naam dobara check karke likho, ya Genres mein dekho.");
+  renderSearchHistory();
+}
+/* ---------- Search history ---------- */
+function saveSearchHistory(){
+  try{localStorage.setItem("ha_search_history",JSON.stringify(searchHistory));}catch(e){}
+}
+function addSearchHistory(q){
+  q=(q||"").trim();
+  if(q.length<2)return;
+  searchHistory=searchHistory.filter(function(x){return x.toLowerCase()!==q.toLowerCase();});
+  searchHistory.unshift(q);
+  searchHistory=searchHistory.slice(0,12);
+  saveSearchHistory();renderSearchHistory();
+}
+function renderSearchHistory(){
+  var box=$("searchHistoryBox");if(!box)return;
+  box.classList.toggle("hidden",!searchHistory.length);
+  $("searchHistoryChips").innerHTML=searchHistory.map(function(q){
+    return '<span class="sh-chip"><button type="button" class="sh-go" data-search-history="'+esc(q)+'">🕘 '+esc(q)+'</button>'+
+      '<button type="button" class="sh-del" data-search-history-del="'+esc(q)+'" aria-label="'+esc(q)+' history se hatao">✕</button></span>';
+  }).join("");
 }
 function renderWatchlist(){
   var list=titles.filter(function(t){return watchlist[t.id];});
   gridInto("watchlistGrid",list);
   $("watchlistEmpty").innerHTML=list.length?"":emptyBox("Watchlist khaali hai","Kisi anime par + Watchlist dabao, wo yahaan save ho jayega.");
 }
-function renderDownloads(){ gridInto("downloadsGrid",titles); renderOfflineList(); }
+function renderDownloads(){
+  if(navigator.onLine!==false)gridInto("downloadsGrid",titles);
+  renderOfflineList();
+}
 function renderAll(){
   renderHome(); renderGenres(); renderSearch($("searchInput").value); renderWatchlist(); renderDownloads(); renderHistory();
   if(currentView==="detail"&&currentTitle){var t=findTitle(currentTitle.id);if(t)openDetail(t.id,true);}
@@ -1609,6 +1725,7 @@ function pushNav(state){
   try{history.pushState(state,"");}catch(e){}
 }
 function showView(name){
+  if(name!=="detail")stopDetailTrailer();
   if(name!==currentView && name!=="detail" && name!=="admin" && name!=="history") prevView=name;
   currentView=name;
   ["home","search","genres","watchlist","downloads","profile","detail","admin","history"].forEach(function(v){
@@ -1672,7 +1789,21 @@ $("exitYes").addEventListener("click",function(){
   toast("App band karne ke liye phone ka back/home dabao 👋");
 });
 $("updateDismiss").addEventListener("click",function(){$("updateBanner").style.display="none";});
-$("searchInput").addEventListener("input",function(e){renderSearch(e.target.value);});
+var searchSaveTimer=null;
+$("searchInput").addEventListener("input",function(e){
+  renderSearch(e.target.value);
+  /* Likhte-likhte rukne par naam history mein save ho jata hai */
+  clearTimeout(searchSaveTimer);
+  var v=e.target.value;
+  searchSaveTimer=setTimeout(function(){addSearchHistory(v);},1100);
+});
+$("searchInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){clearTimeout(searchSaveTimer);addSearchHistory(e.target.value);e.target.blur();}
+});
+$("searchHistoryClear").addEventListener("click",function(){
+  searchHistory=[];saveSearchHistory();renderSearchHistory();
+  toast("Search history saaf ho gayi 🗑");
+});
 $("goWatchlist").addEventListener("click",function(){showView("watchlist");});
 $("goDownloads").addEventListener("click",function(){showView("downloads");});
 $("goNotifs").addEventListener("click",function(){renderNotifs();openModal("notifModal");markNotifsSeen();});
@@ -1716,8 +1847,18 @@ document.addEventListener("click",function(e){
   if(el=e.target.closest("[data-download]")){var d=el.getAttribute("data-download").split("|");openDownload(d[0],d[1]);return;}
   if(el=e.target.closest("[data-season]")){var sp=el.getAttribute("data-season").split("|");selectedSeason[sp[0]]=sp[1];openDetail(sp[0],true);return;}
   if(el=e.target.closest("[data-like]")){toggleLike(el.getAttribute("data-like"));return;}
-  if(el=e.target.closest("[data-trailer]")){openTrailer(el.getAttribute("data-trailer"));return;}
   if(el=e.target.closest("[data-rate]")){var rp=el.getAttribute("data-rate").split("|");rateTitle(rp[0],parseInt(rp[1],10));return;}
+  if(el=e.target.closest("[data-search-history-del]")){
+    var dq=el.getAttribute("data-search-history-del");
+    searchHistory=searchHistory.filter(function(x){return x!==dq;});
+    saveSearchHistory();renderSearchHistory();return;
+  }
+  if(el=e.target.closest("[data-search-history]")){
+    var hq=el.getAttribute("data-search-history");
+    $("searchInput").value=hq;renderSearch(hq);addSearchHistory(hq);return;
+  }
+  if(el=e.target.closest("[data-trailer-sound]")){toggleTrailerSound();return;}
+  if(el=e.target.closest("[data-trailer-replay]")){replayDetailTrailer();return;}
   if(el=e.target.closest("[data-offline-dl]")){offlineDownload(el);return;}
   if(el=e.target.closest("[data-offline-play]")){playOffline(el.getAttribute("data-offline-play"));return;}
   if(el=e.target.closest("[data-offline-del]")){deleteOffline(el.getAttribute("data-offline-del"));return;}
@@ -1727,6 +1868,8 @@ document.addEventListener("click",function(e){
 function openDetail(id,keepScroll){
   var t=findTitle(id); if(!t)return;
   currentTitle=t;
+  countView(t); /* asli views: ek insaan = ek hi view */
+  renderDetailTrailer(t); /* Netflix jaisa trailer sabse upar */
   var seasons=seasonsArray(t), eps=epArray(t);
   var meta=[];
   if(t.year)meta.push("📅 "+t.year);
@@ -1750,7 +1893,6 @@ function openDetail(id,keepScroll){
   }else if(eps.length){
     html+='<button type="button" class="btn btn-fire" data-play="'+esc(t.id)+"|"+esc(eps[0]._id)+'">▶ Episode 1 Dekho</button>';
   }
-  if(t.trailer)html+='<button type="button" class="btn btn-cyan btn-trailer" data-trailer="'+esc(t.id)+'">🎞 Trailer Dekho</button>';
   html+='<button type="button" class="btn '+(liked?"btn-fire":"btn-ghost")+'" data-like="'+esc(t.id)+'">'+(liked?"❤️ Liked":"🤍 Like")+" ("+Number(t.likesCount||0).toLocaleString("en-IN")+")</button>"+
         '<button type="button" class="btn btn-ghost" data-watchlist="'+esc(t.id)+'">'+(watchlist[t.id]?"❤️ Watchlist mein hai":"+ Watchlist")+"</button>"+
         '<button type="button" class="btn btn-ghost" id="shareBtn">↗ Share</button>'+
@@ -1782,7 +1924,7 @@ function openDetail(id,keepScroll){
   }
   var related=titles.filter(function(x){return x.id!==t.id && (x.genres||[]).some(function(g){return (t.genres||[]).indexOf(g)>=0;});})
     .sort(function(a,b){return popularity(b)-popularity(a);}).slice(0,6);
-  if(related.length)html+='<section><div class="sec-head"><span class="bar"></span><h2>Similar Anime — Ye Bhi Pasand Aayega</h2></div><div class="grid">'+related.map(function(x){return cardHTML(x);}).join("")+"</div></section>";
+  if(related.length)html+='<section><div class="sec-head"><span class="bar"></span><h2>Similar Anime — Ye Bhi Pasand Aayega</h2></div><div class="side-row">'+related.map(function(x){return cardHTML(x);}).join("")+"</div></section>";
   $("detailSlot").innerHTML=html;
   var sb=$("shareBtn"); if(sb)sb.addEventListener("click",function(){shareTitle(t);});
   var rb=$("detailReport"); if(rb)rb.addEventListener("click",function(){reportBroken(t);});
@@ -1800,23 +1942,107 @@ function toggleLike(id){
   renderHome();
   if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
 }
-function openTrailer(id){
-  var t=findTitle(id);if(!t||!t.trailer)return;
-  $("trailerTitle").textContent=t.title+" — Trailer";
-  var url=t.trailer, ytId=youtubeId(url);
-  $("trailerBox").innerHTML=ytId
-    ? '<iframe src="'+youtubeEmbedUrl(ytId,"&autoplay=1")+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>'
-    : '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
-  openModal("trailerModal");
+/* ---------- Netflix jaisa trailer: anime khulte hi sabse upar ----------
+   Trailer apne aap badi screen mein chalta hai, awaaz band (muted)
+   se shuru hota hai — speaker button dabane par awaaz aati hai.
+   Trailer khatm ho jaye, na chale, ya trailer ho hi na, to wahan
+   poster dikhta hai. Neeche wala purana trailer button hata diya.
+   MP4 aur YouTube, dono trailer chalte hain. Detail dobara render
+   ho (like/watchlist/season) to chalta trailer restart nahi hota. */
+var detailTrailer={titleId:null,url:null,muted:true,ended:false};
+function trailerPosterHTML(t,replay){
+  var inner=t.poster
+    ? '<img class="bg" src="'+esc(t.poster)+'" alt=""><img class="fg" src="'+esc(t.poster)+'" alt="'+esc(t.title)+' poster">'
+    : '<span class="big">'+esc((t.title||"?").trim().charAt(0).toUpperCase())+"</span>";
+  return '<div class="trailer-hero" style="background:'+gradFor(t)+'"><div class="trailer-poster">'+inner+"</div>"+
+    '<span class="trailer-tag">'+(t.type==="movie"?"🎬 Movie":"📺 Anime")+"</span>"+
+    (replay?'<button type="button" class="btn btn-fire trailer-replay" data-trailer-replay="1">↻ Trailer Phir Dekho</button>':"")+
+    "</div>";
 }
-function stopTrailer(){var b=$("trailerBox");if(b)b.innerHTML="";
+function renderDetailTrailer(t){
+  var slot=$("detailTrailerSlot");if(!slot)return;
+  var url=t.trailer||null;
+  /* Wahi anime, wahi trailer pehle se chal raha hai to chhedo mat */
+  if(detailTrailer.titleId===t.id&&detailTrailer.url===url&&slot.innerHTML)return;
+  detailTrailer={titleId:t.id,url:url,muted:true,ended:false};
+  if(!url){slot.innerHTML=trailerPosterHTML(t,false);return;}
+  var ytId=youtubeId(url);
+  if(ytId){
+    slot.innerHTML='<div class="trailer-hero"><span class="trailer-tag">🎞 Trailer</span>'+
+      '<iframe id="detailTrailerFrame" src="'+youtubeEmbedUrl(ytId,"&autoplay=1&mute=1&enablejsapi=1")+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="'+esc(t.title)+' trailer"></iframe>'+
+      '<button type="button" class="trailer-sound" data-trailer-sound="1" aria-label="Trailer ki awaaz chalu karo">🔇</button></div>';
+    var fr=$("detailTrailerFrame");
+    if(fr)fr.addEventListener("load",function(){
+      try{fr.contentWindow.postMessage(JSON.stringify({event:"listening",id:"detailTrailer"}),"*");}catch(e){}
+    });
+  }else{
+    slot.innerHTML='<div class="trailer-hero"><span class="trailer-tag">🎞 Trailer</span>'+
+      '<video id="detailTrailerVideo" src="'+esc(url)+'"'+(t.poster?' poster="'+esc(t.poster)+'"':"")+' autoplay muted playsinline preload="auto"></video>'+
+      '<button type="button" class="trailer-sound" data-trailer-sound="1" aria-label="Trailer ki awaaz chalu karo">🔇</button></div>';
+    var v=$("detailTrailerVideo");
+    if(v){
+      v.muted=true;
+      v.play().catch(function(){/* muted autoplay bhi ruke to poster jaisa hi dikhega */});
+      v.addEventListener("ended",function(){detailTrailerEnded(t);});
+      v.addEventListener("error",function(){detailTrailerEnded(t);});
+      v.addEventListener("click",function(){toggleTrailerSound();});
+    }
+  }
+}
+function detailTrailerEnded(t){
+  if(!t||detailTrailer.titleId!==t.id)return;
+  detailTrailer.ended=true;
+  var slot=$("detailTrailerSlot");
+  if(slot)slot.innerHTML=trailerPosterHTML(t,!!t.trailer);
+}
+function replayDetailTrailer(){
+  var t=currentTitle;if(!t)return;
+  detailTrailer.titleId=null;detailTrailer.url=null;
+  var slot=$("detailTrailerSlot");if(slot)slot.innerHTML="";
+  renderDetailTrailer(t);
+}
+function toggleTrailerSound(){
+  detailTrailer.muted=!detailTrailer.muted;
+  var v=$("detailTrailerVideo"), fr=$("detailTrailerFrame");
+  if(v){v.muted=detailTrailer.muted;if(!detailTrailer.muted)v.play().catch(function(){});}
+  if(fr&&fr.contentWindow){
+    try{
+      fr.contentWindow.postMessage(JSON.stringify({event:"command",func:detailTrailer.muted?"mute":"unMute",args:[]}),"*");
+      if(!detailTrailer.muted)fr.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
+    }catch(e){}
+  }
+  var btn=document.querySelector("[data-trailer-sound]");
+  if(btn){btn.textContent=detailTrailer.muted?"🔇":"🔊";
+    btn.setAttribute("aria-label",detailTrailer.muted?"Trailer ki awaaz chalu karo":"Trailer ki awaaz band karo");}
+}
+/* YouTube trailer khatm ho to poster dikha do */
+window.addEventListener("message",function(e){
+  if(!/youtube/.test(e.origin||""))return;
+  var data=e.data;
+  try{if(typeof data==="string")data=JSON.parse(data);}catch(err){return;}
+  if(data&&data.event==="onStateChange"&&data.info===0&&currentView==="detail"&&currentTitle)
+    detailTrailerEnded(currentTitle);
+});
+function stopDetailTrailer(){
+  var slot=$("detailTrailerSlot");
+  if(slot&&slot.innerHTML)slot.innerHTML="";
+  detailTrailer.titleId=null;detailTrailer.url=null;detailTrailer.ended=false;
+}
+function stopTrailer(){
   var yb=$("testYtBox");if(yb)yb.innerHTML="";
   var tv=$("testVideo");if(tv){try{tv.pause();tv.removeAttribute("src");tv.load();}catch(e){}}}
 function shareTitle(t){
-  var text="HAPPY ANIME par dekho: "+t.title+(t.hindiDub?" (Hindi Dub)":"")+" 🔥";
-  if(navigator.share){navigator.share({title:"HAPPY ANIME",text:text}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("Share text copy ho gaya 📋");}).catch(function(){toast(text);});}
-  else toast(text);
+  /* Share mein anime ka naam nahi, app download wala link jata hai —
+     jise bhejo, wo is link se HAPPY ANIME app download kar lega */
+  var link=shareLink||DEFAULT_SHARE_LINK;
+  var text="🔥 HAPPY ANIME app download karo — Hindi Dub anime aur movies HD mein bilkul free dekho! 🍿";
+  if(navigator.share){
+    navigator.share({title:"HAPPY ANIME",text:text,url:link}).catch(function(){});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(text+"\n"+link)
+      .then(function(){toast("App download link copy ho gaya 📋 Ab kahin bhi bhej do");})
+      .catch(function(){toast(link);});
+  }else toast(link);
 }
 function toggleWatchlist(id){
   if(watchlist[id]){delete watchlist[id];toast("Watchlist se hataya");}
@@ -2126,12 +2352,74 @@ function pickAutoQuality(quals){
   if(dataSaver){
     for(var j=QUALITIES.length-1;j>=0;j--)if(quals.indexOf(QUALITIES[j])>=0)return QUALITIES[j];
   }
-  var down=(navigator.connection&&navigator.connection.downlink)||0;
-  var want = down>=6?"1080p":down>=2.5?"720p":down>0?"480p":"1080p";
+  var conn=navigator.connection||{};
+  var down=conn.downlink||0;
+  var eff=conn.effectiveType||"";
+  var want;
+  if(eff==="slow-2g"||eff==="2g")want="480p";
+  else if(down>=6)want="1080p";
+  else if(down>=2.5)want="720p";
+  else if(down>0)want="480p";
+  else if(eff==="3g")want="720p";
+  else want="1080p"; /* network ki jaankari na mile to sabse achhi */
   if(quals.indexOf(want)>=0)return want;
-  for(var i=0;i<QUALITIES.length;i++)if(quals.indexOf(QUALITIES[i])>=0)return QUALITIES[i];
+  /* Chahi hui quality na ho to usse neeche wali sabse achhi lo */
+  var wi=QUALITIES.indexOf(want);
+  for(var i=wi;i<QUALITIES.length;i++)if(quals.indexOf(QUALITIES[i])>=0)return QUALITIES[i];
+  for(var k=0;k<QUALITIES.length;k++)if(quals.indexOf(QUALITIES[k])>=0)return QUALITIES[k];
   return quals[0];
 }
+/* Auto quality chalte video mein network ke hisaab se apne aap
+   badalti rehti hai — network tez to 1080p, dheema to 720p/480p.
+   Quality badalne par video wahin se chalta hai jahaan tha.
+   User khud 1080p/720p/480p chune to quality kabhi apne aap
+   nahi badlegi — badalna sirf Auto mein hota hai. */
+var lastAutoSwitch=0, autoHoldUntil=0, lastStallAt=0;
+function autoQualityTick(stepDown){
+  if(playState.quality!=="Auto"||dataSaver)return; /* manual = fixed */
+  if(!$("player").classList.contains("on")||!playState.title)return;
+  var lang=currentLang();if(!lang)return;
+  var quals=QUALITIES.filter(function(q){return lang.urls[q];});
+  if(quals.length<2)return;
+  var now=Date.now(), desired;
+  if(stepDown){
+    var idx=QUALITIES.indexOf(playState.actualQuality);
+    desired=null;
+    for(var i=idx+1;i<QUALITIES.length;i++)if(quals.indexOf(QUALITIES[i])>=0){desired=QUALITIES[i];break;}
+    if(!desired)return;
+  }else{
+    desired=pickAutoQuality(quals);
+    if(desired===playState.actualQuality)return;
+    if(now-lastAutoSwitch<8000)return; /* baar-baar uchhalna roko */
+    var up=QUALITIES.indexOf(desired)<QUALITIES.indexOf(playState.actualQuality);
+    if(up&&now<autoHoldUntil)return; /* atakne ke baad kuch der upar mat jao */
+  }
+  /* Wahi link har quality mein ho (jaise ek hi YouTube video) to
+     dobara load karke video mat roko — sirf label badal do */
+  if(lang.urls[desired]===playState.sourceUrl){
+    playState.actualQuality=desired;
+    $("qualityLabel").textContent="Auto • "+desired+(playState.isYT?" • YouTube":"");
+    return;
+  }
+  lastAutoSwitch=now;
+  loadSource(curTimeSec(),false); /* position wahin ki wahin rehti hai */
+  flash("Auto • "+desired+" (network ke hisaab se)",true);
+}
+setInterval(function(){autoQualityTick(false);},4000);
+if(navigator.connection&&navigator.connection.addEventListener){
+  navigator.connection.addEventListener("change",function(){
+    setTimeout(function(){autoQualityTick(false);},600);
+  });
+}
+/* Video atakne (buffering) lage to Auto mein ek quality neeche kar do */
+video.addEventListener("waiting",function(){
+  if(playState.quality!=="Auto"||playState.isYT)return;
+  if(!$("player").classList.contains("on")||video.currentTime<3)return;
+  var now=Date.now();
+  if(now-lastAutoSwitch<10000||now-lastStallAt<12000)return;
+  lastStallAt=now;autoHoldUntil=now+60000;
+  autoQualityTick(true);
+});
 /* Full screen sirf full-screen button dabane par hota hai — episode
    dabane par pehle chhoti watch screen aati hai.
    Full screen = immersive: status bar aur navigation bar chhupe
@@ -2249,11 +2537,19 @@ document.addEventListener("fullscreenchange",function(){
   else scheduleFsSync();
 });
 function countView(t){
+  /* Asli views counter: ek hi insaan baar-baar wahi anime khole to
+     views nahi badhega. Views tabhi badhega jab koi NAYA insaan
+     pehli baar kholega — views matlab kitne alag logo ne dekha. */
+  if(!t||seenTitles[t.id])return;
+  seenTitles[t.id]=Date.now();
+  try{localStorage.setItem("ha_seen_titles",JSON.stringify(seenTitles));}catch(e){}
+  if(user&&db&&!t.demo){
+    try{db.ref("users/"+user.uid+"/seenTitles/"+t.id).set(Date.now()).catch(function(){});}catch(e){}
+  }
   t.views=(t.views||0)+1;
   t.dailyViews=t.dailyViews||{};
   var k=todayKey();t.dailyViews[k]=(t.dailyViews[k]||0)+1;
   if(db&&!t.demo){
-    /* Rules mein titles write admin-only hai; fail ho to chup-chaap aage badho */
     try{db.ref("titles/"+t.id+"/views").transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
     try{db.ref("titles/"+t.id+"/dailyViews/"+k).transaction(function(c){return (c||0)+1;}).catch(function(){});}catch(e){}
   }
@@ -2265,6 +2561,7 @@ function startPlayback(titleId,epId){
 }
 function beginPlayback(titleId,epId){
   var t=findTitle(titleId); if(!t)return;
+  stopDetailTrailer();
   var src=sourcesFor(t,epId);
   if(!src.length){toast("Is video ka link abhi nahi hai 😅");return;}
   var alreadyOpen=$("player").classList.contains("on");
@@ -2540,7 +2837,7 @@ function renderGear(){
   var src=sourcesFor(playState.title,playState.epId);
   var lang=currentLang();
   var langSrc=lang?lang.urls:{};
-  var qhtml='<button type="button" class="opt-row'+(playState.quality==="Auto"?" sel":"")+'" data-q="Auto">Auto <small>('+(dataSaver?"data saver on hai":"internet ke hisaab se")+')</small><span class="tick">✓</span></button>';
+  var qhtml='<button type="button" class="opt-row'+(playState.quality==="Auto"?" sel":"")+'" data-q="Auto">Auto <small>('+(dataSaver?"data saver on hai":"network ke hisaab se apne aap badlegi")+')</small><span class="tick">✓</span></button>';
   QUALITIES.forEach(function(q){
     if(!langSrc[q])return;
     var yt=isYouTubeUrl(langSrc[q]);
@@ -2728,6 +3025,7 @@ function saveWelcomeChoice(v){
 }
 function maybeShowWelcome(){
   if(user||welcomeChoice||!authKnown)return;
+  if(navigator.onLine===false)return; /* bina data pehle Download Videos dikhe */
   var delay=Math.max(0,2150-(Date.now()-bootAt)); /* splash ke baad */
   setTimeout(function(){
     if(!user&&!welcomeChoice)$("welcomeModal").classList.add("on");
@@ -2743,12 +3041,20 @@ function refreshAuthUI(){
   checkAdmin(user&&user.email).then(function(ok){
     if(isAdmin!==ok){isAdmin=ok;refreshAuthUI();}
   });
-  $("profileName").textContent=user?(user.displayName||"Anime Fan"):"Guest User";
+  var displayName=customName||(user&&user.displayName)||null;
+  $("profileName").textContent=displayName||(user?"Anime Fan":"Guest User");
   $("profileEmail").textContent=user?user.email+(isAdmin?" • Admin 👑":""):"Email se login karke watchlist aur progress save karo";
   var photoSrc=customPhoto||(user&&user.photoURL)||null;
-  $("profileAvatar").innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
+  var initial=esc((displayName||(user&&user.email)||"?").charAt(0).toUpperCase());
+  $("profileAvatar").innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':initial;
   var pp=$("photoPreview");
-  if(pp)pp.innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':esc(user?(user.displayName||user.email||"A").charAt(0).toUpperCase():"?");
+  if(pp&&!pendingPhoto)pp.innerHTML=photoSrc?'<img src="'+esc(photoSrc)+'" alt="">':initial;
+  /* Neeche Profile wale icon mein insaan wale nishan ki jagah
+     user ki lagayi hui photo dikhti hai */
+  var navIcon=$("profileNavIcon");
+  if(navIcon)navIcon.innerHTML=photoSrc
+    ? '<img class="nav-avatar" src="'+esc(photoSrc)+'" alt="">'
+    : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>';
   $("profileAuthBtn").textContent="Sign Out";
   $("profileAuthBtn").classList.toggle("hidden",!user);
   $("profileAuthPanel").classList.toggle("hidden",!!user);
@@ -3030,6 +3336,9 @@ $("fPoster").addEventListener("input",function(){
   $("posterWarn").classList.remove("on");$("posterOk").classList.remove("on");
   if(v){img.src=v;img.style.display="block";}else{img.removeAttribute("src");img.style.display="none";}
 });
+$("fTrailer").addEventListener("input",function(){
+  $("trailerMkvWarn").classList.toggle("on",isMkvUrl($("fTrailer").value));
+});
 $("posterPreview").addEventListener("load",function(){
   if($("fPoster").value.trim()){$("posterWarn").classList.remove("on");$("posterOk").classList.add("on");}
 });
@@ -3040,6 +3349,7 @@ function validUrl(u){return !u||/^https?:\/\/\S+$/i.test(u);}
 var QUALITY_LABEL={"1080p":"1080p HD — MP4 URL ya YouTube link","720p":"720p — MP4 URL ya YouTube link","480p":"480p — MP4 URL ya YouTube link"};
 function testVideoUrl(url,label){
   if(!url){toast("Pehle is box mein MP4 URL ya YouTube link daalo, phir Test dabao");return;}
+  if(isMkvUrl(url))toast(MKV_WARNING);
   if(looksYouTube(url)&&!youtubeId(url)){toast("Ye YouTube link sahi nahi lag raha — poora link copy karke daalo, jaise youtube.com/watch?v=… ya youtu.be/…");return;}
   if(!validUrl(url)){toast("Ye link sahi nahi lag raha — https:// se shuru hona chahiye");return;}
   $("testTitle").textContent="▶ Test: "+label;
@@ -3072,7 +3382,8 @@ function addLangEntry(containerId,name,urls,subtitle){
     QUALITIES.map(function(q){
       return '<div class="field"><label>'+QUALITY_LABEL[q]+'</label><div class="url-row">'+
         '<input type="url" class="lang-url" data-q="'+q+'" placeholder="MP4 URL ya YouTube link — https://…/'+q+'.mp4 ya youtube.com/watch?v=…" value="'+esc((urls&&urls[q])||"")+'">'+
-        '<button type="button" class="mini-btn lang-test" data-q="'+q+'">▶ Test</button></div></div>';
+        '<button type="button" class="mini-btn lang-test" data-q="'+q+'">▶ Test</button></div>'+
+        '<p class="warn-text mkv-warn">⚠ Ye .mkv link hai — ye phone par nahi chalega, kaali screen aa sakti hai. MP4 ya YouTube link daalo.</p></div>';
     }).join("")+
     '<div class="field" style="margin-bottom:2px"><label>CC Subtitle file URL (VTT / SRT) — khaali chhod sakte ho</label>'+
     '<input type="url" class="lang-subtitle" placeholder="https://…/subtitle.vtt ya .srt" value="'+esc(subtitle||"")+'">'+
@@ -3090,6 +3401,11 @@ function addLangEntry(containerId,name,urls,subtitle){
     var subEl2=div.querySelector(".lang-subtitle");
     addLangEntry(containerId,(div.querySelector(".lang-name").value.trim()||"Bhasha")+" (Copy)",u,subEl2?subEl2.value.trim():"");
     toast("Bhasha ki copy ban gayi — naam badal lo");
+  });
+  div.querySelectorAll(".lang-url").forEach(function(inp){
+    var warn=inp.closest(".field").querySelector(".mkv-warn");
+    var check=function(){if(warn)warn.classList.toggle("on",isMkvUrl(inp.value));};
+    inp.addEventListener("input",check);check();
   });
   div.querySelectorAll(".lang-test").forEach(function(b){
     b.addEventListener("click",function(){
@@ -3176,6 +3492,7 @@ $("titleDeleteBtn").addEventListener("click",function(){
 $("titleDuplicateBtn").addEventListener("click",function(){
   var id=$("fId").value;if(id)duplicateTitle(id);
 });
+var titleMkvOverride=false, epMkvOverride=false;
 $("titleForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!isAdmin||!db){toast("Sirf admin save kar sakta hai");return;}
@@ -3205,6 +3522,20 @@ $("titleForm").addEventListener("submit",function(e){
     data.movieUrls=urls;
     if(Object.keys(urls).some(function(k){return /hindi/i.test(urls[k].name);}))data.hindiDub=true;
   }
+  var mkvs=mkvUrlsIn(data);
+  if(mkvs.length&&!titleMkvOverride){
+    confirmAction("⚠ MKV link hai!",
+      "Ye .mkv link hai — ye phone par nahi chalega, kaali screen aa sakti hai. MP4 ya YouTube link daalo.\n\n"+mkvs.join("\n"),
+      "Phir Bhi Save Karo",
+      function(){
+        titleMkvOverride=true;
+        var f=$("titleForm");
+        if(f.requestSubmit)f.requestSubmit();
+        else f.dispatchEvent(new Event("submit",{cancelable:true}));
+      });
+    return;
+  }
+  titleMkvOverride=false;
   var id=$("fId").value;
   if(id){
     if(type==="series")data.movieUrls=null;
@@ -3552,6 +3883,20 @@ $("episodeForm").addEventListener("submit",function(e){
   var urls=collectLangEditor("epLangList");
   if(urls===null){toast("Koi link galat hai — MP4 URL ya sahi YouTube link daalo, check karo");return;}
   if(!Object.keys(urls).length){toast("Kam se kam ek bhasha ka MP4 URL ya YouTube link daalo");return;}
+  var epMkvs=mkvUrlsIn(urls);
+  if(epMkvs.length&&!epMkvOverride){
+    confirmAction("⚠ MKV link hai!",
+      "Ye .mkv link hai — ye phone par nahi chalega, kaali screen aa sakti hai. MP4 ya YouTube link daalo.\n\n"+epMkvs.join("\n"),
+      "Phir Bhi Save Karo",
+      function(){
+        epMkvOverride=true;
+        var f=$("episodeForm");
+        if(f.requestSubmit)f.requestSubmit();
+        else f.dispatchEvent(new Event("submit",{cancelable:true}));
+      });
+    return;
+  }
+  epMkvOverride=false;
   var data={number:num,title:$("eTitle").value.trim()||("Episode "+num),languages:urls,
     introStart:parseInt($("eIntroStart").value,10)||null,
     introEnd:parseInt($("eIntroEnd").value,10)||null};
@@ -4057,8 +4402,71 @@ $("appLangBtn").addEventListener("click",function(){
 });
 applySettingsUI();
 
+/* ================= Bina data / Offline =================
+   Bina internet khole bhi app khulta hai — upar bada "Download
+   Videos" dikhta hai, dabate hi download kiye videos aate hain aur
+   wahin app ke andar bina data chalte hain. App ka khulna kabhi
+   Firebase par atka nahi rehta. */
+var offlineHint=false;
+function updateOfflineUI(){
+  var off=navigator.onLine===false;
+  var show=off||(offlineHint&&!titlesLoaded);
+  var panel=$("offlinePanel");
+  if(panel){
+    panel.classList.toggle("hidden",!show);
+    var n=offlineItems().length;
+    $("offlinePanelText").textContent=off
+      ? (n?("Internet band hai — koi baat nahi! Tumhare "+n+" download kiye video bina data ke yahin app ke andar chalenge.")
+          :"Internet band hai — koi baat nahi! Jo videos tumne download kiye hain, wo bina data ke yahin app ke andar chalenge.")
+      : "Internet slow ya band lag raha hai — download kiye videos bina data ke yahin chalenge.";
+  }
+  var cat=$("downloadsCatalogueSection");
+  if(cat)cat.classList.toggle("hidden",off);
+  if(show)renderOfflineList();
+}
+$("offlinePanelBtn").addEventListener("click",function(){
+  renderDownloads();
+  showView("downloads");pushNav({view:"downloads"});
+});
+window.addEventListener("offline",function(){
+  updateOfflineUI();
+  toast("Internet band hai 📴 Download Videos bina data chalenge");
+});
+window.addEventListener("online",function(){
+  offlineHint=false;updateOfflineUI();
+  toast("Internet wapas aa gaya 🔥");
+  if(!fbReady)retryFirebase();
+  maybeShowWelcome();
+});
+/* Bina data khula tha aur Firebase ki file hi load nahi hui thi,
+   to internet aate hi dobara load karke catalogue le aao */
+var fbRetrying=false;
+function retryFirebase(){
+  if(fbReady||fbRetrying)return;
+  if(typeof firebase!=="undefined"){initFirebase();return;}
+  fbRetrying=true;
+  var urls=[
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js",
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"
+  ];
+  var chain=Promise.resolve();
+  urls.forEach(function(u){
+    chain=chain.then(function(){
+      return new Promise(function(resolve,reject){
+        var sc=document.createElement("script");
+        sc.src=u;sc.onload=resolve;sc.onerror=reject;
+        document.head.appendChild(sc);
+      });
+    });
+  });
+  chain.then(function(){fbRetrying=false;initFirebase();})
+    .catch(function(){fbRetrying=false;});
+}
+
 /* ================= Firebase ================= */
 function initFirebase(){
+  if(fbReady)return;
   try{
     if(typeof firebase==="undefined")throw new Error("Firebase load nahi hua");
     firebase.initializeApp(firebaseConfig);
@@ -4079,8 +4487,9 @@ function initFirebase(){
     }catch(e){/* purane browser mein bhi app rukni nahi chahiye */}
   }catch(e){
     fbReady=false;
-    authKnown=true; maybeShowWelcome();
-    toast("Online catalogue load nahi ho paya — demo dikh raha hai");
+    authKnown=true;
+    updateOfflineUI();maybeShowWelcome();
+    if(navigator.onLine!==false)toast("Online catalogue load nahi ho paya — demo dikh raha hai");
     return;
   }
   var firstTitlesLoad=true, prevLatestEp=0;
@@ -4089,6 +4498,7 @@ function initFirebase(){
     realTitles=Object.keys(val).map(function(id){var t=val[id]||{};t.id=id;return t;})
       .sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
     computeTitles();
+    titlesLoaded=true;offlineHint=false;updateOfflineUI();
     renderAll();
     var nowLatest=latestNotifTime();
     if(!firstTitlesLoad&&nowLatest>prevLatestEp&&nowLatest>Date.now()-7*86400000){
@@ -4097,7 +4507,8 @@ function initFirebase(){
     }
     firstTitlesLoad=false;prevLatestEp=Math.max(prevLatestEp,nowLatest);
   },function(){
-    toast("Catalogue load nahi hua — internet check karo");
+    updateOfflineUI();
+    if(navigator.onLine!==false)toast("Catalogue load nahi hua — internet check karo");
   });
   db.ref("settings/hideDemo").on("value",function(snap){
     hideDemo=!!snap.val();computeTitles();renderAll();
@@ -4123,6 +4534,12 @@ function initFirebase(){
   db.ref("settings/appUpdate").on("value",function(snap){
     appUpdateSettings=snap.val()||null;
     applyAppUpdateBanner();renderAppSettingsAdmin();
+  },function(){});
+  db.ref("settings/shareLink").on("value",function(snap){
+    var v=snap.val();
+    shareLink=(typeof v==="string"&&v)?v:DEFAULT_SHARE_LINK;
+    try{localStorage.setItem("ha_share_link",shareLink);}catch(e){}
+    renderAppSettingsAdmin();
   },function(){});
   db.ref("settings/introSkip").on("value",function(snap){
     var v=snap.val()||{};
@@ -4150,6 +4567,17 @@ function initFirebase(){
         Object.keys(v).forEach(function(k){myRatings[k]=v[k];});
         try{localStorage.setItem("ha_my_ratings",JSON.stringify(myRatings));}catch(e){}
         if(currentView==="detail"&&currentTitle)openDetail(currentTitle.id,true);
+      });
+      db.ref("users/"+u.uid+"/profile/name").on("value",function(sn){
+        var v=sn.val();
+        if(v&&v!==customName){customName=v;try{localStorage.setItem("ha_profile_name",v);}catch(e){}refreshAuthUI();}
+      });
+      /* Asli views: account mein pehle dekhe anime is phone par bhi
+         "dekha hua" maane jayenge — dobara views nahi badhega */
+      db.ref("users/"+u.uid+"/seenTitles").on("value",function(sn){
+        var v=sn.val()||{},changed=false;
+        Object.keys(v).forEach(function(k){if(!seenTitles[k]){seenTitles[k]=v[k];changed=true;}});
+        if(changed)try{localStorage.setItem("ha_seen_titles",JSON.stringify(seenTitles));}catch(e){}
       });
       db.ref("users/"+u.uid+"/profile/photo").on("value",function(sn){
         var v=sn.val();
@@ -4441,6 +4869,7 @@ function renderAppSettingsAdmin(force){
   $("updVersion").value=u.version||"";
   $("updLink").value=u.link||"";
   $("updMessage").value=u.message||"";
+  $("shareLinkInput").value=shareLink||"";
   $("introEnabled").checked=!!introSettings.enabled;
   $("introStart").value=introSettings.start||"";
   $("introEnd").value=introSettings.end||"";
@@ -4455,6 +4884,8 @@ $("appSettingsSaveBtn").addEventListener("click",function(){
     message:$("updMessage").value.trim()||null
   };
   if(upd.link&&!validUrl(upd.link)){toast("Update link sahi nahi hai");return;}
+  var newShareLink=$("shareLinkInput").value.trim();
+  if(newShareLink&&!validUrl(newShareLink)){toast("Share link sahi nahi hai — https:// se shuru hona chahiye");return;}
   var intro={
     enabled:$("introEnabled").checked,
     start:parseInt($("introStart").value,10)||0,
@@ -4463,10 +4894,13 @@ $("appSettingsSaveBtn").addEventListener("click",function(){
   if(intro.enabled&&intro.end<=intro.start){toast("Intro khatm wala second, shuru wale se bada hona chahiye");return;}
   Promise.all([
     db.ref("settings/appUpdate").set(upd.version?upd:null),
-    db.ref("settings/introSkip").set(intro)
+    db.ref("settings/introSkip").set(intro),
+    db.ref("settings/shareLink").set(newShareLink||null)
   ]).then(function(){
     appUpdateSettings=upd.version?upd:null;
     introSettings=intro;appSettingsDirty=false;
+    shareLink=newShareLink||DEFAULT_SHARE_LINK;
+    try{localStorage.setItem("ha_share_link",shareLink);}catch(e){}
     applyAppUpdateBanner();
     toast("⚙ Settings save ho gayi ✅");
   }).catch(function(err){
@@ -4624,7 +5058,10 @@ function renderOfflineList(){
   var list=offlineItems();
   box.innerHTML=list.map(function(it){
     var t=findTitle(it.titleId);
-    return '<div class="offline-item">'+(t?posterHTML(t):"")+
+    var poster=t?posterHTML(t):(it.poster
+      ? '<div class="poster" style="width:52px;border-radius:10px;flex:none"><img src="'+esc(it.poster)+'" alt="" loading="lazy" onerror="this.remove()"></div>'
+      : '<div class="poster" style="width:52px;border-radius:10px;flex:none;background:linear-gradient(150deg,#ff2e88,#ff8a00)"><span class="big" style="font-size:26px">'+esc((it.title||"?").charAt(0).toUpperCase())+"</span></div>");
+    return '<div class="offline-item">'+poster+
       '<div style="flex:1;min-width:150px"><h4>'+esc(it.title)+'</h4><p>'+esc(it.label||"")+" • "+esc(it.lang||"")+" • "+esc(it.quality||"")+
       (it.cached?" • 📥 Offline save hai":" • ⬇ Phone ki Downloads mein gaya")+'</p></div>'+
       '<div class="acts"><button type="button" class="mini-btn play" data-offline-play="'+esc(it.key)+'">▶ Chalao</button>'+
@@ -4645,7 +5082,7 @@ function offlineDownload(btn){
     key:titleId+"__"+epId+"__"+btn.getAttribute("data-q")+"__"+btn.getAttribute("data-lang"),
     titleId:titleId,epId:epId,title:t?t.title:"Video",
     label:btn.getAttribute("data-label"),lang:btn.getAttribute("data-lang"),
-    quality:btn.getAttribute("data-q"),url:url,at:Date.now(),cached:false
+    quality:btn.getAttribute("data-q"),url:url,poster:t?(t.poster||null):null,at:Date.now(),cached:false
   };
   var finish=function(cached,msg){
     item.cached=!!cached;
@@ -4736,8 +5173,18 @@ function deleteOffline(key){
   toast("Offline download hata diya 🗑");
 }
 
-/* ================= Profile photo ================= */
+/* ================= Profile: pencil se naam + photo badlo =================
+   Bada "Profile Photo Badlo" wala dabba hata diya. Photo par pencil
+   icon hai — dabane par chhota sa edit khulta hai jahan naam aur
+   photo dono badal sakte hain. */
 var pendingPhoto=null;
+$("profileEditBtn").addEventListener("click",function(){
+  pendingPhoto=null;
+  $("profileNameInput").value=customName||(user&&user.displayName)||"";
+  $("photoUrl").value="";$("photoFile").value="";
+  refreshAuthUI();
+  openModal("profileEditModal");
+});
 $("photoFile").addEventListener("change",function(e){
   var file=e.target.files&&e.target.files[0];
   if(!file)return;
@@ -4752,7 +5199,7 @@ $("photoFile").addEventListener("change",function(e){
       ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
       pendingPhoto=canvas.toDataURL("image/jpeg",0.85);
       $("photoPreview").innerHTML='<img src="'+pendingPhoto+'" alt="">';
-      toast("Photo taiyaar hai — ab 'Photo Lagao' dabao 📷");
+      toast("Photo taiyaar hai — ab 'Save Karo' dabao 📷");
     }catch(err){toast("Photo padh nahi paya, doosri photo try karo");}
     URL.revokeObjectURL(url);
   };
@@ -4760,19 +5207,27 @@ $("photoFile").addEventListener("change",function(e){
   img.src=url;
 });
 $("photoSaveBtn").addEventListener("click",function(){
+  var nameVal=$("profileNameInput").value.trim();
   var urlVal=$("photoUrl").value.trim();
   var photo=pendingPhoto||urlVal;
-  if(!photo){toast("Pehle photo chuno ya photo ka link daalo");return;}
   if(urlVal&&!pendingPhoto&&!validUrl(urlVal)){toast("Photo ka link sahi nahi hai — https:// se shuru hona chahiye");return;}
-  customPhoto=photo;pendingPhoto=null;
-  try{localStorage.setItem("ha_profile_photo",photo);}catch(e){toast("Photo is phone par save nahi ho payi (jagah kam hai)");}
+  if(!nameVal&&!photo){toast("Naam likho ya photo chuno, phir Save karo");return;}
+  if(nameVal){
+    customName=nameVal;
+    try{localStorage.setItem("ha_profile_name",nameVal);}catch(e){}
+    if(user&&db)db.ref("users/"+user.uid+"/profile/name").set(nameVal).catch(function(){});
+    if(user&&user.updateProfile)user.updateProfile({displayName:nameVal}).catch(function(){});
+  }
+  if(photo){
+    customPhoto=photo;pendingPhoto=null;
+    try{localStorage.setItem("ha_profile_photo",photo);}catch(e){toast("Photo is phone par save nahi ho payi (jagah kam hai)");}
+    if(user&&db)db.ref("users/"+user.uid+"/profile/photo").set(photo).catch(function(){});
+    if(user&&/^https?:\/\//.test(photo)&&user.updateProfile)
+      user.updateProfile({photoURL:photo}).catch(function(){});
+  }
   refreshAuthUI();
-  if(user&&db)db.ref("users/"+user.uid+"/profile/photo").set(photo)
-    .then(function(){toast("📷 Profile photo lag gayi!");})
-    .catch(function(){toast("📷 Photo is phone par lag gayi (online save nahi hua)");});
-  else toast("📷 Profile photo lag gayi!");
-  if(user&&/^https?:\/\//.test(photo)&&user.updateProfile)
-    user.updateProfile({photoURL:photo}).catch(function(){});
+  closeModalEl($("profileEditModal"));
+  toast(photo&&nameVal?"✏️ Naam aur photo save ho gaya!":photo?"📷 Profile photo lag gayi!":"✏️ Naam save ho gaya!");
 });
 $("photoRemoveBtn").addEventListener("click",function(){
   customPhoto=null;pendingPhoto=null;$("photoUrl").value="";$("photoFile").value="";
@@ -4824,7 +5279,13 @@ updateNotifDot();
 /* ================= Go ================= */
 renderAll();
 refreshAuthUI();
+updateOfflineUI();
 initFirebase();
+/* 7 second mein catalogue na aaye aur download videos hon, to
+   "Download Videos" wala panel dikha do — user atke nahi */
+setTimeout(function(){
+  if(!titlesLoaded&&offlineItems().length){offlineHint=true;updateOfflineUI();}
+},7000);
 setTimeout(function(){if(!authKnown){authKnown=true;maybeShowWelcome();}},4500);
 })();
 </script>
