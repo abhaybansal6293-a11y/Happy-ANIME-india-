@@ -536,16 +536,42 @@ nav.bottom .nav-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover
 .btn-watch-big{font-size:20px;padding:18px 40px;min-height:66px;border-radius:999px}
 .btn-watch-big svg{width:26px;height:26px}
 @media(max-width:700px){.detail-acts .btn-watch-big{flex:1 1 100%;justify-content:center}}
-/* YouTube player alag: koi app control nahi — na pause, na seek,
-   na quality/bhasha, na buffering. Sirf full screen + tala (lock),
-   aur band karne ke liye upar back. Video seedha YouTube se chalta
-   hai, app ke andar, bina kisi rok-tok ke. */
-#ytControls{position:absolute;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:8;display:none;gap:10px}
-.player-stage.yt-plain #ytControls{display:flex}
-#ytControls button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
-  background:rgba(10,10,30,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  font-size:9.5px;font-weight:700;backdrop-filter:blur(6px)}
-#ytControls button svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* YouTube player alag (v2.3): video seedha YouTube se chalta hai,
+   YouTube ke APNE controls ke saath (controls=1) — quality usi ki
+   gear setting se badlegi, app kuch nahi rokta, kuch nahi dhakta.
+   Clear screen: video ke upar app ka kuch nahi dikhta. Sirf kinare
+   par chhote tala (lock, baayein) + full screen (daayein) aur upar
+   kone mein back — ye bhi sirf tap par / video ruka ho tab dikhte
+   hain, chalte video mein ~2.5 second mein apne aap chhup jate
+   hain. Neeche-daayein YouTube ki gear/full-screen wali jagah par
+   app ka koi button nahi hai. */
+#ytControls{position:absolute;inset:0;z-index:8;display:none;pointer-events:none}
+.player-stage.yt-plain #ytControls{display:block}
+#ytControls button{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.45);background:rgba(10,10,30,.6);color:#fff;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);
+  pointer-events:auto;transition:opacity .25s,visibility .25s}
+#ytLockBtn{left:8px}
+#ytFsBtn{right:8px}
+#ytControls button svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Kinare ki patli tap-patti: iframe par tap app ko nahi milta, isliye
+   baayein/daayein kinare tap karne se app ke button aate/chhupte
+   hain. Patti sirf beech wali unchai par hai — upar YouTube ka
+   title aur neeche uski quality gear wali patti bilkul khuli hai. */
+#ytEdgeL,#ytEdgeR{position:absolute;top:20%;height:60%;width:26px;z-index:7;display:none}
+#ytEdgeL{left:0}#ytEdgeR{right:0}
+.player-stage.yt-plain #ytEdgeL,.player-stage.yt-plain #ytEdgeR{display:block}
+#player.locked .player-stage.yt-plain #ytEdgeL,#player.locked .player-stage.yt-plain #ytEdgeR{display:none}
+/* Upar app ka title nahi — YouTube apna title khud dikhata hai,
+   dohra title nahi aayega. Sirf kone mein chhota back button. */
+.player-stage.yt-plain .p-top{background:none;padding:8px;pointer-events:none}
+.player-stage.yt-plain .p-top>div{display:none}
+.player-stage.yt-plain #playerClose{pointer-events:auto;width:40px;height:40px;min-width:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.45);background:rgba(10,10,30,.6);backdrop-filter:blur(6px)}
+/* Clear screen: UI chhupa ho to app ka kuch bhi video par nahi */
+#player.hide-ui .player-stage.yt-plain #ytControls button{opacity:0;visibility:hidden;pointer-events:none}
+/* Lock mein unlock baayein kinare ke beech mein, tap par thodi der */
+.player-stage.yt-plain #unlockBtn{left:8px;top:50%;bottom:auto;transform:translateY(-50%);padding:10px 16px;font-size:13.5px}
 .player-stage.yt-plain .p-center,.player-stage.yt-plain .p-bottom,
 .player-stage.yt-plain #buffering,.player-stage.yt-plain #nextOverlay,
 .player-stage.yt-plain #introSkipBtn,.player-stage.yt-plain #gearSheet,
@@ -553,7 +579,6 @@ nav.bottom .nav-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover
 .player-stage.yt-plain #ytShield{display:none}
 #player.locked .player-stage.yt-plain #ytShield{display:block}
 #player.locked .player-stage.yt-plain #ytControls{display:none}
-#player.hide-ui .player-stage.yt-plain .p-top{opacity:1;pointer-events:auto}
 /* Admin tabs: har kaam ka apna tab, chuna hua tab fire rang mein */
 #adminNav button.on{background:var(--grad);color:#2a0a12;border:0}
 .yt-admin-box{background:linear-gradient(115deg,rgba(255,46,136,.14),rgba(139,92,246,.14));
@@ -605,7 +630,7 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
     <button type="button" id="appUpdateDismiss">Baad Mein</button>
   </div>
   <div class="update-banner" id="updateBanner">
-    <span><strong>Naya update v2.2 (25 Dec)!</strong> Poster ab ekdam saaf dikhega, YouTube episode ka alag player aaya hai, Latest Episodes Top 10 ke neeche milega, aur bina data ke sirf Download Videos dikhega 🔥</span>
+    <span><strong>Naya update v2.3 (25 Dec)!</strong> YouTube player ekdam saaf ho gaya — video par kuch nahi dikhega, tap karne par hi controls aayenge, quality YouTube ki gear setting se badlegi, aur lock/full-screen kinare par chhote ho gaye 🔥</span>
     <button type="button" id="updateDismiss">Theek hai</button>
   </div>
 
@@ -852,7 +877,7 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
             <li><strong>Episode Delete / Edit alag se:</strong> title edit kholo, season chuno — har episode ke saamne apna <strong>✏️ Edit</strong> aur <strong>🗑 Delete</strong> button hai. Sirf wahi episode hatega, baaki sab rahega.</li>
             <li><strong>Season Delete / Edit:</strong> har season ke saamne bhi Edit aur Delete hai.</li>
             <li><strong>Alag-alag bhasha:</strong> "+ Ek aur Bhasha Add Karo" se jitni bhasha chaaho add karo — Hindi Dub, Japanese, English, Tamil… Player ke gear ⚙ &gt; Bhasha tab mein sirf wahi bhashayein dikhengi jo tumne daali hain.</li>
-            <li><strong>MP4 aur YouTube ke player alag-alag hain:</strong> MP4 wale boxon (1080p HD, 720p, 480p) mein sirf <strong>MP4 URL</strong> daalo — usmein app ki sab cheezein aayengi (quality, bhasha, speed, pause, buffering, download). YouTube ke liye <strong>alag ek hi link wala box</strong> hai, uske upar bhasha chunni hai — wo video seedha YouTube se app ke andar chalegi, koi cheez use rokegi nahi, sirf full screen aur tala (lock) aayega. Dono daale hon to user ko MP4 aur YouTube ke alag Play button milenge. YouTube wali video download nahi hogi. Trailer mein MP4 ya YouTube, dono chalega.</li>
+            <li><strong>MP4 aur YouTube ke player alag-alag hain:</strong> MP4 wale boxon (1080p HD, 720p, 480p) mein sirf <strong>MP4 URL</strong> daalo — usmein app ki sab cheezein aayengi (quality, bhasha, speed, pause, buffering, download). YouTube ke liye <strong>alag ek hi link wala box</strong> hai, uske upar bhasha chunni hai — wo video seedha YouTube se app ke andar YouTube ke apne controls ke saath chalegi — quality YouTube ki gear setting se badlegi, app kuch nahi rokega; app ke sirf kinare wale chhote lock/full-screen tap par aayenge. Dono daale hon to user ko MP4 aur YouTube ke alag Play button milenge. YouTube wali video download nahi hogi. Trailer mein MP4 ya YouTube, dono chalega.</li>
             <li><strong>Admin tabs:</strong> upar har kaam ka alag tab hai — Dashboard, Anime Jodo, Anime Edit, Episode Jodo, Episode Edit, Ads, Reports, Announcement, App Settings, Backup. Jo kaam hai, wahi tab dabao.</li>
             <li><strong>Latest Episodes:</strong> naya episode save karte hi wo home par Top 10 ke neeche Latest mein aa jayega aur 24 ghante wahan rahega, phir sirf Latest list se hat jayega.</li>
             <li><strong>Duplicate, upar-neeche, quick toggle:</strong> title/episode ki copy banao, episode/season ka order ↑ ↓ se badlo, list se hi Trending / Hindi Dub / Ongoing-Completed on-off karo.</li>
@@ -923,7 +948,7 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
             <button class="btn btn-ghost btn-sm" type="button" id="addMovieLang">+ Ek aur Bhasha Add Karo (MP4)</button>
             <div class="yt-admin-box">
               <h4>▶ YouTube Player (alag) — ek hi YouTube link</h4>
-              <p class="hint">Upar bhasha chuno, neeche ek YouTube link daalo. Movie seedha YouTube se app ke andar chalegi — koi cheez use rokegi nahi, sirf full screen aur tala (lock) aayega. Quality/bhasha badalne wala nahi aayega.</p>
+              <p class="hint">Upar bhasha chuno, neeche ek YouTube link daalo. Movie seedha YouTube se app ke andar YouTube ke apne controls ke saath chalegi — quality YouTube ki gear setting se badlegi, app kuch nahi rokega. Screen ekdam saaf rahegi, app ke sirf kinare wale chhote lock/full-screen tap par aayenge.</p>
               <div class="field"><label for="mYtLang">Bhasha chuno (YouTube video kis bhasha mein hai)</label>
                 <input type="text" id="mYtLang" list="langNameList" placeholder="Jaise: Hindi Dub" value="Hindi Dub"></div>
               <div class="field" style="margin-bottom:2px"><label for="mYtUrl">YouTube link (ek hi box)</label>
@@ -981,7 +1006,7 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
             <button class="btn btn-ghost btn-sm" type="button" id="addEpLang">+ Ek aur Bhasha Add Karo (MP4)</button>
             <div class="yt-admin-box">
               <h4>▶ YouTube Player (alag) — ek hi YouTube link</h4>
-              <p class="hint">Upar bhasha chuno, neeche ek YouTube link daalo. Episode seedha YouTube se app ke andar chalega, trailer ki tarah — koi cheez use rokegi nahi. Quality badalne wala nahi, bhasha badalne wala nahi, app ka buffering nahi, pause button nahi — sirf full screen aur tala (lock) aayega.</p>
+              <p class="hint">Upar bhasha chuno, neeche ek YouTube link daalo. Episode seedha YouTube se app ke andar YouTube ke apne controls ke saath chalega — quality YouTube ki gear setting se badlegi, app kuch nahi rokega, app ka buffering/title nahi aayega. Screen ekdam saaf rahegi, app ke sirf kinare wale chhote lock/full-screen tap par aayenge.</p>
               <div class="field"><label for="eYtLang">Bhasha chuno (YouTube video kis bhasha mein hai)</label>
                 <input type="text" id="eYtLang" list="langNameList" placeholder="Jaise: Hindi Dub" value="Hindi Dub"></div>
               <div class="field" style="margin-bottom:2px"><label for="eYtUrl">YouTube link (ek hi box)</label>
@@ -1127,7 +1152,7 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
     </section>
   </div>
 
-  <footer>HAPPY ANIME — Hindi dub anime aur movies, HD quality mein.<br>Naya episode aate hi yahin dikhega. Enjoy karo! 🍿<br>Version 2.2 • 25 Dec update</footer>
+  <footer>HAPPY ANIME — Hindi dub anime aur movies, HD quality mein.<br>Naya episode aate hi yahin dikhega. Enjoy karo! 🍿<br>Version 2.3 • 25 Dec update</footer>
 </main>
 
 <!-- Bottom nav -->
@@ -1204,9 +1229,11 @@ body.offline-mode #offlineBackBtn{display:inline-flex}
         <button class="ctl-btn" id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
     </div>
+    <div id="ytEdgeL" aria-hidden="true"></div>
+    <div id="ytEdgeR" aria-hidden="true"></div>
     <div id="ytControls">
-      <button type="button" id="ytLockBtn" aria-label="Screen lock karo"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock</button>
-      <button type="button" id="ytFsBtn" aria-label="Full screen karo"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full Screen</button>
+      <button type="button" id="ytLockBtn" aria-label="Screen lock karo" title="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+      <button type="button" id="ytFsBtn" aria-label="Full screen karo" title="Full Screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
     <button class="mini-btn" id="unlockBtn" type="button">🔓 Unlock</button>
   </div>
@@ -1408,7 +1435,7 @@ try{
     computeTitles();
   }
 }catch(e){}
-var APP_VERSION = "2.2"; /* 25 Dec update */
+var APP_VERSION = "2.3"; /* 25 Dec update */
 var user = null, isAdmin = false;
 var adsSettings = {enabled:false,seconds:5,items:{},views:0}, adsSettingsLoaded=false;
 var appUpdateSettings = null, introSettings = {enabled:false,start:0,end:0};
@@ -2348,14 +2375,14 @@ var nextTimer=null, hideTimer=null, lastSave=0;
    dikhti hai, chhoti watch screen par bhi aur full screen mein bhi. */
 
 /* ---------- YouTube player (episode/movie ke liye) ----------
-   Source YouTube link ho to video isi watch screen mein YouTube
-   embed se chalti hai. Hamare apne controls (play/pause, -10s/+10s/
-   +90s, seek bar, gear Quality/Bhasha/Speed, lock, full screen,
-   agla/pichhla episode) YouTube par bhi waise hi chalte hain —
-   YouTube IFrame API se. Download sirf MP4 par hota hai, isliye
-   YouTube source par download button chhup jata hai.
-   Agar API load hi na ho paye (net/bandish), to YouTube ke apne
-   controls wala seedha embed aa jata hai taaki video phir bhi chale. */
+   Source YouTube link ho to video isi watch screen mein YouTube ke
+   apne player se chalti hai (plain embed, controls=1) — play/pause,
+   seek aur quality (gear setting) sab YouTube ka apna, app kuch
+   nahi rokta aur video par kuch nahi dhakta (clear screen). App ke
+   sirf kinare wale chhote lock/full-screen aur kone ka back hai,
+   wo bhi tap par dikhkar apne aap chhup jate hain. IFrame API
+   peeche se sirf progress/Continue Watching ke liye judti hai.
+   Download sirf MP4 par hota hai, YouTube par nahi. */
 var ytPlayer=null, ytReady=false, ytPlaying=false, ytPending=null,
     ytPollTimer=null, ytApiState="idle", ytFallback=false, ytApiTimer=null,
     ytToken=0, ytWatchdog=null, ytMutedStart=false;
@@ -2426,11 +2453,12 @@ function showYtFallback(id,resumeAt,autoplay){
   clearTimeout(ytWatchdog);
   stage.classList.add("yt-fallback");
   $("player").classList.remove("locked","hide-ui","show-unlock");
+  pokeUI(true); /* kinare ke button dikhe — kinare tap se chhupenge */
   clearTimeout(unlockTimer);
   $("buffering").classList.remove("on");
   hideYtError();
   var start=(resumeAt>5)?"&start="+Math.floor(resumeAt):"";
-  $("ytWrap").innerHTML='<iframe src="'+youtubeEmbedUrl(id,(autoplay?"&autoplay=1":"")+start)+
+  $("ytWrap").innerHTML='<iframe src="'+youtubeEmbedUrl(id,(autoplay?"&autoplay=1":"")+"&controls=1&iv_load_policy=3&modestbranding=1"+start)+
     '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
 }
 function showYtError(id){
@@ -2487,7 +2515,7 @@ function ytLoad(id,resumeAt,shouldPlay){
   /* Trailer jaisa seedha embed, tap ke saath hi — yahi asal fix hai */
   var src=youtubeEmbedUrl(id,
     (shouldPlay?"&autoplay=1&mute=1":"")+
-    "&controls=0&disablekb=1&iv_load_policy=3&modestbranding=1&enablejsapi=1"+
+    "&controls=1&iv_load_policy=3&modestbranding=1&enablejsapi=1"+
     (startAt?"&start="+startAt:""));
   $("ytWrap").innerHTML='<iframe id="ytPlayerFrame" src="'+src+
     '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
@@ -2519,6 +2547,8 @@ function onYtState(state){
     $("buffering").classList.remove("on");pokeUI(true);
   }else if(state===3){
     /* YouTube player mein app ka buffering wala nahi aata */
+  }else if(state===-1){
+    ytPlaying=false;setPlayIcon(false);pokeUI(true);
   }else if(state===5){
     ytPlaying=false;setPlayIcon(false);
     $("buffering").classList.remove("on");pokeUI(true);
@@ -2847,9 +2877,9 @@ function loadSource(resumeAt,autoplay){
   $("durTime").textContent="0:00";
   if(playState.mode==="youtube"){
     /* Alag YouTube player: video seedha YouTube se app ke andar,
-       trailer ki tarah. Koi cheez use rokti nahi — quality badalne
-       wala nahi, bhasha badalne wala nahi, app ka buffering nahi,
-       beech mein pause button nahi. Sirf full screen + tala (lock). */
+       YouTube ke apne controls ke saath — quality usi ki gear
+       setting se badlegi. App ka buffering/pause/title kuch nahi
+       aayega; sirf kinare ke chhote lock/full-screen, tap par. */
     var yt=youtubeSourceFor(playState.title,playState.epId);
     if(!yt){toast("YouTube link nahi mila 😅");return;}
     playState.isYT=true;playState.ytId=yt.ytId;playState.sourceUrl=yt.url;playState.ytLang=yt.lang;
@@ -3158,7 +3188,7 @@ function toggleFs(){
   else enterFs();
 }
 $("fsBtn").addEventListener("click",function(e){e.stopPropagation();toggleFs();});
-$("ytFsBtn").addEventListener("click",function(e){e.stopPropagation();toggleFs();pokeUI(true);});
+$("ytFsBtn").addEventListener("click",function(e){e.stopPropagation();toggleFs();pokeUI();});
 /* Screen lock: lock dabane par saare control chhup jate hain.
    Unlock ka option hamesha nahi dikhta — screen par tap karne par
    sirf unlock aata hai, 2.6 second mein apne aap chhup jata hai.
@@ -3196,7 +3226,7 @@ function pokeUI(stay){
   clearTimeout(hideTimer);
   if(!stay&&isPlayingNow())hideTimer=setTimeout(function(){
     if(!$("gearSheet").classList.contains("on"))$("player").classList.add("hide-ui");
-  },3200);
+  },playState.isYT?2500:3200); /* YouTube: clear screen, ~2.5s mein sab chhupa */
 }
 stage.addEventListener("click",function(e){
   /* Lock mein tap karne par sirf unlock ka option thodi der ke liye
